@@ -461,6 +461,11 @@ const RENDERERS = {
     if (!rows.length) return '';
     return [rows[0], rows[0].map(() => '----'), ...rows.slice(1)].map((r) => `| ${r.join(' | ')} |`).join('\n');
   },
+  // 深浅两套图写成一张图，用浅色那张
+  ThemedImage: (props, inner, ctx) => {
+    const src = props.sources?.light || props.sources?.dark;
+    return src ? `![${props.alt || ''}](${assetUrl(src, ctx)})` : '';
+  },
   FigCaption: async (props, inner) => `*${(await inner()).replace(/\s*\n\s*/g, ' ')}*`,
   VideoFigure: async (props, inner) => {
     const caption = (await inner()).replace(/\s*\n\s*/g, ' ');

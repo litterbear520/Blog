@@ -1,0 +1,276 @@
+---
+sidebar_position: 3
+description: Matt Pocock 的 agent 技能合集 mattpocock/skills 的 README 中译：怎样安装，为什么做这些技能，以及每个技能做什么。
+---
+
+import ThemedImage from '@theme/ThemedImage';
+import CourseHero from '@site/src/components/McpCourse/CourseHero';
+
+# Matt 技能指南
+
+<CourseHero sourceHref="https://github.com/mattpocock/skills" sourceLabel="mattpocock/skills README">
+
+<a href="https://www.aihero.dev/s/skills-newsletter">
+  <ThemedImage
+    alt="Skills"
+    width="369"
+    sources={{
+      light: 'https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png',
+      dark: 'https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png',
+    }}
+  />
+</a>
+
+**给真正工程师的技能**（Skills For Real Engineers）
+
+[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+
+我每天都在用的 agent 技能，用来做真正的工程开发，而不是 <Term tip="凭感觉让 AI 写代码，不细看、不检查代码本身">vibe coding</Term>。
+
+</CourseHero>
+
+开发真正的应用很难。GSD、BMAD 和 Spec-Kit 这类方案试图通过接管整个流程来帮您。但这么做会夺走您的控制权，也让流程里的 bug 很难解决。
+
+这些技能设计得小巧、易改、可组合。它们适配任何模型，源于数十年的工程经验。随便折腾，把它们变成您自己的。用得开心。
+
+如果您想及时了解这些技能的变化，以及我新做的技能，可以和另外大约 60,000 名开发者一起订阅我的邮件通讯：
+
+[订阅邮件通讯](https://www.aihero.dev/s/skills-newsletter)
+
+## 安装（30 秒配好） {/* #installation-30-second-setup */}
+
+插件会自动更新。[skills.sh](https://skills.sh/mattpocock/skills) 会把可编辑的文件复制到您的项目里，需要您手动更新。每个 agent 只选一种方式，两种都装的话，每个技能会出现两份。
+
+### 1. 获取技能 {/* #1-get-the-skills */}
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official
+```
+
+默认自动更新。
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
+
+启动时自动更新。
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot</strong>（CLI 和 VS Code）</summary>
+
+```bash
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
+```
+
+然后把下面这段添加到 `~/.copilot/settings.json`，只需要加一次：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+  }
+}
+```
+
+在 VS Code 里运行 **Chat: Install Plugin From Source**，输入 `https://github.com/mattpocock/skills`。它会每天更新。
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong>（手动更新）</summary>
+
+```bash
+gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
+gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+```
+
+重新运行这两条命令即可更新。
+
+</details>
+
+<details>
+<summary><strong>其他 agent，或需要可编辑文件</strong>（手动更新）</summary>
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+```
+
+安装程序询问要装哪些技能时，把 `setup-matt-pocock-skills` 选上。更新时运行 `npx skills@latest update`，要获取新技能就重新运行 `add`。
+
+</details>
+
+### 2. 运行 `/setup-matt-pocock-skills` {/* #2-run-setup-matt-pocock-skills */}
+
+在您的 agent 里，每个仓库运行一次。它会：
+
+- 询问您想用哪个 <Term tip="记录任务和问题的系统，例如 GitHub Issues、GitLab Issues">issue tracker</Term>（GitHub、GitLab、本地文件，或者您描述的任何其他方式）
+- 询问您在 <Term tip="分诊：给新进来的 issue 判断类别、优先级和下一步">triage</Term> <Term tip="一张任务单，记一件要做的事">ticket</Term> 时会给它们打哪些 label（`/triage` 会用到 label）
+- 询问您想把我们生成的文档存在哪里
+
+### 3. 搞定，您可以开工了 {/* #3-bam---youre-ready-to-go */}
+
+## 为什么会有这些技能 {/* #why-these-skills-exist */}
+
+我做这些技能，是为了解决我在 Claude Code、Codex 和其他编程 agent 身上经常见到的失败模式。
+
+### #1：Agent 没按我想的做 {/* #1-the-agent-didnt-do-what-i-want */}
+
+> “没有人确切知道自己想要什么。”
+>
+> David Thomas & Andrew Hunt，[The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
+
+**问题**：软件开发里最常见的失败模式是没对齐。您以为开发者知道您想要什么。等看到他们做出来的东西，您才发现对方根本没理解您。
+
+到了 AI 时代也是一样。您和 agent 之间存在沟通鸿沟。解决办法是来一场 **<Term tip="让 agent 连续追问您，直到要做的东西每个细节都说清楚">grilling session</Term>**，让 agent 就您要做的东西向您细致提问。
+
+**解决办法**是使用：
+
+- [`/grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)：用于非代码场景
+- [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md)：和 [`/grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 一样，但多了些好东西（见下文）
+
+这两个是我最受欢迎的技能。它们帮您在动手前先和 agent 对齐，并深入思考您要做的改动。只要您想做改动，*每次*都要用它们。
+
+### #2：Agent 太啰嗦了 {/* #2-the-agent-is-way-too-verbose */}
+
+> 有了通用语言，开发者之间的对话和代码里的表达，就都源自同一个 <Term tip="领域模型：对业务里的概念、规则和它们之间关系的统一描述">domain model</Term>。
+>
+> Eric Evans，[Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)
+
+**问题**：项目刚开始时，开发者和他们服务的人（即 <Term tip="领域专家：懂业务、软件是为他们而做的人">domain expert</Term>）说的往往不是同一种语言。
+
+我在用 agent 时也有同样的隔阂。agent 通常被直接丢进一个项目，得边干边摸索其中的行话。结果 1 个词就能说清的事，它们要用 20 个词。
+
+**解决办法**是一套共享语言。它是一份文档，用来帮 agent 读懂项目里的行话。
+
+<details>
+<summary>
+示例
+</summary>
+
+这里有一份来自我 `course-video-manager` 仓库的 [glossary](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) 示例（在链接指向的那个提交里它还叫 `CONTEXT.md`，那时这些技能还没改用现在的命名约定）。下面两句，哪句更好读？
+
+- **改前**：“当课程某个章节里的课时变成‘实体’（也就是在文件系统里有了自己的位置）时出了问题”
+- **改后**：“materialization cascade 出了问题”
+
+这种简洁会在一次又一次的会话里持续带来回报。
+
+</details>
+
+这套做法已经内置在 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) 里了。它同样是一场 grilling session，但能帮您和 AI 建立共享语言，并把难以说清缘由的决策记进 <Term tip="架构决策记录（Architecture Decision Record）：一份短文档，记下一个决定以及为什么这样定">ADR</Term> 里。
+
+这招有多厉害很难用语言形容。它可能是这个仓库里最酷的技巧。试一下您就知道了。
+
+:::tip
+
+除了减少啰嗦，共享语言还有不少别的好处：
+
+- **变量、函数和文件的命名保持一致**，全都沿用这套共享语言
+- 因此，**agent 更容易在代码库里找到要找的东西**
+- agent **在思考上消耗的 token 也更少**，因为它用上了更简洁的语言
+
+:::
+
+### #3：代码跑不通 {/* #3-the-code-doesnt-work */}
+
+> “始终迈出小而审慎的步伐。反馈的速率就是您的速度上限。绝不要接手太大的任务。”
+>
+> David Thomas & Andrew Hunt，[The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
+
+**问题**：假设您和 agent 已经就做什么对齐了。要是 agent *还是*写出一堆垃圾怎么办？
+
+这时候就该审视一下您的 <Term tip="反馈循环：改完代码马上能知道结果对不对的手段，例如类型检查、浏览器、测试">feedback loop</Term> 了。如果没有关于代码实际运行情况的反馈，agent 就是在盲飞。
+
+**解决办法**：您需要配齐常见的一套 feedback loop：静态类型、浏览器访问和自动化测试。
+
+在自动化测试方面，<Term tip="先写一个会失败的测试（红），再写代码让它通过（绿），最后整理代码（重构）">red-green-refactor</Term> 循环至关重要。具体做法是让 agent 先写一个会失败的测试，再改代码让这个测试通过。这能给 agent 提供稳定的反馈，最终写出好得多的代码。
+
+我做了一个 **[`/tdd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) 技能**，可以塞进任何项目里用。它鼓励采用 red-green-refactor，并给 agent 提供了大量关于什么算好测试、什么算坏测试的指导。
+
+针对调试，我还做了一个 **[`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)** 技能，把最佳调试实践封装成一套严谨的循环，按阶段把关推进。
+
+### #4：我们造出了一个大泥球 {/* #4-we-built-a-ball-of-mud */}
+
+> “*每天*都要投入精力做系统设计。”
+>
+> Kent Beck，[Extreme Programming Explained](https://www.amazon.co.uk/Extreme-Programming-Explained-Embrace-Change/dp/0321278658)
+
+> “最好的模块是深模块：通过一个简单的接口，就能用上大量功能。”
+>
+> John Ousterhout，[A Philosophy Of Software Design](https://www.amazon.co.uk/Philosophy-Software-Design-2nd/dp/173210221X)
+
+**问题**：大多数用 agent 做出来的应用既复杂又难改。agent 能大幅加快写代码的速度，也同样加速了软件熵增。代码库正以前所未有的速度变得复杂。
+
+**解决办法**是一种激进的 AI 开发新思路：在乎代码设计。
+
+这一理念贯穿在这些技能的每一层里：
+
+- [`/to-spec`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) 会在创建 <Term tip="规格说明：写明要做什么、怎样算做完的文档">spec</Term> 之前，先追问您会改动哪些模块
+
+最关键的是，[`/improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) 会勘察整个代码库，寻找加深模块的机会，把候选项交到您手上。我建议每隔几天就在您的代码库上跑一次。它做的是勘察，不是抢救：在真正老旧的代码库上，它确实能找到真正值得做的候选项，但不会替您把大泥球理顺。
+
+### 总结 {/* #summary */}
+
+软件工程的基本功比以往任何时候都更重要。这些技能是我尽最大努力把这些基本功浓缩成的可重复实践，帮您交付职业生涯里最好的应用。用得开心。
+
+## 参考 {/* #reference */}
+
+这些技能只按一个维度划分：谁能调用它们。**用户调用**的技能只有在您手动输入时才会触发（例如 `/grill-me`），负责编排流程。**模型调用**的技能既可以由您调用，*也*可以由 agent 在任务合适时自动选用，里面承载的是可复用的规范。用户调用类技能可以调用模型调用类技能，但绝不会调用另一个用户调用类技能。
+
+### 工程 {/* #engineering */}
+
+我每天写代码时都在用的技能。
+
+**用户调用**
+
+- **[ask-matt](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md)**：询问当前场景适合用哪个技能或流程。它是这个仓库里所有用户调用技能的路由入口。
+- **[grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md)**：一场同时构建项目 domain model 的 grilling session，边聊边打磨术语，并同步更新 `GLOSSARY.md` 和 ADR。
+- **[triage](https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md)**：让 issue 在一套由 triage 角色组成的状态机里流转。
+- **[improve-codebase-architecture](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md)**：扫描代码库寻找加深模块的机会，生成可视化的 HTML 报告呈现给您，然后围绕您选中的那一项展开 grilling。
+- **[setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)**：为当前仓库配置工程技能（issue tracker、triage label、领域文档布局）。使用其他工程技能前，每个仓库运行一次。
+- **[to-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)**：把当前对话整理成一份 spec，并发布到 issue tracker。不做访谈，只综合您已经讨论过的内容。
+- **[to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)**：把任意计划、spec 或对话拆成一组 <Term tip="曳光弹：先打通一条从头到尾最薄的完整路径，让它跑起来，再逐步加厚">tracer-bullet</Term> ticket，每个都声明各自的阻塞依赖，既可以写成纯文本存进本地文件，也可以作为原生阻塞关联写进真正的 issue tracker。
+- **[implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md)**：实现一份 spec 或一组 ticket 描述的工作，在事先约定的 <Term tip="接缝：代码里可以替换实现、插入测试的边界">seam</Term> 处用 `/tdd` 推进，提交前用 `/code-review` 收尾。
+- **[implement-spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md)**：在一条集成分支上实现整份 spec。把 ticket 当作任务图来推进，在就绪的 <Term tip="任务图里依赖都已完成、可以马上开工的那一批 ticket">frontier</Term> 上并发运行多个负责实现的 <Term tip="子代理：主 agent 派出去单独完成一部分工作的 agent">subagent</Term> 以最大化并行度，最后用 `/code-review` 收尾。
+- **[wayfinder](https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md)**：规划单个 agent 会话装不下的庞大工作，在 issue tracker 上把它组织成一张由决策 ticket 组成的共享地图，再逐个解决这些 ticket，直到通往终点的路径清晰为止。
+- **[retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md)**：在一次会话结束后，按严重程度从高到低，为编程 agent 的工作环境提出改进建议（包括代码库导航、自动化检查、编码规范、<Term tip="写给 agent 的指引文件，例如 AGENTS.md、CLAUDE.md">steering file</Term> 和工具链）。
+
+**模型调用**
+
+- **[prototype](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)**：搭建一次性原型来回答设计问题，要么用单个可分享的 HTML 文件验证状态和逻辑问题，要么在同一个路由下提供几种截然不同的 UI 方案随时切换。
+- **[diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)**：针对疑难 bug 和性能回退的严谨诊断循环：先建一个遇到这个 bug 就会变红的 feedback loop → 最小化复现 → 提出假设 → 插桩观测 → 修复 → 回归测试。
+- **[research](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md)**：作为后台 agent 运行，对照高可信度的一手资料调研某个问题，把带引用的调研结果整理成 Markdown 文件存进仓库。
+- **[tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md)**：采用 red-green-refactor 循环的测试驱动开发，每次推进一个垂直切片来实现功能或修复 bug。
+- **[domain-modeling](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md)**：主动构建并打磨项目的 domain model：对照 <Term tip="术语表：项目里每个行话词的定义，放在 GLOSSARY.md">glossary</Term> 推敲术语，用边界场景做压力测试，并同步更新 `GLOSSARY.md` 和 ADR。
+- **[codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md)**：设计 <Term tip="深模块：接口很小、背后藏着大量功能的模块">deep module</Term> 的共用规范与词汇表：把大量行为藏在精简的接口背后，接口放在干净的 seam 处，并且能通过这个接口测试。
+- **[code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md)**：从某个固定点开始，沿两个维度审查 diff：**Standards**（是否符合仓库的编码规范，再加上以 Fowler 的 <Term tip="代码坏味道：Martin Fowler 在《重构》里列出的、提示代码该整理的迹象">smell</Term> 清单为基准的检查？）和 **Spec**（是否忠实实现了原始 issue 或 spec？），由并行 subagent 分别执行，避免互相污染。
+- **[pr](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)**：规范 PR 正文该有的结构：用最精简的可视化内容把改动讲清楚，作为摘要；附上改前改后的证据，证明改动确实有效；再给出合并风险判断（属于 <Term tip="单向门是做了就很难撤回的决定，双向门是随时可以退回的决定">one-way door 还是 two-way door</Term>，加上 <Term tip="爆炸半径：出问题时会波及的范围">blast radius</Term>）。
+- **[wizard](https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/SKILL.md)**：生成交互式 bash 向导，一步步引导人类完成只有人才能做的操作：开通基础设施、配置凭据或 CI 密钥、操作陌生的第三方后台，或者执行一次性的迁移与切换。
+
+### 效率 {/* #productivity */}
+
+通用的工作流工具，不限于写代码。
+
+**用户调用**
+
+- **[grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)**：围绕某个计划或设计接受毫不留情的追问，直到设计树的每一个分支都敲定为止。
+- **[handoff](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md)**：把当前对话压缩成一份 <Term tip="交接：把进度和上下文写成文档，让另一个 agent 接着做">handoff</Term> 文档，方便另一个 agent 接着干活。
+- **[teach](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md)**：跨多次会话教您掌握一项新技能或新概念，把当前目录当作有状态的教学工作区。
+- **[to-questionnaire](https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md)**：把您一个人定不了的决策转成一份 Markdown 问卷，发给唯一能回答它的那个人，既可以异步填写，也可以在会上一起填。它追问的是这份问卷怎么发（发给谁、要对方答回什么），而不是议题本身。
+- **[wait-what](https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md)**：只要有条消息没看明白，立刻触发这个技能。agent 会补上您缺的上下文，用大白话和您 `GLOSSARY.md` 里的词汇重新讲一遍。
+
+**模型调用**
+
+- **[grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)**：围绕某个计划、决策或想法对您进行毫不留情的追问，直到设计树的每一个分支都敲定为止。它是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后可复用的基础追问组件。
+- **[writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)**：给 agent 写文档：包括技能、AGENTS.md/CLAUDE.md，以及 agent 顺着别处的引用读到的任何文档。

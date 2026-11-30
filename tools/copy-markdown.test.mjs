@@ -154,6 +154,15 @@ test('图片、视频、站内链接换成绝对地址', async () => {
   ].join('\n'));
 });
 
+test('ThemedImage 写成浅色那张图', async () => {
+  const md = body(await convert([
+    "import ThemedImage from '@theme/ThemedImage';",
+    '',
+    "<ThemedImage alt=\"横幅\" sources={{ light: '/img/light.png', dark: '/img/dark.png' }} />",
+  ].join('\n')));
+  assert.equal(md, `![横幅](${SITE}/img/light.png)`);
+});
+
 test('图注写成斜体段落，里面的术语只留文字', async () => {
   const md = body(await convert([
     '![幻灯片](./img/a.png)',
