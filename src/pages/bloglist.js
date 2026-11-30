@@ -8,6 +8,14 @@ import SWATCHES from '../data/swatches.json';
 
 const POSTS = [
   {
+    title: 'Claude Code 团队如何看待验证',
+    date: '2026-11-30',
+    slug: 'claude-code-verification',
+    category: 'AI',
+    swatch: 'oat',
+    cover: '/img/blog/cover-claude-code-verification.svg',
+  },
+  {
     title: '毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的',
     date: '2026-11-24',
     slug: 'claude-gpt-gemini',
