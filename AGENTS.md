@@ -81,10 +81,10 @@ sidebar_position: 1
 一篇文章一个文件夹 `blog/<slug>/index.md`，正文图片放同一文件夹，用 `![](./xxx.png)` 相对引用；URL 由 frontmatter 的 `slug` 决定。同时在 `src/pages/bloglist.js` 的 `POSTS` 数组里登记：
 
 ```javascript
-{ title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover }
+{ title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover, repost?: '译文'|'转载' }
 ```
 
-`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。
+`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。`repost` 在列表卡片的分类标签旁多显示一个同样式的标签：外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的文章不填。这个标记只放在列表卡片上，文章页里不加转载说明，原文链接只写在文末。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 

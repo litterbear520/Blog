@@ -246,6 +246,11 @@
   padding-top: 20px;
 }
 
+.cardTags {
+  display: flex;
+  gap: 8px;
+}
+
 .cardTag {
   display: inline-block;
   font-size: 0.75rem;
