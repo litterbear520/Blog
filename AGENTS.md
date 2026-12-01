@@ -35,7 +35,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 | `docs/<分类>/` | 笔记；MCP 课程在 `docs/MCP/<课程名>/` |
 | `roadmap/前言/` | `index.md` 是 `/roadmap` 首页（`slug: /`），子目录是三篇 Anthropic 文章的中译和三篇视频转成的文章，图放同目录 |
 | `src/components/` | 组件，清单见其中的 `README.md` |
-| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `skills.js`（SkillHub）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
+| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
 | `src/theme/` | swizzle 覆盖，见下文“主题覆盖” |
 | `src/css/custom.css` | 全局样式和主题令牌 |
 | `src/pages/` | `index.js` 首页、`bloglist.js` 博客列表（`POSTS`）、`skills.js` SkillHub（`/skills`） |
@@ -62,6 +62,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 
 - `MDXComponents/`：注册全局组件；`Table/` 给 markdown 表格套一层 `.md-table` 卡片（组件里手写的 `<table>` 不经过这层）；`Img/` 给 markdown 图片加放大按钮。样式在 `custom.css`「表格」一节。
 - `Admonition/`：补中文默认标签；`Types.js` 注册自定义的 `important` 类型（关键字在三个内容插件的 `admonitions.keywords`）。样式照 GitHub alerts 的图标和配色，但不画左侧竖线，改用 8px 圆角卡片，靠淡底和淡边区分类型。
+- `BlogPostItem/Header/Info/`：包住原组件，在博文标题下的日期行末尾接上 `src/data/reposts.js` 里的“译文”“转载”。
 - `CodeBlock/`：代码块的 ▷ 运行按钮和预录输出面板，配合 `plugins/remark-run-output.js`。
 - `DocCard/Heading/Icon/` 覆盖成空组件，去掉卡片标题前的 emoji；`Icon/` 把深浅切换图标换成 Lucide 线条版；`prism-cursor-theme.js` / `prism-cursor-light-theme.js` 是深浅两套代码主题；`prism-include-languages.js` + `prism-grammar-tweaks.js` 加载语言并细化切分。
 
@@ -81,10 +82,10 @@ sidebar_position: 1
 一篇文章一个文件夹 `blog/<slug>/index.md`，正文图片放同一文件夹，用 `![](./xxx.png)` 相对引用；URL 由 frontmatter 的 `slug` 决定。同时在 `src/pages/bloglist.js` 的 `POSTS` 数组里登记：
 
 ```javascript
-{ title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover, repost?: '译文'|'转载' }
+{ title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover }
 ```
 
-`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。`repost` 在列表卡片的分类标签旁多显示一个同样式的标签：外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的文章不填。这个标记只放在列表卡片上，文章页里不加转载说明，原文链接只写在文末。
+`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。标签显示在两处：列表卡片的分类标签旁，文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 

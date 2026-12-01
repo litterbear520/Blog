@@ -1,0 +1,12 @@
+/* 原组件的容器带上下外边距，基线对齐让标签和日期行落在同一条线上 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+/* pre 留住“ · ”前面的空格，flex 子项会吞掉它 */
+.repost {
+  font-size: 0.9rem;
+  white-space: pre;
+}

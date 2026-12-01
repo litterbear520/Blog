@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import styles from './bloglist.module.css';
 import SWATCHES from '../data/swatches.json';
+import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
@@ -14,7 +15,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'oat',
     cover: '/img/blog/cover-claude-code-verification.svg',
-    repost: '译文',
   },
   {
     title: '毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的',
@@ -23,7 +23,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'olive',
     cover: '/img/blog/cover-claude-gpt-gemini.svg',
-    repost: '转载',
   },
   {
     title: '所有代码都是 slop（除了我的）',
@@ -32,7 +31,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'cactus',
     cover: '/img/blog/cover-all-code-is-slop.svg',
-    repost: '译文',
   },
   {
     title: '构建始终在线的 Agent',
@@ -41,7 +39,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'clay',
     cover: '/img/blog/cover-building-always-on-agents.svg',
-    repost: '译文',
   },
   {
     title: 'Home Repo 模式',
@@ -50,7 +47,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'coral',
     cover: '/img/blog/cover-home-repo-pattern.svg',
-    repost: '译文',
   },
   {
     title: '该用哪个 Claude 模型来构建？Fable、Opus、Sonnet 还是 Haiku',
@@ -59,7 +55,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'plum',
     cover: '/img/blog/cover-which-claude-model.svg',
-    repost: '译文',
   },
   {
     title: 'Agent 记忆的组成部分',
@@ -68,7 +63,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'heather',
     cover: '/img/blog/cover-components-of-agent-memory.svg',
-    repost: '译文',
   },
   {
     title: 'Super-agent 设计探索：迈向更自主的 Agent 系统',
@@ -77,7 +71,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'fig',
     cover: '/img/blog/cover-super-agent-design.svg',
-    repost: '转载',
   },
   {
     title: 'Super-agent是什么',
@@ -94,7 +87,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'sky',
     cover: '/img/blog/cover-demystifying-evals.svg',
-    repost: '译文',
   },
   {
     title: '如何评估语音代理',
@@ -103,7 +95,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'cactus',
     cover: '/img/blog/cover-evaluating-voice-agents.svg',
-    repost: '译文',
   },
   {
     title: '10分钟学会设计Agent架构',
@@ -120,7 +111,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'oat',
     cover: '/img/blog/cover-fold-subagents.svg',
-    repost: '译文',
   },
   {
     title: '如何驯服Claude',
@@ -137,7 +127,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'coral',
     cover: '/img/blog/cover-ambitious-with-ai.svg',
-    repost: '译文',
   },
   {
     title: 'Claude Code mod 入门',
@@ -146,7 +135,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'clay',
     cover: '/img/blog/cover-claude-code-mods-guide.svg',
-    repost: '译文',
   },
   {
     title: '在 Claude 和 Claude Code 中用好 Opus 5.5',
@@ -155,7 +143,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'heather',
     cover: '/img/blog/cover-opus-5-5-guide.svg',
-    repost: '译文',
   },
   {
     title: '语音代理中的记忆问题比你想的更难',
@@ -172,7 +159,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'oat',
     cover: '/img/blog/cover-html-effectiveness.svg',
-    repost: '译文',
   },
   {
     title: '探索你的未知领域',
@@ -279,8 +265,8 @@ export default function BlogListPage() {
                 <div className={styles.cardFooter}>
                   <span className={styles.cardTags}>
                     <span className={styles.cardTag}>{post.category}</span>
-                    {post.repost && (
-                      <span className={styles.cardTag}>{post.repost}</span>
+                    {REPOSTS[post.slug] && (
+                      <span className={styles.cardTag}>{REPOSTS[post.slug]}</span>
                     )}
                   </span>
                   <span className={styles.cardArrow} aria-hidden="true">→</span>
