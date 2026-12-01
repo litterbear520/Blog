@@ -18,22 +18,14 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-docs/多模态探索/image/index/1755149583346.png
 
-# todolist
-/tasks
-
-# superpowers brainstorm mockups
+# brainstorming 的设计文档和草图（仅本地保留，不进仓库）
 .superpowers/
 
-# 设计文档和预览页（仅本地保留，不进仓库）
-/specs
-/plans
+# 本地 HTML 页面（仅本地保留，不进仓库）
 /docs/html
 # 封面预览图（npm run cover -- --preview 的产物）
 /tools/covers/.preview
-# Playwright MCP 浏览器测试产物（截图、控制台日志）
-/.playwright-mcp
 # 实际页面浏览器回归测试截图与结果
 /test-results/
 
