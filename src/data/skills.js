@@ -154,6 +154,69 @@ export const SKILLS = [
     repo: 'https://github.com/vercel-labs/skills',
   },
   {
+    id: 'pstack',
+    name: 'pstack',
+    author: 'poteto',
+    category: '工程',
+    source: '社区',
+    description:
+      '想走得快，先走得深。pstack 帮你少写代码、写更高质量的代码，它的智能体工作流很严谨，可以放心地并行跑。',
+    install: [
+      {
+        label: 'Cursor',
+        command: '/add-plugin pstack',
+      },
+      {
+        label: 'Claude Code：添加插件市场',
+        command: '/plugin marketplace add cursor/plugins',
+      },
+      {
+        label: 'Claude Code：安装插件',
+        command: '/plugin install pstack@cursor-plugins',
+      },
+    ],
+    repo: 'https://github.com/cursor/plugins/tree/main/pstack',
+  },
+  {
+    id: 'modern-web-guidance',
+    name: 'modern-web-guidance',
+    author: 'GoogleChrome',
+    category: '工程',
+    source: '社区',
+    description: '让你的编程智能体跟上最新的网页开发最佳实践。',
+    install: [
+      {
+        label: 'Claude Code：添加插件市场',
+        command: '/plugin marketplace add GoogleChrome/modern-web-guidance',
+      },
+      {
+        label: 'Claude Code：安装插件',
+        command: '/plugin install modern-web-guidance@googlechrome',
+      },
+    ],
+    repo: 'https://github.com/GoogleChrome/modern-web-guidance',
+  },
+  {
+    id: 'html-plan',
+    name: 'html-plan',
+    author: 'anthropics',
+    category: '工程',
+    source: '社区',
+    description:
+      '把实现方案写成一页可交互的 HTML：一棵论点树，每个论点用一个界面草图、状态机、调用栈、数据结构或代码来证明，要你做的决定放在它所改变的论点上。',
+    install: [
+      {
+        label: 'Claude Code：添加插件市场',
+        command: '/plugin marketplace add anthropics/claude-plugins-community',
+      },
+      {
+        label: 'Claude Code：安装插件',
+        command: '/plugin install html-plan@claude-community',
+      },
+    ],
+    repo: 'https://github.com/anthropics/claude-plugins-community/tree/main/html-plan',
+  },
+  {
     id: 'explain',
     name: 'explain',
     author: 'litterbear520',
@@ -237,6 +300,43 @@ export const SKILLS = [
       },
     ],
     repo: 'https://github.com/morluto/rea',
+  },
+  {
+    id: 'socratic-tutor',
+    name: 'socratic-tutor',
+    author: 'janestreet',
+    category: '分析',
+    source: '社区',
+    description:
+      '结构化的苏格拉底式辅导，把一个主题教到掌握：先摸底定级，再给出 0 到 5 级的技能地图，配合间隔复习和最后的评估。',
+    install: [
+      {
+        label: 'npx',
+        command:
+          'npx skills add janestreet/agent_skills --skill socratic-tutor',
+      },
+    ],
+    repo: 'https://github.com/janestreet/agent_skills/tree/master/socratic-tutor',
+  },
+  {
+    id: 'eli5',
+    name: 'eli5',
+    author: 'anthropics',
+    category: '分析',
+    source: '社区',
+    description:
+      '像讲给五岁孩子听一样，用一页极其简单的图解讲清一个东西怎么运作。',
+    install: [
+      {
+        label: 'Claude Code：添加插件市场',
+        command: '/plugin marketplace add anthropics/claude-plugins-community',
+      },
+      {
+        label: 'Claude Code：安装插件',
+        command: '/plugin install eli5@claude-community',
+      },
+    ],
+    repo: 'https://github.com/anthropics/claude-plugins-community/tree/main/eli5',
   },
   {
     id: 'boss-job-analyzer',
