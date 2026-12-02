@@ -1,0 +1,21 @@
+// 图 6：双层上下文交接。T1–T6、Claude Code、Codex、AppThread、ProviderThread 保留原像素。
+window.SPEC = { src: 'src/multi-agent-orchestrator/fig06.jpg', items: [
+  { r: [245, 25, 1130, 80], t: '双层上下文交接（T3 Code）', size: 48, weight: 500, anchor: 'middle' },
+  { r: [334, 116, 614, 154], t: '（完整的对话记录）', size: 28, weight: 500, dx: -14 },
+  { r: [40, 195, 128, 232], t: '上层', size: 28, weight: 500 },
+  { r: [40, 378, 128, 415], t: '中间', size: 28, weight: 500 },
+  { r: [40, 588, 128, 625], t: '下层', size: 28, weight: 500 },
+  { r: [1145, 85, 1310, 150], t: '切回\nCodex', size: 26, weight: 500, anchor: 'middle', lh: 1.15 },
+  { r: [900, 290, 1100, 325], t: '取出 T4–T5', size: 28, weight: 500 },
+  { r: [540, 360, 930, 398], t: '编排器（T3 Code）', size: 32, weight: 600, anchor: 'middle' },
+  { r: [405, 400, 1075, 432], t: 'Codex 已同步到 T3 → 只自动补上 T4–T5', size: 26, weight: 500, anchor: 'middle', pad: 2 },
+  { r: [720, 465, 880, 500], t: '补上增量', size: 28, weight: 500 },
+  { r: [384, 475, 628, 514], t: '（原生 session）', size: 28, weight: 500, dx: -14 },
+  { r: [335, 532, 795, 568], t: 'Codex 原生 session（复用）', size: 27, weight: 500, anchor: 'middle' },
+  { r: [252, 587, 406, 606], t: '缓存复用！', size: 18, weight: 500, anchor: 'middle', bg: '#ffffff', pad: 2 },
+  { r: [507, 630, 628, 663], t: '（补上的）', size: 24, weight: 500, anchor: 'middle', pad: 2 },
+  { r: [765, 615, 915, 650], t: '运行 T6', size: 30, weight: 500, anchor: 'middle' },
+  { r: [995, 532, 1310, 568], t: 'Claude 原生 session', size: 27, weight: 500, anchor: 'middle' },
+  { r: [1038, 651, 1260, 683], t: '已同步到：T5', size: 22, weight: 500, anchor: 'middle' },
+  { r: [60, 712, 1315, 755], t: '编排器只补增量 → T1–T3 的缓存和工具调用记忆都保留', size: 34, weight: 700, anchor: 'middle' },
+]};

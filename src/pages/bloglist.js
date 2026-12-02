@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '如何从零构建多 Agent 编排器',
+    date: '2026-12-02',
+    slug: 'multi-agent-orchestrator',
+    category: 'AI',
+    swatch: 'fig',
+    cover: '/img/blog/cover-multi-agent-orchestrator.svg',
+  },
+  {
     title: 'Claude Code 团队如何看待验证',
     date: '2026-11-30',
     slug: 'claude-code-verification',
