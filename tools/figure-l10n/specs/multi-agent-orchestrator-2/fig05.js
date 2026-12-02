@@ -1,0 +1,21 @@
+// 图 5：工作流的取舍。DAG、Orca / T3 Code、Agent Teams / Paseo、Skill 保留原像素。
+window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig05.jpg', items: [
+  { r: [118, 52, 1255, 115], t: '工作流的取舍：确定性与自主性', size: 54, weight: 700, anchor: 'middle' },
+  { r: [530, 168, 850, 205], t: '写代码的最佳平衡点', size: 28, weight: 600, anchor: 'middle', bg: '#fde9a8', pad: 2 },
+  { r: [83, 210, 385, 248], t: '1. 确定性的图', size: 30, weight: 600, anchor: 'middle' },
+  { r: [622, 242, 758, 280], t: '2. 混合', size: 30, weight: 600, anchor: 'middle' },
+  { r: [1040, 210, 1272, 248], t: '3. 软性引导', size: 30, weight: 600, anchor: 'middle' },
+  { r: [462, 330, 522, 362], t: '规划', size: 27, weight: 600, anchor: 'middle' },
+  { r: [590, 330, 660, 362], t: '编码', size: 27, weight: 600, anchor: 'middle' },
+  { r: [727, 330, 787, 362], t: '测试', size: 27, weight: 600, anchor: 'middle' },
+  { r: [848, 330, 940, 362], t: '审查', size: 27, weight: 600, anchor: 'middle' },
+  { r: [1062, 395, 1145, 420], t: '提示词', size: 22, weight: 500 },
+  { r: [116, 497, 350, 522], t: '节点 + 边 + DAG', size: 25, weight: 500, anchor: 'middle', pad: 1, bg: '#eef1f6', color: '#101010' },
+  { r: [92, 545, 395, 605], t: '可预测，路由不耗 token，\n但探索性任务太死板', size: 23, weight: 500, anchor: 'middle', lh: 1.25 },
+  { r: [488, 560, 900, 590], t: '外层关卡固定，内部执行自由', size: 24, weight: 500, anchor: 'middle' },
+  { r: [1006, 560, 1312, 594], t: '上限最高，下限不稳', size: 24, weight: 500, anchor: 'middle' },
+  { r: [130, 642, 300, 705], t: '确定性\n（控制强）', size: 24, weight: 500, anchor: 'middle', lh: 1.25 },
+  { r: [1092, 642, 1265, 705], t: '自主性\n（自由度高）', size: 24, weight: 500, anchor: 'middle', lh: 1.25 },
+  { r: [300, 708, 1078, 745], t: '原则：关卡和预算归代码，执行归模型。', size: 28, weight: 500, anchor: 'middle',
+    segs: [{ t: '原则：', weight: 700 }, { t: '关卡和预算归代码，执行归模型。' }] },
+]};

@@ -1,6 +1,6 @@
 ---
 slug: multi-agent-orchestrator
-title: 如何从零构建多 Agent 编排器
+title: 如何从零构建多 Agent 编排器（上）
 date: 2026-12-02
 image: /img/blog/hero-multi-agent-orchestrator.jpg
 description: 把 Claude Code、Codex 这样的 harness 组成一支团队，编排器要解决能力注入、Agent 间通信、状态容错和上下文交接四个问题；T3 Code 和 Orca 在每一层各有不同的取舍。
@@ -147,7 +147,7 @@ T3 Code 的解法是把一次对话拆成两层：
 - **状态与容错**：用 Transactional Outbox 扛住崩溃，用 Task / Dispatch 分离挡住过期的 Worker。
 - **上下文交接**：用两层记录追踪对话，配合增量同步，保住每个 harness 各自的提示词缓存和工具调用记忆。
 
-下一篇文章，我们会继续探讨编排工具的另外几个方面：
+[下一篇文章](/blog/multi-agent-orchestrator-2)，我们会继续探讨编排工具的另外几个方面：
 
 - 如何在底层驱动各个 harness？
 - 多个 Agent 同时干活时，怎么避免冲突？

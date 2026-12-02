@@ -1,0 +1,22 @@
+// 图 2：编排器驱动 harness 的三个阶段。Headless CLI、SDK A/B/C、stream-json、CLI、Claude Code / Codex、ACP 保留原像素。
+window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig02.jpg', items: [
+  { r: [95, 55, 1280, 112], t: '编排器怎样驱动 harness：三个阶段', size: 52, weight: 700, anchor: 'middle' },
+  { r: [475, 212, 680, 252], t: '原生 SDK', size: 34, weight: 600 },
+  { r: [935, 162, 1145, 190], t: '当下的务实做法', size: 24, weight: 500, anchor: 'middle', bg: '#fde9a8' },
+  { r: [1058, 212, 1175, 252], t: '混合', size: 34, weight: 600 },
+  { r: [120, 305, 305, 345], t: '编排器', size: 30, weight: 600, anchor: 'middle' },
+  { r: [468, 305, 652, 345], t: '编排器', size: 30, weight: 600, anchor: 'middle' },
+  { r: [776, 413, 950, 453], t: '编排器', size: 30, weight: 600, anchor: 'middle' },
+  { r: [278, 410, 370, 472], t: '难以\n干预', size: 23, weight: 500, lh: 1.25 },
+  { r: [986, 292, 1086, 350], t: '私有\n协议', size: 23, weight: 500, anchor: 'middle', lh: 1.2 },
+  { r: [985, 522, 1092, 552], t: '标准', size: 23, weight: 500, anchor: 'middle' },
+  { r: [1128, 548, 1322, 608], t: '长尾 / 开源\nharness', size: 24, weight: 500, anchor: 'middle', lh: 1.2 },
+  { r: [93, 628, 280, 662], t: '接入简单', size: 28, weight: 500 },
+  { r: [93, 665, 345, 699], t: '单向的轮次管道', size: 28, weight: 500 },
+  { r: [93, 702, 358, 736], t: '遇到审批就卡住', size: 28, weight: 500 },
+  { r: [445, 628, 688, 662], t: '真正的双向通信', size: 28, weight: 500 },
+  { r: [445, 665, 672, 699], t: '运行中途可干预', size: 28, weight: 500 },
+  { r: [445, 702, 692, 736], t: '适配成本高', size: 28, weight: 500 },
+  { r: [890, 640, 1182, 674], t: '旗舰功能齐全', size: 28, weight: 500 },
+  { r: [890, 677, 1215, 711], t: '其余共用一个适配层', size: 28, weight: 500 },
+]};
