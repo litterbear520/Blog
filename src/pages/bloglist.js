@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '你的雄心是 Agent 的瓶颈',
+    date: '2026-12-02',
+    slug: 'ambition-agent-bottleneck',
+    category: 'AI',
+    swatch: 'peach',
+    cover: '/img/blog/cover-ambition-agent-bottleneck.svg',
+  },
+  {
     title: '如何从零构建多 Agent 编排器',
     date: '2026-12-02',
     slug: 'multi-agent-orchestrator',

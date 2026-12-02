@@ -79,6 +79,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 
 | 文章 slug | 底色 | 封面文件 | 配方 |
 | ---- | ---- | ---- | ---- |
+| ambition-agent-bottleneck | peach | cover-ambition-agent-bottleneck.svg，头图 hero-ambition-agent-bottleneck.jpg | recipes/ambition-agent-bottleneck.js |
 | multi-agent-orchestrator | fig | cover-multi-agent-orchestrator.svg，头图 hero-multi-agent-orchestrator.jpg | recipes/multi-agent-orchestrator.js |
 | claude-code-verification | oat | cover-claude-code-verification.svg | recipes/claude-code-verification.js |
 | claude-gpt-gemini | olive | cover-claude-gpt-gemini.svg | recipes/claude-gpt-gemini.js |

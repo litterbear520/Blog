@@ -1,6 +1,7 @@
 // 译文和转载的博文：slug → 标签。博客列表卡片和文章页标题下的日期行都读这一份。
 // 外文翻成中文写 '译文'，搬运中文文章或把视频整理成文写 '转载'，自己写的文章不登记。
 export default {
+  'ambition-agent-bottleneck': '译文',
   'multi-agent-orchestrator': '译文',
   'claude-code-verification': '译文',
   'claude-gpt-gemini': '转载',
