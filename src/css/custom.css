@@ -351,6 +351,23 @@ html.docs-doc-id-AI编程\/pstack .tabs-container > .margin-top--md {
   margin-top: 0.5rem !important;
 }
 
+/* 这份指南链接很多（一页最多 26 个），术语的陶土色虚线和链接下划线撞色：
+   术语平时用灰色细虚线，悬停或键盘聚焦时才变陶土色；行内代码去掉边框只留淡底，折行时两段各自带底 */
+html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'] {
+  text-decoration-color: var(--th-text-3);
+  text-decoration-thickness: 1px;
+}
+
+html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term']:is(:hover, :focus-visible) {
+  text-decoration-color: var(--th-accent);
+}
+
+html.docs-doc-id-AI编程\/pstack .markdown :not(pre) > code {
+  border-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* 正文用次级灰，加粗与标题回到主文字色 */
 .markdown strong {
   color: var(--th-text);
