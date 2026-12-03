@@ -14,7 +14,8 @@
 :root {
   --th-page: #f9f9f7;          /* 页面底 */
   --th-surface-1: #fcfcfb;     /* 卡片 / 代码块底 */
-  --th-surface-2: #ffffff;     /* 行内代码 / 弹层底 */
+  --th-surface-2: #ffffff;     /* 弹层底 */
+  --th-inline-code-bg: rgba(0, 0, 0, 0.05); /* 行内代码底：浅色下纯白和页面底分不开，用一层淡黑 */
   --th-text: #0b0b0b;          /* 标题、强调文字 */
   --th-text-2: #52514e;        /* 正文 */
   --th-text-3: #6d6b66;        /* 次要信息；页面底上约 5:1，小字也够 4.5:1 */
@@ -151,6 +152,7 @@ html[data-theme='dark'] {
   --th-page: #151515;
   --th-surface-1: #20201f;
   --th-surface-2: #2c2c2a;
+  --th-inline-code-bg: var(--th-surface-2);
   --th-text: #f0efec;
   --th-text-2: #c3c2b7;
   --th-text-3: #898781;
@@ -333,7 +335,7 @@ html.docs-doc-id-AI编程\/pstack .theme-doc-markdown > :is(.theme-code-block, .
 }
 
 /* 这份指南链接很多（一页最多 26 个），术语的陶土色虚线和链接下划线撞色：
-   术语平时用灰色细虚线，悬停或键盘聚焦时才变陶土色；行内代码去掉边框只留淡底，折行时两段各自带底 */
+   术语平时用灰色细虚线，悬停或键盘聚焦时才变陶土色 */
 html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'] {
   text-decoration-color: var(--th-text-3);
   text-decoration-thickness: 1px;
@@ -341,12 +343,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
 
 html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term']:is(:hover, :focus-visible) {
   text-decoration-color: var(--th-accent);
-}
-
-html.docs-doc-id-AI编程\/pstack .markdown :not(pre) > code {
-  border-color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 /* 正文用次级灰，加粗与标题回到主文字色 */
@@ -827,11 +823,13 @@ html[data-theme] .theme-code-block pre.prism-code {
   box-shadow: inset 3px 0 0 var(--th-code-removed-bar);
 }
 
-/* 行内代码：中性底 + 一圈细边框，文字随正文色（只针对文本中的 code，不影响代码块） */
+/* 行内代码：只有一层淡底、没有边框，文字随正文色；折行时两段各自带底。只针对文本中的 code，不影响代码块 */
 :not(pre) > code {
-  background-color: var(--th-surface-2);
+  background-color: var(--th-inline-code-bg);
   color: inherit;
-  border: 1px solid var(--th-line);
+  border: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   padding: 1px 6px;
   border-radius: 8px;
   font-size: 0.875em;
