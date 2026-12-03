@@ -39,7 +39,7 @@ import Diagram from '@site/src/components/Diagram';
 </TabItem>
 </Tabs>
 
-这是一条典型的 Bug fix 提示词。“repro first”（先复现）是一条实打实的约束，而不是客套话，playbook 会严格照办。您可以看着待办列表被 Bug fix 的步骤一条条填满。
+这是一条典型的 Bug fix 提示词。“先复现”是一条实打实的约束，而不是客套话，playbook 会严格照办。您可以看着待办列表被 Bug fix 的步骤一条条填满。
 
 ## 提示词里该写什么 {/* #what-goes-in-a-prompt */}
 
@@ -49,7 +49,7 @@ import Diagram from '@site/src/components/Diagram';
 - **完成检查**：必须能明确判定通过还是失败。“把它改好”或“先弄上一个小时”都不算有效的检查标准。
 - **您想看到的证据**：要求它给出真实的命令输出、操作流程录屏、实际写进存储的值，或者改动前后的对比数据。
 - **您已经掌握的线索**：一个现象、一步复现方式、一行日志或一个链接，都能帮 Agent 省下大量搜索时间。
-- **真正的约束条件**：“repro first”（先复现）、“don't change any code yet”（先不要改任何代码）、“zero behavior change”（行为零改动）和“let me review before proceeding”（继续之前先让我审一下），每一句都会切实改变 Agent 的做法。
+- **真正的约束条件**：“先复现”、“先不要改任何代码”、“行为零改动”和“继续之前先让我审一下”，每一句都会切实改变 Agent 的做法。
 
 下面这条提示词把这五样都占全了：
 
@@ -169,7 +169,7 @@ keep going until done
 
 这么简短照样管用，是因为 playbook 替您撑起了流程结构，而 <Term tip="Cursor 的自定义模式：把一个技能挂在整段对话上，每一轮都在上下文里">Custom Mode</Term> 会让 `/poteto-mode` 在每一轮都留在上下文里。[安装和配置 pstack](./01-setup.mdx#run-your-first-task) 演示了怎么开启 Custom Mode。您的话负责传达意图，技能负责守住严谨度。
 
-## 用“new task”切换任务 {/* #switch-tasks-with-new-task */}
+## 用“新任务”切换任务 {/* #switch-tasks-with-new-task */}
 
 聊得久的对话会攒下上一个任务的上下文。换话题时，请直接说出来：
 
@@ -184,13 +184,13 @@ keep going until done
 <TabItem value="zh" label="中文">
 
 ```text
-/poteto-mode new task. 查清楚为什么退出登录后缓存项还在。先不要改任何代码。
+/poteto-mode 新任务。查清楚为什么退出登录后缓存项还在。先不要改任何代码。
 ```
 
 </TabItem>
 </Tabs>
 
-“new task”（新任务）会告诉 `/poteto-mode` 重新匹配 playbook，而不是接着跑上一个。“don't change any code yet”（先不要改任何代码）则会把这次任务路由到 Investigation playbook。要是漏掉这两句，正跑到 Feature playbook 一半的 `/poteto-mode` 往往会把您的提问当成这个功能的下一步。
+“新任务”会告诉 `/poteto-mode` 重新匹配 playbook，而不是接着跑上一个。“先不要改任何代码”则会把这次任务路由到 Investigation playbook。要是漏掉这两句，正跑到 Feature playbook 一半的 `/poteto-mode` 往往会把您的提问当成这个功能的下一步。
 
 ## 给并行任务独立的工作环境 {/* #give-parallel-work-its-own-machine */}
 
@@ -209,7 +209,7 @@ keep going until done
 <TabItem value="zh" label="中文">
 
 ```text
-/poteto-mode new task. 从 <base> 切出一个新 worktree 和分支，然后把解析器的改动移植过去。
+/poteto-mode 新任务。从 <base> 切出一个新 worktree 和分支，然后把解析器的改动移植过去。
 ```
 
 </TabItem>

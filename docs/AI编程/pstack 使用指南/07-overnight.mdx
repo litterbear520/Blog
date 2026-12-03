@@ -41,7 +41,7 @@ keep a decision log. don't ask me before committing.
 <TabItem value="zh" label="中文">
 
 ```text
-/poteto-mode im going to bed. 基于 <base> 新建一个干净的 worktree，把所有调用方都迁移到新的解析器。
+/poteto-mode 我要去睡了。基于 <base> 新建一个干净的 worktree，把所有调用方都迁移到新的解析器。
 完成的定义是：不再有任何旧调用方、所有解析器测试样例全部通过、旧 api 删除干净。
 记一份 decision log。提交代码前不用问我。
 /loop 一直跑到完成。如果几个小时后确实卡死了，就停下来写清楚卡在哪。
@@ -52,16 +52,16 @@ keep a decision log. don't ask me before committing.
 
 逐行看一遍，每一句都在为您省去什么麻烦：
 
-- “im going to bed”（我要睡了）会覆盖这段会话里默认的请示习惯，Agent 看到后就不再频繁停下来问您，而是持续推进。
-- “done means...”（完成的定义是……）把抽象目标落成了每一轮都能直接跑的检查项。
-- “fresh worktree off `<base>`”（基于 `<base>` 新建一个干净的 worktree）把这次运行隔离出来，不会和您手头开着的其他工作互相打架。
-- “don't ask me before committing”（提交前别问我）提前把权限批好，免得 Agent 卡在等您确认这一步。
+- “我要去睡了”会覆盖这段会话里默认的请示习惯，Agent 看到后就不再频繁停下来问您，而是持续推进。
+- “完成的定义是……”把抽象目标落成了每一轮都能直接跑的检查项。
+- “基于 `<base>` 新建一个干净的 worktree”把这次运行隔离出来，不会和您手头开着的其他工作互相打架。
+- “提交前别问我”提前把权限批好，免得 Agent 卡在等您确认这一步。
 - `/loop` 是 Cursor 内置的唤醒机制，不是 pstack 的技能。[Autonomous run](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md) <Term tip="剧本：poteto-mode 里一类任务的固定步骤，例如 Bug fix、Feature">playbook</Term> 用它在事件到来时或按固定间隔被唤醒，重新检查完成条件。
 - 退路条款允许 Agent 遇到真正的死胡同时停下来并写明原因，这比让它硬撑八个小时、把目标偷偷曲解成别的东西强得多。
 
 因为您要离开一阵再回来验收，`/poteto-mode` 会把任务转交给 [`/figure-it-out`](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md)。它会在动任何代码之前先规划好整个运行的各个阶段，并把 decision log 接进流程。
 
-如果想中途主动停下，直接告诉 Agent 暂停，或者说您马上要离线、要重启 Cursor。[Pause safely](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md) playbook 会把当前这一步收尾或回退干净，提交一个中途进度检查点，并写下一份续接说明。回头新开一段对话时，Agent 会通过 Session pickup playbook 读这份说明接着往下做。说“keep going”（继续）绝不会触发暂停。
+如果想中途主动停下，直接告诉 Agent 暂停，或者说您马上要离线、要重启 Cursor。[Pause safely](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md) playbook 会把当前这一步收尾或回退干净，提交一个中途进度检查点，并写下一份续接说明。回头新开一段对话时，Agent 会通过 Session pickup playbook 读这份说明接着往下做。说“继续”绝不会触发暂停。
 
 ## 循环整晚都在做什么 {/* #what-the-loop-does-all-night */}
 
@@ -198,7 +198,7 @@ pstack 内置了这样一套针对 Slack 问题反馈的[自动化任务包](htt
 
 :::warning[误区]
 
-时间长度不是完成条件。“work on this for 4 hours”（在这个任务上干 4 个小时）没给 Agent 任何可以核验的标准，您早上醒来收获的只是四个小时的瞎忙，而不是想要的结果。交给 `/loop` 的，必须是一个能明确判出“通过”或“失败”的条件。
+时间长度不是完成条件。“在这个任务上干 4 个小时”没给 Agent 任何可以核验的标准，您早上醒来收获的只是四个小时的瞎忙，而不是想要的结果。交给 `/loop` 的，必须是一个能明确判出“通过”或“失败”的条件。
 
 :::
 

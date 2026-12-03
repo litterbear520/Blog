@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 </TabItem>
 </Tabs>
 
-这样一来，Agent 手头就有了三项能直接跑的检查，而不用去揣摩您是否满意。回复回来时，里面应当附上实际执行的命令和输出。如果某项检查没能跑起来，靠谱的回复会如实标为“inconclusive”（无法定论）。一份语气笃定却拿不出证据的回复，本身就是危险信号。
+这样一来，Agent 手头就有了三项能直接跑的检查，而不用去揣摩您是否满意。回复回来时，里面应当附上实际执行的命令和输出。如果某项检查没能跑起来，靠谱的回复会如实标为“无法定论”。一份语气笃定却拿不出证据的回复，本身就是危险信号。
 
 检查方式要和改动类型相匹配：
 
@@ -79,7 +79,7 @@ import TabItem from '@theme/TabItem';
 6. 放在用户实际等待的端到端路径上，这项提升真的有意义吗？
 7. 实际要做的工作，真的发生在计时区间之内吗？
 
-最后它会给出结论：faster（更快）、slower（更慢）、no measurable difference（无明显差异）或 inconclusive（无法定论），并附上运行次数、数值区间和瓶颈所在。只要说不出瓶颈在哪，或者其中一方没按生产配置调优，它就会判为 inconclusive。`/poteto-mode` 在 Perf issue 和 Hillclimb playbook 里已经内置了这套核查；如果是您在这两个 playbook 之外自己测的数字，或者别人报上来的提速好得不太真实，就可以手动调用它。这个技能正是 [Explain the Number](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md) 原则的落地形式。
+最后它会给出结论：更快、更慢、没有可测出的差异或无法定论，并附上运行次数、数值区间和瓶颈所在。只要说不出瓶颈在哪，或者其中一方没按生产配置调优，它就会判为无法定论。`/poteto-mode` 在 Perf issue 和 Hillclimb playbook 里已经内置了这套核查；如果是您在这两个 playbook 之外自己测的数字，或者别人报上来的提速好得不太真实，就可以手动调用它。这个技能正是 [Explain the Number](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md) 原则的落地形式。
 
 ## 为项目创建验证技能 {/* #create-a-project-verification-skill */}
 

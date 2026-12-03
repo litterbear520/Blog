@@ -177,7 +177,7 @@ ask /arena for a second opinion on this thread and our approach
 </TabItem>
 </Tabs>
 
-里面的限定词非常管用。“don't change anything yet”（先别改任何东西）保证它只看不改，不挑小毛病的规矩则提前滤掉噪音，让留下来经复核确认的问题每条都值得您花时间看。
+里面的限定词非常管用。“先别改任何东西”保证它只看不改，不挑小毛病的规矩则提前滤掉噪音，让留下来经复核确认的问题每条都值得您花时间看。
 
 ## 通过失败测试来修 bug {/* #fix-a-bug-through-a-failing-test */}
 
@@ -198,7 +198,7 @@ ask /arena for a second opinion on this thread and our approach
 </TabItem>
 </Tabs>
 
-“if there's a cheap test path”（如果有低成本的测试路径）这句话很关键。硬拿脆弱的 mock 拼出一条测试，证明力反而不如直接跑真实命令；加上这句，playbook 就可以如实说明这一点，改用真实命令。
+“如果有低成本的测试路径”这句话很关键。硬拿脆弱的 mock 拼出一条测试，证明力反而不如直接跑真实命令；加上这句，playbook 就可以如实说明这一点，改用真实命令。
 
 ## 带着证据复现并修复问题反馈 {/* #repro-and-fix-a-report-with-proof */}
 
@@ -219,7 +219,7 @@ ask /arena for a second opinion on this thread and our approach
 </TabItem>
 </Tabs>
 
-“if it repros on main”（如果在 main 上能复现）能让任务在 bug 已经不存在时提前收手。附上的录屏让您甚至不用先看 <Term tip="这次改动前后的差异">diff</Term>，就能先确认问题确实修好了。
+“如果在 main 上能复现”能让任务在 bug 已经不存在时提前收手。附上的录屏让您甚至不用先看 <Term tip="这次改动前后的差异">diff</Term>，就能先确认问题确实修好了。
 
 ## 证明常规测试很难触及的性质 {/* #prove-a-property-tests-rarely-reach */}
 
@@ -261,7 +261,7 @@ ask /arena for a second opinion on this thread and our approach
 </TabItem>
 </Tabs>
 
-它会给出 faster（更快）、slower（更慢）、no measurable difference（无明显差异）或 inconclusive（无法定论）的结论，并附上运行次数、数值区间和瓶颈所在。
+它会给出更快、更慢、没有可测出的差异或无法定论的结论，并附上运行次数、数值区间和瓶颈所在。
 
 ## 别再一遍遍纠正同一个错误 {/* #stop-correcting-the-same-mistake */}
 
@@ -318,7 +318,7 @@ im going to bed, keep going autonomously until every fixture passes. do not stop
 <TabItem value="zh" label="中文">
 
 ```text
-im going to bed，自己一直跑下去，直到所有测试样例都通过。不要停。记一份 decision log，我明天早上回来审查。
+我要去睡了，你自己一直跑下去，直到所有测试样例都通过。不要停。记一份 decision log，我明天早上回来审查。
 ```
 
 </TabItem>
@@ -358,7 +358,7 @@ apply prove it works. show me the real output, not the build log.
 <TabItem value="zh" label="中文">
 
 ```text
-用 prove it works。给我看真实运行输出，别给我看构建日志。
+按 Prove It Works 原则来。给我看真实运行输出，别给我看构建日志。
 ```
 
 </TabItem>
@@ -403,12 +403,12 @@ apply prove it works. show me the real output, not the build log.
 
 ## 常见误区 {/* #the-pitfalls */}
 
-- **在提示词里逐个列技能名**：写“use /architect then /arena then /interrogate”（先用 /architect，再用 /arena，最后用 /interrogate）会打乱 playbook 原本排好的步骤。说清目标和约束就行，只有在需要覆盖默认行为时才点名技能。
-- **完成条件含糊不清**：“make it better”（把它改好一点）没给 `/loop` 任何可以检查的标准。要给出一条能明确判出通过或失败的命令或 <Term tip="产物：改动实际产出、能拿来检查的东西，例如命令输出、截图、写进数据库的值">artifact</Term>。
+- **在提示词里逐个列技能名**：写“先用 /architect，再用 /arena，最后用 /interrogate”会打乱 playbook 原本排好的步骤。说清目标和约束就行，只有在需要覆盖默认行为时才点名技能。
+- **完成条件含糊不清**：“把它改好一点”没给 `/loop` 任何可以检查的标准。要给出一条能明确判出通过或失败的命令或 <Term tip="产物：改动实际产出、能拿来检查的东西，例如命令输出、截图、写进数据库的值">artifact</Term>。
 - **一上来就把自己的病因猜测塞给 Agent**：您指哪，Agent 就会一头扎去查哪。先让它用自己的话复述问题，再分享您的直觉。
 - **拿第一个方案就动手**：只试一次，就会被模型最先想到的那种结构锁死。先要几个原型，或者跑一遍 `/architect`，凭证据做选择。
 - **死抠一份没有代码支撑的抽象计划**：对还没有代码落地的计划做对抗式审查，只会凭空造出一堆永远不会发生的风险。先用原型把悬而未决的问题验证清楚，再审查真正做出来的东西。
-- **多个 Agent 共用同一个 <Term tip="工作树：同一个 git 仓库再检出一份独立的工作目录，各自一个分支，互不干扰">worktree</Term>**：它们会互相覆盖改动，最后谁也分不清哪一行是哪个 Agent 改的。要么让它们作为云端 Agent 跑，要么在提示词里写上“own worktree per attempt”（每次尝试各用独立的 worktree）。
+- **多个 Agent 共用同一个 <Term tip="工作树：同一个 git 仓库再检出一份独立的工作目录，各自一个分支，互不干扰">worktree</Term>**：它们会互相覆盖改动，最后谁也分不清哪一行是哪个 Agent 改的。要么让它们作为云端 Agent 跑，要么在提示词里写上“每次尝试各用独立的 worktree”。
 - **还没信得过循环就放手让它循环**：一个连自己成果都验不了的循环，只会更快地制造未经核验的改动。先把验证技能跑顺再说。
 - **轻信未经核查的数字**：缓存预热或者代码路径根本没走到，都能造出假的提速。数字发出去之前，先跑一遍 `/benchmark-checklist`。
 - **靠手动反复纠正同一个错**：在对话里纠正一次，只对这一次运行有效。用 `/correct` 把约束落进仓库，往后再也不会重演。
