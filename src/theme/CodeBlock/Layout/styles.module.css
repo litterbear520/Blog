@@ -12,7 +12,7 @@
   border-radius: inherit;
 }
 
-/* 表头：左边标题或语言名（小号等宽、次要文字色），右边按钮；高度固定，按钮在浏览器里才渲染，水合前后不跳 */
+/* 表头：左边标题或语言名（等宽、和代码正文同号、次要文字色，照 Academy），右边按钮；高度固定，按钮在浏览器里才渲染，水合前后不跳 */
 .codeBlockHeader {
   display: flex;
   align-items: center;
@@ -22,7 +22,7 @@
   padding: 0 0.375rem 0 1rem;
   border-bottom: 1px solid var(--th-code-border);
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--th-text-3);
 }
 
