@@ -12,16 +12,51 @@
   border-radius: inherit;
 }
 
-.codeBlockTitle {
-  border-bottom: 1px solid var(--ifm-color-emphasis-300);
-  font-size: var(--ifm-code-font-size);
-  font-weight: 500;
-  padding: 0.75rem var(--ifm-pre-padding);
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
+/* 表头：左边标题或语言名（小号等宽、次要文字色），右边按钮；高度固定，按钮在浏览器里才渲染，水合前后不跳 */
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.375rem 0 1rem;
+  border-bottom: 1px solid var(--th-code-border);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--th-text-3);
 }
 
-.codeBlockTitle + .codeBlockContent .codeBlock {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+/* 长标题在窄屏上单行省略，按钮组不被挤走 */
+.codeBlockLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codeBlockHeader .headerButtons {
+  position: static;
+  flex-shrink: 0;
+}
+
+/* 没有表头的代码块：左栏是代码（横向滚动只在这一栏里），右栏是按钮，贴在右上角 */
+.headlessContent {
+  display: flex;
+  align-items: flex-start;
+}
+
+.headlessContent > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 按钮在浏览器里才渲染，这一栏先占住一个按钮的宽度，水合后代码栏不会突然变窄太多 */
+.headlessButtons {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  padding: 0.375rem 0.375rem 0 0;
+}
+
+.headlessButtons .headlessButtonGroup {
+  position: static;
 }

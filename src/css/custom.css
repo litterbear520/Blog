@@ -19,6 +19,8 @@
   --th-text-2: #52514e;        /* 正文 */
   --th-text-3: #6d6b66;        /* 次要信息；页面底上约 5:1，小字也够 4.5:1 */
   --th-line: rgba(11, 11, 11, 0.1);
+  --th-code-bg: var(--th-surface-1);   /* 代码块和提示词卡片的底 */
+  --th-code-border: var(--th-line);    /* 代码块外框、表头分隔线 */
   --th-line-strong: rgba(11, 11, 11, 0.2);
   --th-fill: rgba(11, 11, 11, 0.05);
   --th-fill-2: rgba(11, 11, 11, 0.1);
@@ -153,6 +155,8 @@ html[data-theme='dark'] {
   --th-text-2: #c3c2b7;
   --th-text-3: #898781;
   --th-line: rgba(255, 255, 255, 0.1);
+  --th-code-bg: #181818;               /* Cursor Dark 的 editor.background */
+  --th-code-border: #262626;           /* Cursor Dark 的 editorGroup.border */
   --th-line-strong: rgba(255, 255, 255, 0.2);
   --th-fill: rgba(255, 255, 255, 0.05);
   --th-fill-2: rgba(255, 255, 255, 0.1);
@@ -320,35 +324,10 @@ html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h5 {
   font-weight: 600;
 }
 
-/* pstack 使用指南：每章有几到二十几条示例提示词，每条是一组 English / 中文 标签页。
-   这里把提示词做成 Academy 那样的素净文本框：去掉仿窗口的三点和顶部留白、自动折行、
-   标签栏压薄、前后留白收紧。只对这份指南生效（<html> 上的类名在空格处断开，
-   所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类） */
-html.docs-doc-id-AI编程\/pstack .theme-code-block::before {
-  content: none;
-}
-
-html.docs-doc-id-AI编程\/pstack .theme-code-block pre {
-  padding-top: 0 !important;
-}
-
-html.docs-doc-id-AI编程\/pstack .theme-code-block code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  padding-right: 3.5rem;
-}
-
-html.docs-doc-id-AI编程\/pstack :is(.theme-doc-markdown) > :is(.theme-code-block, .tabs-container) {
+/* pstack 使用指南：每章有几到二十几条示例提示词，代码块和提示词卡片前后的留白收紧一些。
+   只对这份指南生效（<html> 上的类名在空格处断开，所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类） */
+html.docs-doc-id-AI编程\/pstack .theme-doc-markdown > :is(.theme-code-block, .prompt-card) {
   margin-block: 1.5rem;
-}
-
-html.docs-doc-id-AI编程\/pstack .tabs-container > .tabs .tabs__item {
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-}
-
-html.docs-doc-id-AI编程\/pstack .tabs-container > .margin-top--md {
-  margin-top: 0.5rem !important;
 }
 
 /* 这份指南链接很多（一页最多 26 个），术语的陶土色虚线和链接下划线撞色：
@@ -542,7 +521,7 @@ html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-d
   margin: 1rem 0;
 }
 
-:is(.theme-doc-markdown, .blog-post-page .markdown) > :is(.theme-code-block, .theme-admonition, .md-table, .tabs-container) {
+:is(.theme-doc-markdown, .blog-post-page .markdown) > :is(.theme-code-block, .theme-admonition, .md-table, .tabs-container, .prompt-card) {
   margin-block: 2rem;
 }
 
@@ -768,46 +747,28 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   object-fit: contain;
 }
 
-/* macOS 三点装饰 */
-.theme-code-block {
+/* 代码块外框（照 Academy）：边框、圆角、底色都画在最外层容器上，表头、代码、预录输出是框里的三段，
+   段与段之间一条细线。表头见 src/theme/CodeBlock/Layout，提示词卡片见 src/theme/Tabs */
+html[data-theme] .theme-code-block {
   position: relative;
+  border: 1px solid var(--th-code-border);
+  border-radius: 12px;
+  background: var(--th-code-bg);
+  box-shadow: none;
+  overflow: hidden;
 }
 
-/* 无 title 时：三点显示在代码块左上角 */
-.theme-code-block:not(:has([class*="codeBlockTitle"]))::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: #ff5f57;
-  box-shadow: 20px 0 0 #febc2e, 40px 0 0 #28c840;
-  z-index: 1;
+/* 提示词卡片里的代码块只留代码：外框、表头、按钮都由卡片提供 */
+html[data-theme] .theme-code-block.code-block--in-prompt-card {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
 }
 
-.theme-code-block:not(:has([class*="codeBlockTitle"])) pre {
-  padding-top: 36px !important;
-}
-
-/* 有 title 时：三点显示在 title 栏左侧 */
-[class*="codeBlockTitle"] {
-  position: relative;
-  padding-left: 72px !important;
-}
-
-[class*="codeBlockTitle"]::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 12px;
-  transform: translateY(-50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: #ff5f57;
-  box-shadow: 20px 0 0 #febc2e, 40px 0 0 #28c840;
+/* 提示词卡片里的提示词自动折行：一两段话的提示词横向滚动读不完 */
+.prompt-card .prism-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* 代码块正文：14px / 22px（0.875rem，跟随浏览器字号设置），无连字（Cursor 默认关闭 fontLigatures） */
@@ -816,17 +777,13 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   font-variant-ligatures: none;
 }
 
-/* 代码块外框圆角 12px（照 Academy）；全站 pre 的 8px 留给其他组件。
-   只选代码本体 pre.prism-code，别碰运行输出面板里的 pre；特异性 (0,3,2) 高过下面带 !important 的
-   [data-theme='dark'] pre，和后面的 run-output-open 同级，靠后的 run-output-open 胜出。
-   带 title 的代码块：标题栏下面的代码区顶部不要圆角 */
+/* 代码本体不再自带外框：全站 pre 和 [data-theme='dark'] pre 都带 !important 的底色、边框和圆角，
+   这里特异性 (0,3,2) 高过它们，底色交给外层容器，浅色下也就不会出现 prism 主题的冷灰底和暖白框拼在一起 */
 html[data-theme] .theme-code-block pre.prism-code {
-  border-radius: 12px !important;
-}
-
-html[data-theme] .theme-code-block:has([class*='codeBlockTitle']) pre.prism-code {
-  border-top-left-radius: 0 !important;
-  border-top-right-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0;
 }
 
 /* 暗色代码块容器：取 Cursor Dark 的 editor.background / editorGroup.border；
@@ -891,42 +848,16 @@ pre {
   scrollbar-color: #6d6b67 #1a1a1a;
 }
 
-/* 代码块复制按钮样式 */
-[data-theme='dark'] button[class*='copyButton'] {
-  background-color: #2a2a2a !important;
-  border: 1px solid #404040 !important;
-  color: #cccccc !important;
-}
-
-[data-theme='dark'] button[class*='copyButton']:hover {
-  background-color: #404040 !important;
-}
 
 
 /* ---- 代码块预录输出面板（```python run + ```output，见 plugins/remark-run-output.js）---- */
-html[data-theme] .theme-code-block.run-output-open pre {
-  border-bottom-left-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
-  margin-bottom: 0;
-}
-
 .run-output {
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.875rem; /* 与代码块正文同号 */
   line-height: 1.6;
   color: var(--th-text-2);
-  background: var(--prism-background-color);
-  border-top: 1px solid var(--th-line);
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
-
-[data-theme='dark'] .run-output {
-  background: #181818;
-  border: 1px solid #262626;
-  border-top-color: #2e2e2e;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
+  background: transparent;
+  border-top: 1px solid var(--th-code-border);
 }
 
 /* 图标 + 输出排成一行：图标是行首标记，和第一行输出对齐，文字紧随其后 */
@@ -1097,8 +1028,8 @@ html {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem);
 }
 
-.theme-code-block:target pre,
-.theme-code-block:target .run-output {
+/* 选择器带上 html[data-theme]，才盖得过上面外框规则里的 box-shadow: none */
+html[data-theme] .theme-code-block:target {
   animation: code-target-flash 2s ease-out;
 }
 
@@ -1113,8 +1044,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-code-block:target pre,
-  .theme-code-block:target .run-output {
+  html[data-theme] .theme-code-block:target {
     animation: none;
     box-shadow: 0 0 0 2px var(--th-accent);
   }

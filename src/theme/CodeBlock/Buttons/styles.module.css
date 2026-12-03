@@ -5,41 +5,34 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+/* 没有表头的代码块：按钮组浮在右上角；有表头时由 Layout 改成表头里的普通元素 */
 .buttonGroup {
   display: flex;
-  column-gap: 0.2rem;
+  column-gap: 0.125rem;
   position: absolute;
   /* rtl:ignore */
-  right: calc(var(--ifm-pre-padding) / 2);
-  top: calc(var(--ifm-pre-padding) / 2);
+  right: 0.375rem;
+  top: 0.375rem;
 }
 
+/* 纯图标按钮，一直显示（照 Academy）：透明底、无边框，悬停给一块淡底；32×32 的点击区触屏也好点 */
 .buttonGroup button {
   display: flex;
   align-items: center;
-  background: var(--prism-background-color);
-  color: var(--prism-color);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-global-radius);
-  padding: 0.4rem;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  color: var(--th-text-3);
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
   line-height: 0;
-  transition: opacity var(--ifm-transition-fast) ease-in-out;
-  opacity: 0;
+  transition: background-color var(--ifm-transition-fast) ease-in-out, color var(--ifm-transition-fast) ease-in-out;
 }
 
-.buttonGroup button:focus-visible,
-.buttonGroup button:hover {
-  opacity: 1 !important;
-}
-
-/* 键盘聚焦到代码块（<pre> 可聚焦）时也露出按钮，不只靠鼠标悬停 */
-:global(.theme-code-block:is(:hover, :focus-within)) .buttonGroup button {
-  opacity: 0.4;
-}
-
-/* 触屏没有悬停，按钮一直显示，否则读者发现不了复制和 ▷ 运行 */
-@media (hover: none) {
-  .buttonGroup button {
-    opacity: 1;
-  }
+.buttonGroup button:hover,
+.buttonGroup button:focus-visible {
+  background: var(--th-surface-2);
+  color: var(--th-text);
 }
