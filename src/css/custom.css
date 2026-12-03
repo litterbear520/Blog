@@ -213,10 +213,12 @@ html[data-theme='dark'] {
   --ifm-scrollbar-thumb-background-color: #454442;
   --ifm-scrollbar-thumb-hover-background-color: #6d6b67;
 
+  /* diff 增删行：底色取 Cursor Dark 的 diffEditor.inserted / removedLineBackground，
+     色条和 +/- 号取 gitDecoration.added / deletedResourceForeground（底色的不透明版在深色底上太暗） */
   --th-code-added-bg: #3FA26633;
-  --th-code-added-bar: #3FA266;
-  --th-code-removed-bg: #f8514933;
-  --th-code-removed-bar: #f85149;
+  --th-code-added-bar: #70B489;
+  --th-code-removed-bg: #B8004933;
+  --th-code-removed-bar: #FC6B83;
 
   --th-admonition-info: #4493f8;
   --th-admonition-tip: #3fb950;
