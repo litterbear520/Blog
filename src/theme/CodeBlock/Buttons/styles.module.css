@@ -13,7 +13,7 @@
   top: 0.375rem;
 }
 
-/* 纯图标按钮，一直显示（照 Academy）：透明底、无边框，悬停给一块淡底；32×32 的点击区触屏也好点 */
+/* 纯图标按钮，一直显示：透明底、无边框，悬停给一块淡底；32×32 的点击区触屏也好点 */
 .buttonGroup button {
   display: flex;
   align-items: center;

@@ -642,7 +642,7 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   object-fit: contain;
 }
 
-/* 代码块外框（照 Academy）：边框、圆角、底色都画在最外层容器上，表头、代码、预录输出是框里的三段，
+/* 代码块外框：边框、圆角、底色都画在最外层容器上，表头、代码、预录输出是框里的三段，
    段与段之间一条细线。表头见 src/theme/CodeBlock/Layout，提示词卡片见 src/theme/Tabs */
 html[data-theme] .theme-code-block {
   position: relative;
