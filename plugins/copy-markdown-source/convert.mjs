@@ -1,21 +1,8 @@
-// 把一篇 MDX 源文件转成给人和模型读的纯 Markdown，“复制 Markdown”按钮和每页的 .md 都用它。
-//
-// 照 claude.dev、platform.claude.com、code.claude.com 的做法：
-// - 开头写标题、原文地址（博客加日期），正文里的交互组件全部展开成文字，代码一个不丢；
-// - 标签页每个标签的内容都写出来，前面标上标签名；提示块变成 > **标题** 引用；
-// - 视频写成 [视频：图注](视频地址)，图片、站内链接换成绝对地址，站内页面指向它的 .md。
-// 演练、测验、图示的内容在 src/data/ 里，按组件参数读出来展开，见下面的 RENDERERS。
-//
-// 只依赖 Node 自带模块，不需要 MDX 解析器：按行扫描，代码围栏原样保留，
-// 行首的 <组件 …> 按括号和引号配对找到整个元素，参数里的 {表达式} 在 import 进来的名字上求值。
 import path from 'node:path';
 
 const FENCE = /^(\s*)(`{3,}|~{3,})(.*)$/;
 const ADMONITION_LABELS = { note: '备注', tip: '提示', info: '信息', important: '重要', warning: '注意', caution: '注意', danger: '危险' };
 
-// ── 文本工具 ─────────────────────────────────────────────
-
-// 去掉一段文字共同的缩进：组件里的内容常缩进两格，不去掉的话四格以上会变成代码块
 export function dedent(text) {
   const lines = text.replace(/^\n+|\s+$/g, '').split('\n');
   const indents = lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length);
@@ -24,7 +11,6 @@ export function dedent(text) {
 }
 
 const fenceOf = (code, lang = '') => {
-  // 代码里自己带三个反引号时，外层围栏多加一个
   const longest = Math.max(2, ...[...code.matchAll(/`{3,}/g)].map((m) => m[0].length));
   const fence = '`'.repeat(longest + 1);
   return `${fence}${lang}\n${code.replace(/\n$/, '')}\n${fence}`;
@@ -33,7 +19,6 @@ const fenceOf = (code, lang = '') => {
 const LANGS = { py: 'python', js: 'javascript', mjs: 'javascript', ts: 'typescript', tsx: 'tsx', jsx: 'jsx', json: 'json', sh: 'bash', md: 'markdown', yaml: 'yaml', yml: 'yaml', toml: 'toml', html: 'html', css: 'css', c: 'c', h: 'c', go: 'go', rs: 'rust', java: 'java' };
 const langOf = (file) => LANGS[path.extname(file || '').slice(1).toLowerCase()] || '';
 
-// JSX 写成的一小段（卡片标题里的 <a href>…</a>）转成 Markdown
 function jsxToText(src) {
   return src
     .replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/g, '[$2]($1)')
@@ -43,10 +28,6 @@ function jsxToText(src) {
     .trim();
 }
 
-// ── JSX 元素解析 ─────────────────────────────────────────
-
-// 从 text[start]（一个 '<'）开始读开始标签，返回 { name, attrs, selfClosing, end }，end 是 '>' 后一位。
-// 参数值里的引号、{…} 和模板字符串都配对跳过，所以多行的数组、对象参数也能读完整
 export function readOpenTag(text, start) {
   const m = /^<([A-Za-z][\w.]*)/.exec(text.slice(start));
   if (!m) return null;
@@ -83,7 +64,6 @@ export function readOpenTag(text, start) {
   throw new Error(`<${name}> 的开始标签没有结束`);
 }
 
-// text[open] 是 '{'，返回配对的 '}' 位置；跳过字符串、模板字符串（含 ${…}）和注释
 function matchBrace(text, open) {
   let depth = 0;
   for (let i = open; i < text.length; i++) {
@@ -123,7 +103,6 @@ function skipTemplate(text, i) {
   return i;
 }
 
-// 开始标签之后找配对的 </Name>，同名元素嵌套时按层数配对
 function findClose(text, name, from) {
   const re = new RegExp(`<${name}(?=[\\s/>])|</${name}\\s*>`, 'g');
   re.lastIndex = from;
@@ -141,18 +120,6 @@ function findClose(text, name, from) {
   throw new Error(`<${name}> 没有闭合`);
 }
 
-// ── 主流程 ───────────────────────────────────────────────
-
-// ctx：
-//   file           源文件绝对路径
-//   siteDir        仓库根目录
-//   siteUrl        站点地址，如 https://huangsitao.fun
-//   pageUrl        这一页的完整地址
-//   title          页面标题；date 博客日期（YYYY-MM-DD）；description 前言里写明的一句话描述
-//   resolveAsset(absFile)   正文引用的图片、视频 → 构建后的完整地址，找不到返回 null
-//   pageUrlOf(absFile)      站内另一篇源文件 → 它的页面地址，找不到返回 null
-//   childPages     DocCardList 要列出的下级页面 [{ title, url, description }]
-//   loadModule(absFile)     导入 src/data/ 下的数据文件（tools/data-module.mjs）
 export async function toMarkdown(source, ctx) {
   const { body, frontMatter } = splitFrontMatter(source);
   const scope = await importScope(body, ctx);
@@ -172,12 +139,10 @@ export function splitFrontMatter(source) {
   return { body: source.slice(m[0].length), frontMatter };
 }
 
-// {/* … */} 注释（含 truncate 标记）在围栏外面才删
 function stripMdxComments(body) {
   return mapProse(body, (text) => text.replace(/\{\/\*[\s\S]*?\*\/\}/g, ''));
 }
 
-// 只对代码围栏外面的文字做 fn，围栏里原样保留
 function mapProse(text, fn) {
   const out = [];
   let prose = [];
@@ -200,7 +165,6 @@ function mapProse(text, fn) {
   return out.join('\n');
 }
 
-// 代码围栏里的行换成空行，只留正文：代码示例里的 import 不算
 function proseOnly(text) {
   let fence = null;
   return text.split('\n').map((line) => {
@@ -214,7 +178,6 @@ function proseOnly(text) {
   }).join('\n');
 }
 
-// 照 webpack 的写法补扩展名
 async function findFile(abs) {
   const { existsSync, statSync } = await import('node:fs');
   for (const c of [abs, `${abs}.js`, `${abs}.mjs`, path.join(abs, 'index.js')]) {
@@ -223,7 +186,6 @@ async function findFile(abs) {
   throw new Error(`找不到 ${abs}`);
 }
 
-// import 进来的名字：相对路径的素材 → 构建后的地址；@site/ 和相对路径的 .js → 模块内容
 async function importScope(body, ctx) {
   const scope = {};
   const imports = proseOnly(body).match(/^import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm) || [];
@@ -253,8 +215,6 @@ function evalExpr(expr, scope) {
   const src = expr.trim();
   if (src.startsWith('<')) return { jsx: src };
   const names = Object.keys(scope);
-  // 内容是仓库自己的源文件，参数多是数组、对象字面量和 import 进来的名字
-  // eslint-disable-next-line no-new-func
   return new Function(...names, `return (${src});`)(...names.map((n) => scope[n]));
 }
 
@@ -270,7 +230,6 @@ const textOf = (value) => (value && typeof value === 'object' && 'jsx' in value 
 async function convertBlock(text, ctx) {
   const out = [];
   const lines = text.split('\n');
-  // 每行在原文里的起始位置，组件可能跨好几行，读完以后跳到它结束的那一行
   const starts = [];
   lines.reduce((pos, line) => (starts.push(pos), pos + line.length + 1), 0);
   const lineAt = (pos) => {
@@ -295,14 +254,12 @@ async function convertBlock(text, ctx) {
     }
     const t = line.trim();
     if (/^import\s/.test(t)) {
-      // 多行 import 读到 from '…' 那一行
       while (i < lines.length && !/from\s+['"][^'"]+['"]/.test(lines[i]) && !/^import\s+['"]/.test(lines[i].trim())) i++;
       continue;
     }
     if (/^export\s+(const|default|function)\b/.test(t)) continue;
     const adm = /^:::(\w+)(?:\[(.*)\])?\s*$/.exec(t);
     if (adm) {
-      // 找配对的 :::，中间的代码围栏原样带上
       let j = i + 1;
       let depth = 1;
       let inFence = null;
@@ -322,7 +279,6 @@ async function convertBlock(text, ctx) {
       i = j;
       continue;
     }
-    // 行首的 <Term> 是一句话的开头，按行内处理
     if (/^<[A-Z]/.test(t) && !/^<Term\b/.test(t)) {
       const at = starts[i] + line.indexOf('<');
       const tag = readOpenTag(text, at);
@@ -333,10 +289,8 @@ async function convertBlock(text, ctx) {
         children = text.slice(tag.end, close.start);
         end = close.end;
       }
-      // 块级组件前后留空行，免得和相邻的段落、代码块粘在一起；多出的空行最后由 tidy 合并
       out.push('', await renderComponent(tag, children, ctx), '');
       i = lineAt(end - 1);
-      // 结束标签后面同一行还有文字时接着输出
       const rest = text.slice(end, starts[i] + lines[i].length);
       if (rest.trim()) out.push(inline(rest, ctx));
       continue;
@@ -346,7 +300,6 @@ async function convertBlock(text, ctx) {
   return out.join('\n');
 }
 
-// 代码围栏：去掉 run、id=、{1-3}、title= 这些站内标记；output 围栏写成“输出：”加 text 代码块
 function renderFence(block, ctx) {
   const [, indent, mark, meta] = FENCE.exec(block[0]);
   const words = meta.trim();
@@ -361,13 +314,11 @@ function renderFence(block, ctx) {
       : exit && exit !== '0' ? `输出（退出码 ${exit}）：` : '输出：';
     return [`${indent}${label}`, '', `${indent}${mark}text`, ...body, `${indent}${mark}`].join('\n');
   }
-  // 四个反引号包起来的是“怎么写”的示例，里面的标记原样保留
   if (mark.length > 3) return block.join('\n');
   const head = `${indent}${mark}${lang}`;
   return [...(title ? [`${indent}\`${title}\`：`, ''] : []), head, ...body, block[block.length - 1]].join('\n');
 }
 
-// 行内：术语、高亮、样式标签只留文字；图片、链接换成绝对地址；去掉标题的 {#自定义锚点}
 function inline(line, ctx) {
   let s = line
     .replace(/<Term\s+tip=(?:"[^"]*"|'[^']*'|\{[^}]*\})\s*>([\s\S]*?)<\/Term>/g, '$1')
@@ -396,7 +347,6 @@ function linkUrl(href, ctx) {
   const [p, hash] = href.split('#');
   const anchor = hash ? `#${hash}` : '';
   if (href.startsWith('/')) {
-    // 站内页面指向它的 .md；static 下的文件（带扩展名）直接给地址
     if (/^\/(docs|blog|roadmap)(\/|$)/.test(p) && !path.extname(p)) return `${ctx.siteUrl}${p.replace(/\/$/, '')}.md${anchor}`;
     return ctx.siteUrl + href;
   }
@@ -417,11 +367,8 @@ async function renderComponent(tag, children, ctx) {
   }
   const inner = async () => tidy(await convertBlock(dedent(children), ctx));
   if (render) return render(props, inner, ctx);
-  // 没登记的组件：有内容就展开内容，自闭合的就略过
   return children.trim() ? inner() : '';
 }
-
-// ── 各组件 ───────────────────────────────────────────────
 
 let dataCache = new WeakMap();
 async function data(ctx, rel) {
@@ -461,7 +408,6 @@ const RENDERERS = {
     if (!rows.length) return '';
     return [rows[0], rows[0].map(() => '----'), ...rows.slice(1)].map((r) => `| ${r.join(' | ')} |`).join('\n');
   },
-  // 深浅两套图写成一张图，用浅色那张
   ThemedImage: (props, inner, ctx) => {
     const src = props.sources?.light || props.sources?.dark;
     return src ? `![${props.alt || ''}](${assetUrl(src, ctx)})` : '';
@@ -501,7 +447,6 @@ const RENDERERS = {
   },
 };
 
-// 段落和列表：McpWalkthrough 的 body 是 [{ type: 'p' | 'list' }]，CodeWalkthrough 的是字符串
 function blocks(body = []) {
   return body.map((b) => {
     if (typeof b === 'string') return b;
@@ -510,7 +455,6 @@ function blocks(body = []) {
   });
 }
 
-// 第 n 步看到的代码：从第一步起把每一步改动的文件合并上去，null 表示删掉
 export function codeWalkthroughStep(steps, n) {
   const snapshot = {};
   for (const step of steps.slice(0, n)) {
@@ -524,7 +468,6 @@ export function codeWalkthroughStep(steps, n) {
   const range = ([from, to = from]) => (from === to ? `${from}` : `${from}–${to}`);
   const changedHere = (file) => Object.hasOwn(step.files || {}, file);
   if (step.lines?.length && step.file && snapshot[step.file] != null && !changedHere(step.file)) {
-    // 代码没变、只换个位置讲的步骤：摘出这几行，标上行号
     const all = snapshot[step.file].split('\n');
     for (const [from, to = from] of step.lines) {
       parts.push(`\`${step.file}\` 第 ${range([from, to])} 行：`, fenceOf(all.slice(from - 1, to).join('\n'), langOf(step.file)));
@@ -534,7 +477,6 @@ export function codeWalkthroughStep(steps, n) {
     const shown = step.file ? [step.file, ...changed.filter((f) => f !== step.file)] : changed;
     for (const file of shown) {
       if (snapshot[file] == null) continue;
-      // 这一步改了文件又要框住几行时，给全文并注明重点看哪几行
       const focus = file === step.file && step.lines?.length ? `（重点看第 ${step.lines.map(range).join('、')} 行）` : '';
       parts.push(`\`${file}\`${focus}：`, fenceOf(snapshot[file], langOf(file)));
     }
@@ -547,7 +489,6 @@ export function codeWalkthroughStep(steps, n) {
   return parts.join('\n\n');
 }
 
-// 单选题：选项前标字母，答案和每个选项的解释放在题目后面
 function quiz(questions, { heading }) {
   const letters = 'ABCDEFGH';
   return questions.map((q, k) => {
@@ -562,9 +503,6 @@ function quiz(questions, { heading }) {
   }).join('\n\n');
 }
 
-// ── 收尾 ─────────────────────────────────────────────────
-
-// 合并多余空行，去掉行尾空白（代码围栏里不动）
 function tidy(text) {
   return mapProse(text, (t) => t.replace(/[ \t]+$/gm, (m, off, s) => (s[off - 1] && m === '  ' ? m : '')).replace(/\n{3,}/g, '\n\n'))
     .replace(/\n{3,}/g, '\n\n').trim();

@@ -1,4 +1,3 @@
-// 图 2：编排器驱动 harness 的三个阶段。Headless CLI、SDK A/B/C、stream-json、CLI、Claude Code / Codex、ACP 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig02.jpg', items: [
   { r: [95, 55, 1280, 112], t: '编排器怎样驱动 harness：三个阶段', size: 52, weight: 700, anchor: 'middle' },
   { r: [475, 212, 680, 252], t: '原生 SDK', size: 34, weight: 600 },

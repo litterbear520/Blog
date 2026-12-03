@@ -1,6 +1,3 @@
-// 《Model Context Protocol 简介》最终评估的题目（取自官方中文版）。
-// 原站在服务端判分，不公开答案；这里的 answer（正确选项下标）由笔记作者依据课文标注。
-
 export const PASSING_PERCENTAGE = 70;
 
 const QUESTIONS = [

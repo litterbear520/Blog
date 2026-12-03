@@ -8,9 +8,8 @@ OUT = 'out/multi-agent-orchestrator-2/hero.png'
 src = Image.open(SRC).convert('RGB')
 out = Image.open(OUT).convert('RGB')
 
-# 虚线在 y≈282–296；原图 x 880 以后是虚线，取 1000–1100 这段（周期对齐靠目测，误差看不出来）
 Y0, Y1 = 280, 298
-GAP0, GAP1 = 800, 880            # 要补的空段：中文标签右边到原虚线起点
+GAP0, GAP1 = 800, 880
 piece = src.crop((1000, Y0, 1000 + (GAP1 - GAP0), Y1))
 out.paste(piece, (GAP0, Y0))
 out.save(OUT)

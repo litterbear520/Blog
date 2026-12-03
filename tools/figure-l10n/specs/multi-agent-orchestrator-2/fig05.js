@@ -1,4 +1,3 @@
-// 图 5：工作流的取舍。DAG、Orca / T3 Code、Agent Teams / Paseo、Skill 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig05.jpg', items: [
   { r: [118, 52, 1255, 115], t: '工作流的取舍：确定性与自主性', size: 54, weight: 700, anchor: 'middle' },
   { r: [530, 168, 850, 205], t: '写代码的最佳平衡点', size: 28, weight: 600, anchor: 'middle', bg: '#fde9a8', pad: 2 },

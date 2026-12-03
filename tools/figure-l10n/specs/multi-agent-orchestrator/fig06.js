@@ -1,4 +1,3 @@
-// 图 6：双层上下文交接。T1–T6、Claude Code、Codex、AppThread、ProviderThread 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator/fig06.jpg', items: [
   { r: [245, 25, 1130, 80], t: '双层上下文交接（T3 Code）', size: 48, weight: 500, anchor: 'middle' },
   { r: [334, 116, 614, 154], t: '（完整的对话记录）', size: 28, weight: 500, dx: -14 },

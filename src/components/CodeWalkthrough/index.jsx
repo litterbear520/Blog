@@ -6,12 +6,10 @@ import useTypewriter from '@site/src/theme/CodeBlock/RunOutput/useTypewriter';
 import ProjectCodeViewer from '../ProjectCodeViewer';
 import styles from './styles.module.css';
 
-// Snapshot lesson adapter. All file-viewer UI lives in ProjectCodeViewer.
 function fmt(template, vars) {
   return template.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
 }
 
-// Merge each step into a complete snapshot; null removes a file.
 function buildSnapshots(steps) {
   const snapshots = [];
   let current = {};
@@ -109,7 +107,6 @@ function Walkthrough({ data, initialStep, nav }) {
   const { steps } = data;
   const prismTheme = usePrismTheme();
   const snapshots = useMemo(() => buildSnapshots(steps), [steps]);
-  // Judge by every step, so a file added later still gets the tree from step 1.
   const single = useMemo(() => new Set(snapshots.flatMap(Object.keys)).size === 1, [snapshots]);
   const [current, setCurrent] = useState(() => Math.min(Math.max(initialStep - 1, 0), steps.length - 1));
   const [runIndex, setRunIndex] = useState(null);
@@ -119,8 +116,6 @@ function Walkthrough({ data, initialStep, nav }) {
   const previous = current > 0 ? snapshots[current - 1] : null;
   const editorBg = prismTheme.plain.backgroundColor;
   const runs = step.runs || [];
-  // A single file with one command runs like a plain code block: the button
-  // sits top-right and the output opens under the code, no terminal strip.
   const inlineRun = single && runs.length === 1
     ? { output: runs[0].output, status: runs[0].output === '' && runs[0].exit === 0 ? 'empty' : `exit:${runs[0].exit}` } : null;
   const goToStep = (index) => {

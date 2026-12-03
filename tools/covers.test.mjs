@@ -1,5 +1,3 @@
-// 封面流水线的把关：已提交的 SVG 就是配方渲出来的那一张，尺寸规则都过，三处登记对得上。
-// 改了 lib/ 忘了重渲、配方和图对不上、清单漏登记，都在这里报出来。不需要 @resvg/resvg-js。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

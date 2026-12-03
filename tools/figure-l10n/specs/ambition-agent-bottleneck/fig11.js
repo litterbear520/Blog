@@ -1,4 +1,3 @@
-// 图 7：原型漏斗，大多数想法在前几轮被砍掉。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig11.png', items: [
   { r: [143, 153, 375, 203], t: '做出 10 个', size: 40 },
   { r: [143, 345, 642, 397], t: '内部试用后剩 5 个', size: 40 },

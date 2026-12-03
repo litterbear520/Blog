@@ -1,7 +1,3 @@
-// Actual built / deployed React pages, not a CSS fixture. No npm dependencies.
-// node tools/walkthrough-browser.mjs
-// WALKTHROUGH_BASE_URL=https://huangsitao.fun node tools/walkthrough-browser.mjs
-// WALKTHROUGH_SMOKE=1 只跑一课的桌面和手机两种场景
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -13,7 +9,6 @@ import { importDataModule } from './data-module.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const live = process.env.WALKTHROUGH_BASE_URL;
-// 部署后只抽查：线上产物和上线前全量验证过的是同一份，这里只确认线上环境能打开、能交互
 const smoke = process.env.WALKTHROUGH_SMOKE === '1';
 const output = join(repo, 'test-results', live ? 'walkthrough-live' : 'walkthrough-local');
 mkdirSync(output, { recursive: true });
@@ -22,7 +17,6 @@ const mcpPath = '/docs/MCP/Model Context Protocol：高级主题/核心 MCP 功�
 const lessons = [
   ...await Promise.all(['notifications', 'roots', 'sampling'].map(async (name) => ({
     name, path: `${mcpPath}${name}-walkthrough/`,
-    // 数据文件可以 import 别的文件（代码快照、focusRange），见 tools/data-module.mjs
     data: (await importDataModule(join(repo, `src/data/mcpWalkthroughs/${name}.js`))).default,
   }))),
 ];
@@ -36,7 +30,6 @@ const scenarios = [
   { name: 'phone-landscape', width: 844, height: 390, theme: 'dark', touch: true },
   { name: 'phone-large-text', width: 390, height: 844, theme: 'light', touch: true, fontSize: 20 },
 ];
-// --walkthrough-tour (#2a78d6), pinned here so the tour stays blue whatever the theme accent is.
 const TOUR_BLUE = 'rgb(42, 120, 214)';
 
 function startChrome() {
@@ -98,7 +91,6 @@ async function serveBuild() {
   assert.ok(existsSync(root), 'Run npm run build first');
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css',
     '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2',
-    // 复制页面按钮先用 HEAD 确认有没有 .md、内容类型对不对，和 GitHub Pages 返回的一致
     '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
   const server = createServer((req, res) => {
     try {
@@ -115,8 +107,6 @@ async function serveBuild() {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((r) => server.close(r)) };
 }
 
-// 复制页面按钮（src/components/CopyMarkdownButton），在真实页面里跑：
-// 宽屏在标题第一行右边，窄于 1024px 时在标题下面靠左；尺寸 28 高，整个在屏幕里，不在 h1 里面
 function inspectCopyButton() {
   const failures = [];
   const check = (ok, message) => { if (!ok) failures.push(message); };
@@ -140,7 +130,6 @@ function inspectCopyButton() {
   return { failures, checks: 6 };
 }
 
-// 下拉菜单：四项、每项 32 高，左右离屏幕边至少 8px，焦点在第一项，页面不横向溢出
 function inspectCopyMenu() {
   const failures = [];
   const check = (ok, message) => { if (!ok) failures.push(message); };
@@ -156,8 +145,6 @@ function inspectCopyMenu() {
   return { failures, checks: 5 };
 }
 
-// Run inside the real page. Scroll clipping at the LIST edge is intentional;
-// clipping within an individual step/header/body is a defect.
 function inspectStep(expected, index) {
   const root = document.querySelector('[data-guided-walkthrough]');
   const list = root.querySelector('[data-walkthrough-steps]');
@@ -255,8 +242,6 @@ try {
       throw new Error(`${label}: timeout waiting for ${expression}`);
     };
     const click = async (selector) => {
-      // Let layout AND the compositor consume scrolling before native input.
-      // Unlike HTMLElement.click(), CDP touch events use browser hit testing.
       await evaluate(`(() => { const e=document.querySelector(${JSON.stringify(selector)}); if(!e) throw Error('Missing button'); e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}); })()`);
       await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
       const point = await evaluate(`(() => {
@@ -284,13 +269,10 @@ try {
       await call('Emulation.setDeviceMetricsOverride', { width: scenario.width, height: scenario.height, deviceScaleFactor: 1, mobile: !!scenario.touch });
       await call('Emulation.setTouchEmulationEnabled', { enabled: !!scenario.touch });
       await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scenario.theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
-      // Use Docusaurus' documented theme query, not internal storage key names.
       await call('Page.navigate', { url: new URL(encodeURI(lesson.path) + `?verify=${process.env.GITHUB_SHA || 'local'}&docusaurus-theme=${scenario.theme}`, baseURL).href });
       await waitFor("document.readyState === 'complete' && !!document.querySelector('[data-walkthrough-nav]')");
       await evaluate('document.fonts.ready.then(() => true)');
       if (scenario.fontSize) await evaluate(`document.documentElement.style.fontSize='${scenario.fontSize}px'`);
-      // The tour rings the step list and lights its first dot in the fixed tour
-      // blue in both themes; the theme accent must not repaint them.
       const tour = await evaluate("(() => { const root = document.querySelector('[data-guided-walkthrough]'); return { ring: getComputedStyle(root.querySelector('[data-walkthrough-steps]')).boxShadow, dots: [...root.querySelectorAll('[data-walkthrough-tour] span[aria-hidden]')].map((dot) => getComputedStyle(dot).backgroundColor) }; })()");
       assert.ok(tour.ring.includes(`${TOUR_BLUE} 0px 0px 0px 2px`), `${label}: tour ring is ${tour.ring}`);
       assert.deepEqual(tour.dots.map((colour) => colour === TOUR_BLUE), [true, false, false], `${label}: tour dots are ${tour.dots.join(', ')}`);
@@ -299,7 +281,6 @@ try {
       await click('[data-e2e-skip]');
       await waitFor("!document.querySelector('[data-e2e-skip]')");
       assert.equal(await evaluate('document.documentElement.dataset.theme'), scenario.theme, `${label}: theme`);
-      // 复制页面按钮：位置、菜单、Esc 关闭、复制出的是本页 Markdown。手机和平板视口同样要有
       await waitFor("!!document.querySelector('[data-copy-md-btn] [role=group]')");
       const copyButton = await evaluate(`(${inspectCopyButton.toString()})()`);
       assert.deepEqual(copyButton.failures, [], `${label}: copy button`);
@@ -311,7 +292,6 @@ try {
       await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
       await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
       await waitFor("!document.querySelector('[data-copy-md-btn] [role=menu]') && document.activeElement?.getAttribute('aria-haspopup') === 'menu'");
-      // 剪贴板在无头浏览器里要授权，这里接住写入的内容来核对
       await evaluate(`(() => {
         window.__copied = null;
         navigator.clipboard.writeText = (text) => { window.__copied = text; return Promise.resolve(); };
@@ -338,7 +318,6 @@ try {
         report.assertions += result.checks + 1;
         if (index === 1) await capture('step-2');
       }
-      // Previous, direct selection, collapse, then keyboard re-open.
       await click('[data-walkthrough-nav] button:first-child');
       const previous = lesson.data.steps.length - 2;
       await waitFor(`document.querySelector('[data-walkthrough-step="${previous}"] > button').getAttribute('aria-expanded') === 'true'`);
@@ -350,12 +329,6 @@ try {
       await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r' });
       await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
       await waitFor("document.querySelector('[data-walkthrough-step=" + '"0"' + "] > button').getAttribute('aria-expanded') === 'true'");
-      // Negative control: recreating the old shrink rule must reproduce clipping.
-      if (lesson.name === 'commerce' && scenario.name === 'desktop-dark') {
-        const clipped = await evaluate(`(() => { const rows=[...document.querySelectorAll('[data-walkthrough-step]')]; rows.forEach(r=>r.style.flexShrink='1'); const bad=rows.filter(r=>r.scrollHeight>r.clientHeight+1).length; rows.forEach(r=>r.style.removeProperty('flex-shrink')); return bad; })()`);
-        assert.ok(clipped > 0, 'negative control reproduces the original clipped text');
-        report.negativeControlClippedSteps = clipped;
-      }
       assert.deepEqual(chrome.errors.get(sessionId) || [], [], `${label}: no uncaught page errors`);
       report.cases.push({ lesson: lesson.name, ...scenario, steps: lesson.data.steps.length, status: 'passed' });
       console.log(`PASS ${label}: ${lesson.data.steps.length} steps; mouse/touch, navigation, exact highlights, glyph bounds, stable viewport`);

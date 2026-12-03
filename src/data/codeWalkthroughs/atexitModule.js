@@ -1,7 +1,3 @@
-// atexit 示例：每一步都在 /home/claude-user/atexit_example 下用 `python3 main.py` 实跑录入（Python 3.12.3，Linux）。
-// 第 4 步只是对照等价写法，讲稿里没有运行（真跑会注册两次、打印两次 exiting），所以不录输出。
-// 第 13、14 步的 multiprocessing 在 Linux 上默认用 fork 启动子进程；第 14 步显式指定 spawn。
-
 const MY_FUNC = `import atexit
 
 class MyFunc:

@@ -1,12 +1,10 @@
-/* src/pages/skills.module.css */
-/* 调色板与 bloglist.module.css 保持一致；新增 --code-bg/--code-text 供安装命令块使用 */
 .page {
-  --bg: var(--ifm-background-color); /* 跟随全局主题（custom.css 的 --th-page） */
+  --bg: var(--ifm-background-color);
   --card-bg: #f0eee6;
   --card-border: #e8e6dc;
   --text-1: #141413;
   --text-2: #5e5d59;
-  --text-3: #6b6a66; /* 小字在卡片底上 ≥4.5:1 */
+  --text-3: #6b6a66;
   --tag-bg: #e8e6dc;
   --tag-text: #5e5d59;
   --filter-bg: transparent;
@@ -35,7 +33,6 @@
   --code-text: #c8c6bc;
 }
 
-/* ── Hero（与 bloglist 同模式）── */
 .hero {
   text-align: center;
   padding: 80px 24px 40px;
@@ -79,7 +76,6 @@
   border-radius: 1px;
 }
 
-/* ── 筛选 pills（与 bloglist 同模式）── */
 .filters {
   display: flex;
   justify-content: center;
@@ -122,11 +118,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 网格（断点与 bloglist 一致）── */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  align-items: start; /* 展开一张卡片时同行其他卡片不被拉伸 */
+  align-items: start;
   gap: 24px;
   max-width: 1120px;
   margin: 0 auto;

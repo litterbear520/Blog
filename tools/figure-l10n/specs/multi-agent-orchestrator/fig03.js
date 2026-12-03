@@ -1,4 +1,3 @@
-// 图 3：RPC 执行树。Coordinator、Worker A/B、(Run #1)/(Run #2) 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator/fig03.jpg', items: [
   { r: [285, 55, 1090, 110], t: 'RPC 执行树（T3 Code 的做法）', size: 50, weight: 500, anchor: 'middle' },
   { r: [555, 230, 822, 258], t: '被迫转达所有消息', size: 22, weight: 500, anchor: 'middle' },

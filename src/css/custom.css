@@ -1,44 +1,30 @@
-/**
- * 全局样式。
- *
- * 主题：暖灰米白 / 深暖灰两套底色，衬线标题 + 无衬线正文，低对比细分割线，陶土色强调。
- * 字体均来自 Google Fonts，原文件自托管于 static/fonts/：
- *   标题  Source Serif 4 + Noto Serif SC（后者的拉丁字形本就源自 Source Serif）
- *   正文  Inter + Noto Sans SC
- *   代码  Cursor 默认等宽栈（Menlo / Consolas / Droid Sans Mono，跟随系统，不走网络字体），高亮配色见 src/theme/prism-cursor-*.js
- */
-
-/* ═══════════════════════════════════════════
-   主题令牌（浅色）
-   ═══════════════════════════════════════════ */
 :root {
-  --th-page: #f9f9f7;          /* 页面底 */
-  --th-surface-1: #fcfcfb;     /* 卡片 / 代码块底 */
-  --th-surface-2: #ffffff;     /* 弹层底 */
-  --th-inline-code-bg: rgba(0, 0, 0, 0.05); /* 行内代码底：浅色下纯白和页面底分不开，用一层淡黑 */
-  --th-text: #0b0b0b;          /* 标题、强调文字 */
-  --th-text-2: #52514e;        /* 正文 */
-  --th-text-3: #6d6b66;        /* 次要信息；页面底上约 5:1，小字也够 4.5:1 */
+  --th-page: #f9f9f7;
+  --th-surface-1: #fcfcfb;
+  --th-surface-2: #ffffff;
+  --th-inline-code-bg: rgba(0, 0, 0, 0.05);
+  --th-text: #0b0b0b;
+  --th-text-2: #52514e;
+  --th-text-3: #6d6b66;
   --th-line: rgba(11, 11, 11, 0.1);
-  --th-code-bg: var(--th-surface-1);   /* 代码块和提示词卡片的底 */
-  --th-code-border: var(--th-line);    /* 代码块外框、表头分隔线 */
+  --th-code-bg: var(--th-surface-1);
+  --th-code-border: var(--th-line);
   --th-line-strong: rgba(11, 11, 11, 0.2);
   --th-fill: rgba(11, 11, 11, 0.05);
   --th-fill-2: rgba(11, 11, 11, 0.1);
-  --th-accent: #a84b29;          /* 链接、选中文字（陶土，与暖灰同色温） */
-  --th-accent-bg: #f3dccf;       /* 标签 / 浅色底 */
-  --th-accent-fill: #c6613f;     /* 实心填充：按钮、圆点、徽标（深浅模式相同） */
+  --th-accent: #a84b29;
+  --th-accent-bg: #f3dccf;
+  --th-accent-fill: #c6613f;
   --th-accent-fill-hover: #d97757;
-  --th-accent-border: #e9b9a6;   /* 强调边框 */
-  --th-accent-tint: rgba(198, 97, 63, 0.12);  /* 强调填充色的淡底 */
+  --th-accent-border: #e9b9a6;
+  --th-accent-tint: rgba(198, 97, 63, 0.12);
 
-  /* ── 字体与排版 ── */
   --ifm-font-family-base: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ifm-heading-font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, 'Times New Roman', serif;
   --ifm-font-family-monospace: Menlo, Monaco, Consolas, 'Droid Sans Mono', 'DejaVu Sans Mono', 'Courier New', monospace;
   --ifm-code-font-size: 95%;
-  --ifm-pre-line-height: 1.5715; /* 代码块 14px 字配 22px 行高；Academy 的 13px / 19px 在中文站里偏小 */
-  --ifm-pre-padding: 0.75rem;     /* 代码块内边距 12px，照 Academy */
+  --ifm-pre-line-height: 1.5715;
+  --ifm-pre-padding: 0.75rem;
   --ifm-line-height-base: 1.65;
   --ifm-font-weight-semibold: 500;
   --ifm-font-weight-bold: 600;
@@ -46,9 +32,8 @@
   --ifm-heading-line-height: 1.25;
   --ifm-heading-color: var(--th-text);
   --ifm-global-radius: 0.5rem;
-  --ifm-code-border-radius: 12px; /* 代码块外框，照 Academy；行内代码另写 8px */
+  --ifm-code-border-radius: 12px;
 
-  /* ── 强调色：陶土 ── */
   --ifm-color-primary: #a84b29;
   --ifm-color-primary-dark: #964224;
   --ifm-color-primary-darker: #7f381f;
@@ -57,7 +42,6 @@
   --ifm-color-primary-lighter: #d97757;
   --ifm-color-primary-lightest: #e08a6b;
 
-  /* ── 中性色阶（Infima 的 emphasis 用于边框、分割线、次级文字） ── */
   --ifm-color-emphasis-0: #ffffff;
   --ifm-color-emphasis-100: #f3f3f0;
   --ifm-color-emphasis-200: #eae9e4;
@@ -70,7 +54,6 @@
   --ifm-color-emphasis-900: #20201f;
   --ifm-color-emphasis-1000: #0b0b0b;
 
-  /* ── 页面与文字 ── */
   --ifm-background-color: var(--th-page);
   --ifm-background-surface-color: var(--th-surface-1);
   --ifm-color-content: var(--th-text-2);
@@ -82,7 +65,6 @@
   --ifm-link-color: var(--th-accent);
   --ifm-link-hover-color: var(--th-accent);
 
-  /* ── 导航栏 / 侧栏 / 目录 / 页脚 ── */
   --ifm-navbar-background-color: var(--th-page);
   --ifm-navbar-shadow: none;
   --ifm-navbar-link-color: var(--th-text-2);
@@ -95,7 +77,6 @@
   --ifm-toc-link-color: var(--th-text-3);
   --ifm-breadcrumb-color-active: var(--th-text);
 
-  /* ── 表格 / 引用 / 行内代码 / 卡片 ── */
   --ifm-table-border-color: var(--th-line);
   --ifm-table-stripe-background: transparent;
   --ifm-table-head-color: var(--th-text);
@@ -105,49 +86,38 @@
   --ifm-code-background: var(--th-surface-2);
   --ifm-card-background-color: var(--th-surface-1);
 
-  /* ── 滚动条 ── */
   --ifm-scrollbar-track-background-color: #f3f3f0;
   --ifm-scrollbar-thumb-background-color: #c3c2b7;
   --ifm-scrollbar-thumb-hover-background-color: #a5a49a;
 
-  /* 普通强调与 MCP 演练一致；diff 增删单独使用绿 / 红。 */
   --th-code-focus-bg: rgba(109, 167, 236, 0.14);
   --th-code-focus-bar: #6da7ec;
   --docusaurus-highlighted-code-line-bg: var(--th-code-focus-bg);
   --th-code-added-bg: #1F8A651F;
   --th-code-added-bar: #1F8A65;
-  /* diff 删除行（CodeWalkthrough 组件）：GitHub 浅色 diff 的删除配色 */
   --th-code-removed-bg: #d1242f1a;
   --th-code-removed-bar: #cf222e;
 
-  /* 提示块类型色：取 GitHub alerts 的配色（note/info 蓝、tip 绿、important 紫、warning 黄、caution/danger 红），
-     同一个色做图标和标题色，也按比例调淡当框底和框边 */
   --th-admonition-info: #0969da;
   --th-admonition-tip: #1a7f37;
   --th-admonition-important: #8250df;
   --th-admonition-warning: #9a6700;
   --th-admonition-danger: #cf222e;
 
-  /* 图表角色色：节点按角色上淡色，不按“当前 / 非当前”；描边和连线共用一个中灰，
-     回路 / 次要路径用浅一档的蓝。结论框（每张图最多一个）用 --th-accent-* 陶土色。 */
-  --th-dg-neutral: #efefe5;    /* 中性：输入、上下文、容器标题带 */
-  --th-dg-process: #bad7f5;    /* 处理：模型、执行器、循环里的步骤 */
-  --th-dg-done: #d0e7b1;       /* 完成：成功、放行、结束 */
-  --th-dg-external: #fae1b9;   /* 外部：用户、人工介入、第三方系统 */
-  --th-dg-body: #ffffff;       /* 容器主体 */
-  --th-dg-stroke: #73726d;     /* 节点描边、主连线 */
-  --th-dg-loop: #5e95d2;       /* 回路、次要路径 */
-  --th-dg-info: #0550ae;       /* 配图里的蓝字（t-info），压在 process 蓝底上对比度也够 */
+  --th-dg-neutral: #efefe5;
+  --th-dg-process: #bad7f5;
+  --th-dg-done: #d0e7b1;
+  --th-dg-external: #fae1b9;
+  --th-dg-body: #ffffff;
+  --th-dg-stroke: #73726d;
+  --th-dg-loop: #5e95d2;
+  --th-dg-info: #0550ae;
   --th-dg-text: var(--th-text-2);
-  --th-dg-canvas: #f4f7f2;     /* 课文配图的画布底（Diagram / MessageFlow） */
-  --th-dg-focal: #c98e67;      /* 配图里唯一的焦点标签：实心陶土底，深浅模式相同 */
-  --th-dg-focal-ink: #141413;  /* 焦点标签上的字 */
+  --th-dg-canvas: #f4f7f2;
+  --th-dg-focal: #c98e67;
+  --th-dg-focal-ink: #141413;
 }
 
-/* ═══════════════════════════════════════════
-   主题令牌（深色）
-   用 html[data-theme] 提高优先级，覆盖 Infima 自带的深色默认值
-   ═══════════════════════════════════════════ */
 html[data-theme='dark'] {
   --th-page: #151515;
   --th-surface-1: #20201f;
@@ -157,8 +127,8 @@ html[data-theme='dark'] {
   --th-text-2: #c3c2b7;
   --th-text-3: #898781;
   --th-line: rgba(255, 255, 255, 0.1);
-  --th-code-bg: #181818;               /* Cursor Dark 的 editor.background */
-  --th-code-border: #262626;           /* Cursor Dark 的 editorGroup.border */
+  --th-code-bg: #181818;
+  --th-code-border: #262626;
   --th-line-strong: rgba(255, 255, 255, 0.2);
   --th-fill: rgba(255, 255, 255, 0.05);
   --th-fill-2: rgba(255, 255, 255, 0.1);
@@ -169,7 +139,6 @@ html[data-theme='dark'] {
   --th-accent-border: #6b3520;
   --th-accent-tint: rgba(198, 97, 63, 0.14);
 
-  /* 深色下字重略降，抵消浅字在深底上的视觉加粗 */
   --ifm-font-weight-base: 360;
   --ifm-heading-font-weight: 460;
 
@@ -215,8 +184,6 @@ html[data-theme='dark'] {
   --ifm-scrollbar-thumb-background-color: #454442;
   --ifm-scrollbar-thumb-hover-background-color: #6d6b67;
 
-  /* diff 增删行：底色取 Cursor Dark 的 diffEditor.inserted / removedLineBackground，
-     色条和 +/- 号取 gitDecoration.added / deletedResourceForeground（底色的不透明版在深色底上太暗） */
   --th-code-added-bg: #3FA26633;
   --th-code-added-bar: #70B489;
   --th-code-removed-bg: #B8004933;
@@ -228,7 +195,6 @@ html[data-theme='dark'] {
   --th-admonition-warning: #d29922;
   --th-admonition-danger: #f85149;
 
-  /* 图表角色色：同色相降明度，文字对比度都在 6:1 以上 */
   --th-dg-neutral: #2a2a27;
   --th-dg-process: #233a53;
   --th-dg-done: #2c4222;
@@ -240,17 +206,10 @@ html[data-theme='dark'] {
   --th-dg-canvas: #20201f;
 }
 
-/* ═══════════════════════════════════════════
-   排版细节
-   ═══════════════════════════════════════════ */
-
-/* 标题：h1/h2 中等字重 + 微收字距；h3 以下半粗。
-   字号与行高照 Academy 课文：h1 36px（手机 32px）、h2 22px、h3 18px，h2/h3 行高 1.5 */
 .markdown h1:first-child {
   --ifm-h1-font-size: 2.25rem;
 }
 
-/* 博文标题在 .markdown 外（文章头部），主题默认 48px，跟上面统一 */
 .blog-post-page article > header h1 {
   font-size: 2.25rem;
 }
@@ -287,8 +246,6 @@ html[data-theme='dark'] {
   font-weight: 600;
 }
 
-/* 列表：Infima 默认左缩进 2rem、条目间距 0.25rem，看起来又缩又挤。
-   改成项目符号贴近正文左缘、条目之间留出接近半行的空隙；嵌套列表与父条目同样留空 */
 .markdown {
   --ifm-list-left-padding: 1.25rem;
   --ifm-list-item-margin: 0.75rem;
@@ -301,9 +258,6 @@ html[data-theme='dark'] {
   margin-top: var(--ifm-list-item-margin);
 }
 
-/* 商务 Agent 架构指南：小标题层级靠字号和留白拉开，不靠加黑。
-   Infima 默认 h4 与正文同字号、h5 比正文还小，五级标题的长文里层级会糊掉；
-   只对这一篇生效（主题给每篇文档的 <html> 加了 docs-doc-id-<id> 类） */
 html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown {
   --ifm-h4-font-size: 1.125rem;
   --ifm-h5-font-size: 1rem;
@@ -312,7 +266,6 @@ html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown {
   --ifm-h5-vertical-rhythm-top: 1.75;
 }
 
-/* 五级标题逐级差 2px：h2 24px、h3 20px、h4 18px、h5 16px（变量要写在元素上才盖得过全站的 .markdown > h2 / h3） */
 html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown > h2 {
   --ifm-h2-font-size: 1.5rem;
 }
@@ -328,14 +281,11 @@ html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h5 {
   font-weight: 600;
 }
 
-/* pstack 使用指南：每章有几到二十几条示例提示词，代码块和提示词卡片前后的留白收紧一些。
-   只对这份指南生效（<html> 上的类名在空格处断开，所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类） */
+/* <html> 上的类名在空格处断开，所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类 */
 html.docs-doc-id-AI编程\/pstack .theme-doc-markdown > :is(.theme-code-block, .prompt-card) {
   margin-block: 1.5rem;
 }
 
-/* 这份指南链接很多（一页最多 26 个），术语的陶土色虚线和链接下划线撞色：
-   术语平时用灰色细虚线，悬停或键盘聚焦时才变陶土色 */
 html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'] {
   text-decoration-color: var(--th-text-3);
   text-decoration-thickness: 1px;
@@ -345,12 +295,10 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   text-decoration-color: var(--th-accent);
 }
 
-/* 正文用次级灰，加粗与标题回到主文字色 */
 .markdown strong {
   color: var(--th-text);
 }
 
-/* 正文链接：下划线 35% 透明、偏移 2px，悬停实线 */
 .markdown a:not(.hash-link):not(.card) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -362,7 +310,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   text-decoration-color: currentColor;
 }
 
-/* 表格：只保留横向分割线，表头细线略深 */
 .markdown table th,
 .markdown table td {
   border-left: 0;
@@ -377,9 +324,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   text-align: left;
 }
 
-/* markdown 表格（外框由 src/theme/MDXComponents/Table 包上）：照原文 art-table，
-   与代码块同一套外框（细边、8px 圆角、卡片底），撑满正文宽度，窄屏在框内横向滚动；
-   表头淡底 + 小号次要色，最后一行不画线免得和外框叠成双线 */
 .markdown .md-table {
   margin-bottom: var(--ifm-spacing-vertical);
   overflow-x: auto;
@@ -406,7 +350,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   line-height: 1.6;
 }
 
-/* 列间只留一份 1rem：第二列起去掉左内边距，窄屏和含代码的列少折行 */
 .markdown .md-table table :is(th, td) + :is(th, td) {
   padding-left: 0;
 }
@@ -422,7 +365,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   font-size: 0.9375rem;
 }
 
-/* Infima 在 tr 上另画上边线（表头下边 2px），分割线统一交给单元格 */
 .markdown .md-table table tr {
   border: 0;
   background-color: transparent;
@@ -432,8 +374,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   border-bottom: 0;
 }
 
-/* 单元格里写列表（<ul><li>）的表格：折行悬挂在圆点之后，分得清“折行”和“下一项”；
-   三列等宽、行距放松，窄屏保住列宽、在框内横向滚动。没有列表的表格不受影响 */
 .markdown .md-table:has(td ul) table {
   table-layout: fixed;
   min-width: 36rem;
@@ -465,21 +405,11 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   margin-top: 0.5rem;
 }
 
-/* 窄列里的行内代码常被折行，每一段都画完整的边框和圆角 */
 .markdown .md-table code {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* ═══════════════════════════════════════════
-   正文版式：笔记、博文、路线三处统一照 Academy 课文
-   列宽 768px、正文 16px / 26px（每行约 48 个全角字符），文字与图片同宽；
-   段距和列表 16px、列表条目间 8px；h2 上 64px 下 16px，h3 上下 16px；
-   代码块、表格、提示块上下 32px；图片最宽到列宽、8px 圆角，与上下文字各隔 32px。
-   docs / roadmap 正文是 .theme-doc-markdown，博文是 .blog-post-page .markdown
-   ═══════════════════════════════════════════ */
-
-/* 正文列封顶 768px、在主列里居中：博文是 article + 上下篇导航，docs / roadmap 是 docItemContainer（类名带哈希，按前缀匹配） */
 .blog-post-page main > article,
 .blog-post-page main > nav,
 [class*='docItemContainer'] {
@@ -487,16 +417,14 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   margin-inline: auto;
 }
 
-/* 图片宽度上限由 src/theme/MDXComponents/Img 的外层容器消费，见那里的说明 */
 :is(.theme-doc-markdown, .blog-post-page .markdown) {
   --md-img-max-width: min(100%, 768px);
-  --ifm-paragraph-margin-bottom: 1rem; /* 松散列表、提示块里的段落 */
+  --ifm-paragraph-margin-bottom: 1rem;
   --ifm-list-item-margin: 0.5rem;
   --ifm-list-left-padding: 1rem;
   line-height: 1.625;
 }
 
-/* 博文另加高度上限，手机长截图一屏看得全；正文第一段是头图（见 AGENTS.md 博客约定），不受限 */
 .blog-post-page .markdown {
   --md-img-max-height: 70vh;
 }
@@ -510,7 +438,6 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   margin-bottom: 1rem;
 }
 
-/* 商务 Agent 架构指南有五级标题，小标题留白用它自己的层级样式（见「排版细节」） */
 html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-doc-markdown, .blog-post-page .markdown) > h2 {
   margin: 4rem 0 1rem;
 }
@@ -523,8 +450,6 @@ html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-d
   margin-block: 2rem;
 }
 
-/* 图片段落：上下内边距 16px 加段距 16px，与文字隔 32px，后面接 h2 时隔 80px，和 Academy 一样；
-   img 默认是行内元素，下方会多出一截行距，改成块级 */
 :is(.theme-doc-markdown, .blog-post-page .markdown) > p:has(> [class*='wrap_'] > img) {
   padding-block: 1rem;
 }
@@ -537,16 +462,8 @@ html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-d
   border-radius: 8px;
 }
 
-/* ═══════════════════════════════════════════
-   提示块（:::note / info / tip / important / warning / danger）
-   照 GitHub alerts 的图标（Octicons）和配色，但不画 GitHub 那条左侧竖线，
-   改成 8px 圆角卡片，靠类型色调淡的框底（6%，深色 10%）和框边（22% / 28%）区分；
-   标题与图标同为类型色，图标直接放在框底上、不另垫底。
-   图标在 src/theme/Admonition/Icon/ 换成 Lucide 线条版，
-   无自定义标题时的中文默认标签见 src/theme/Admonition/index.js
-   ═══════════════════════════════════════════ */
 .theme-admonition.alert {
-  --th-admonition-color: var(--th-text-3); /* note 等未指定类型：中性灰 */
+  --th-admonition-color: var(--th-text-3);
   --ifm-alert-background-color: color-mix(in srgb, var(--th-admonition-color) 6%, var(--th-page));
   --ifm-alert-background-color-highlight: var(--th-surface-2);
   --ifm-alert-foreground-color: var(--th-text-2);
@@ -569,7 +486,6 @@ html[data-theme='dark'] .theme-admonition.alert {
   --ifm-alert-border-color: color-mix(in srgb, var(--th-admonition-color) 28%, transparent);
 }
 
-/* 类型色：选择器要和上面 .theme-admonition.alert 同优先级，否则盖不过默认的中性灰 */
 .theme-admonition.theme-admonition-info {
   --th-admonition-color: var(--th-admonition-info);
 }
@@ -595,7 +511,6 @@ html[data-theme='dark'] .theme-admonition.alert {
   --th-admonition-color: var(--th-admonition-important);
 }
 
-/* 标题：不大写、不缩小，与图标同为类型色（GitHub 也给标签上色）；图标与首行对齐，中文长句标题可换行 */
 .theme-admonition [class*='admonitionHeading'] {
   display: flex;
   align-items: flex-start;
@@ -615,7 +530,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   margin-bottom: 0;
 }
 
-/* 图标直接放在框底上，不另垫底；高度 = 标题行高（1.55em），图标在其中居中，正好与首行对齐 */
 .theme-admonition [class*='admonitionIcon'] {
   display: inline-flex;
   flex: none;
@@ -632,11 +546,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   fill: currentColor;
 }
 
-/* ═══════════════════════════════════════════
-   页面框架
-   ═══════════════════════════════════════════ */
-
-/* 导航栏：与页面同色，底部一条细线代替阴影 */
 .navbar {
   border-bottom: 1px solid var(--th-line);
 }
@@ -645,8 +554,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   color: var(--th-text);
 }
 
-/* 导航栏 GitHub 图标：docusaurus.config.js 里 className: 'header-github-link'；
-   Lucide github 线条图标，用 mask 上色：默认次要文字色，悬停主文字色 */
 .header-github-link {
   display: flex;
   align-items: center;
@@ -659,8 +566,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   color: var(--th-text);
 }
 
-/* 深浅切换按钮：图标已在 src/theme/Icon/{LightMode,DarkMode,SystemColorMode} 换成 Lucide 线条版，
-   这里让颜色和悬停行为与 GitHub 图标一致，去掉默认的悬停圆底 */
 .navbar__items--right button[class*="toggleButton"] {
   color: var(--th-text-3);
 }
@@ -670,10 +575,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   background: none;
 }
 
-/* 手机端（≤996px）：GitHub 图标与深浅切换固定并排在导航栏右上角。
-   主题默认在小屏隐藏导航栏里的切换按钮，改放到抽屉菜单头部（小熊图标旁），
-   而 GitHub 项又会重复出现在抽屉菜单列表末尾，两者位置不一致；
-   这里恢复导航栏里的切换按钮，并隐藏抽屉里的两处重复入口 */
 @media (max-width: 996px) {
   .navbar__items--right [class*="colorModeToggle"] {
     display: block;
@@ -697,12 +598,10 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4'/%3E%3Cpath d='M9 18c-4.51 2-5-2-7-2'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
-/* 外链默认在文字后追加的 ↗ 图标，图标模式不需要 */
 .header-github-link svg {
   display: none;
 }
 
-/* 侧栏菜单：当前项主文字色 + 淡填充 */
 .menu__link {
   border-radius: 0.375rem;
 }
@@ -711,7 +610,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   font-weight: 500;
 }
 
-/* 右侧目录：当前项主文字色 */
 .table-of-contents__link:hover,
 .table-of-contents__link--active {
   color: var(--th-text);
@@ -721,7 +619,6 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   font-weight: 500;
 }
 
-/* 页脚：与页面同色 + 顶部细线（覆盖 Infima 的 footer--dark 默认蓝黑底） */
 .footer--dark {
   --ifm-footer-background-color: var(--th-page);
   --ifm-footer-color: var(--th-text-3);
@@ -731,12 +628,12 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
 }
 
 .homepage-header {
-  background-color: #ffe0e6; /* 温馨的粉红色 */
+  background-color: #ffe0e6;
 }
 
 .navbar__brand .navbar__logo {
-  width: 50px; /* Adjust as needed */
-  height: 50px; /* Adjust as needed */
+  width: 50px;
+  height: 50px;
 }
 
 .navbar__brand img {
@@ -745,7 +642,7 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   object-fit: contain;
 }
 
-/* 代码块外框：边框、圆角、底色都画在最外层容器上，表头、代码、预录输出是框里的三段，
+/* 代码块外框（照 Academy）：边框、圆角、底色都画在最外层容器上，表头、代码、预录输出是框里的三段，
    段与段之间一条细线。表头见 src/theme/CodeBlock/Layout，提示词卡片见 src/theme/Tabs */
 html[data-theme] .theme-code-block {
   position: relative;
@@ -756,27 +653,22 @@ html[data-theme] .theme-code-block {
   overflow: hidden;
 }
 
-/* 提示词卡片里的代码块只留代码：外框、表头、按钮都由卡片提供 */
 html[data-theme] .theme-code-block.code-block--in-prompt-card {
   border: 0;
   border-radius: 0;
   margin: 0;
 }
 
-/* 提示词卡片里的提示词自动折行：一两段话的提示词横向滚动读不完 */
 .prompt-card .prism-code code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* 代码块正文：14px / 22px（0.875rem，跟随浏览器字号设置），无连字（Cursor 默认关闭 fontLigatures） */
 .prism-code {
   font-size: 0.875rem;
   font-variant-ligatures: none;
 }
 
-/* 代码本体不再自带外框：全站 pre 和 [data-theme='dark'] pre 都带 !important 的底色、边框和圆角，
-   这里特异性 (0,3,2) 高过它们，底色交给外层容器，浅色下也就不会出现 prism 主题的冷灰底和暖白框拼在一起 */
 html[data-theme] .theme-code-block pre.prism-code {
   background: transparent !important;
   border: 0 !important;
@@ -784,8 +676,6 @@ html[data-theme] .theme-code-block pre.prism-code {
   margin: 0;
 }
 
-/* 暗色代码块容器：取 Cursor Dark 的 editor.background / editorGroup.border；
-   token 配色全部在 src/theme/prism-cursor-theme.js，这里不再覆盖 .token */
 [data-theme='dark'] pre {
   background-color: #181818 !important;
   border: 1px solid #262626 !important;
@@ -796,23 +686,19 @@ html[data-theme] .theme-code-block pre.prism-code {
   background-color: #181818 !important;
 }
 
-/* 选区：editor.selectionBackground */
 [data-theme='dark'] pre ::selection {
   background-color: rgba(64, 64, 64, 0.6);
 }
 
-/* 行号：editorLineNumber.foreground */
 [data-theme='dark'] .codeLineNumber {
   color: #f0f0f05c !important;
 }
 
-/* 普通强调（```python {3-5}）：蓝色提示读者关注这些行。 */
 .theme-code-block-highlighted-line {
   background: var(--docusaurus-highlighted-code-line-bg);
   box-shadow: inset 3px 0 0 var(--th-code-focus-bar);
 }
 
-/* diff 代码块保留 + / -，整行底色分别表示新增与删除。 */
 .language-diff .token-line:has(.token.inserted.prefix) {
   background: var(--th-code-added-bg);
   box-shadow: inset 3px 0 0 var(--th-code-added-bar);
@@ -823,7 +709,6 @@ html[data-theme] .theme-code-block pre.prism-code {
   box-shadow: inset 3px 0 0 var(--th-code-removed-bar);
 }
 
-/* 行内代码：只有一层淡底、没有边框，文字随正文色；折行时两段各自带底。只针对文本中的 code，不影响代码块 */
 :not(pre) > code {
   background-color: var(--th-inline-code-bg);
   color: inherit;
@@ -835,32 +720,28 @@ html[data-theme] .theme-code-block pre.prism-code {
   font-size: 0.875em;
 }
 
-/* 浅色模式代码块容器：暖色纸面 + 细边框（高亮配色见 prism-cursor-light-theme.js，不在此处改） */
 pre {
   background-color: var(--th-surface-1) !important;
   border: 1px solid var(--th-line) !important;
   border-radius: 8px !important;
 }
 
-/* 代码块滚动条：用标准属性。Infima 给 pre 加了 scrollbar-width: thin，
-   有了它浏览器就不再认 ::-webkit-scrollbar；滑块和轨道对比约 3:1 */
+/* Infima 给 pre 加了 scrollbar-width: thin，有了它浏览器就不再认 ::-webkit-scrollbar */
 [data-theme='dark'] pre {
   scrollbar-color: #6d6b67 #1a1a1a;
 }
 
 
 
-/* ---- 代码块预录输出面板（```python run + ```output，见 plugins/remark-run-output.js）---- */
 .run-output {
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.875rem; /* 与代码块正文同号 */
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--th-text-2);
   background: transparent;
   border-top: 1px solid var(--th-code-border);
 }
 
-/* 图标 + 输出排成一行：图标是行首标记，和第一行输出对齐，文字紧随其后 */
 .run-output__row {
   display: flex;
   gap: 0.75rem;
@@ -909,7 +790,6 @@ pre {
   color: var(--th-text);
 }
 
-/* 全站 pre 与 [data-theme='dark'] pre 都带 !important 的底色 / 边框，这里用更高特异性压掉，输出正文不再套一层框 */
 .run-output pre.run-output__body {
   padding: 0 !important;
   background: transparent !important;
@@ -917,7 +797,6 @@ pre {
   border-radius: 0 !important;
 }
 
-/* 换行按钮打开时：长行折行显示，路径这类没有空格的长串也允许从中间断开 */
 .run-output__body--wrap {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -928,7 +807,6 @@ pre {
   animation: run-output-line-in 120ms ease-out;
 }
 
-/* 高亮输出行（```output {3,7-9}）：标出读者该关注的输出，配色与代码块高亮行一致 */
 .run-output__line--highlight {
   margin: 0 calc(-1 * var(--ifm-pre-padding)) 0 -0.5rem;
   padding: 0 var(--ifm-pre-padding) 0 0.5rem;
@@ -961,7 +839,6 @@ pre {
   color: var(--th-accent);
 }
 
-/* 换行按钮：和 CodeWalkthrough 终端里的那颗同尺寸同配色 */
 .run-output__wrap {
   display: inline-flex;
   align-items: center;
@@ -1012,7 +889,6 @@ pre {
   }
 }
 
-/* 站内锚点（目录、代码块 id=、标题 #）统一平滑滚动 */
 html {
   scroll-behavior: smooth;
 }
@@ -1023,12 +899,10 @@ html {
   }
 }
 
-/* ---- 代码块锚点（```python id=xxx）：跳转时避开导航栏，边框用强调色闪一下 ---- */
 .theme-code-block[id] {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem);
 }
 
-/* 选择器带上 html[data-theme]，才盖得过上面外框规则里的 box-shadow: none */
 html[data-theme] .theme-code-block:target {
   animation: code-target-flash 2s ease-out;
 }

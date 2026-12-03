@@ -1,6 +1,3 @@
-// 由 Claude Academy《Model Context Protocol: Advanced Topics》的演练示例项目整理而来。
-// files：示例项目的完整文件内容（路径 → 源码）；steps：每一步的说明与对应高亮的文件/行区间。
-
 export const files = {
   ".gitignore": `# Python-generated files
 __pycache__/

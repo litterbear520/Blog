@@ -1,6 +1,4 @@
 const F = { font: 'fonts/Xiaolai-Regular.ttf', latinFont: 'fonts/excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2' };
-// 四列底色都是纯色：每列整块盖掉原来的条目，再按 30 像素一行从 y=180 起逐行重写。
-// 原图折成两行的条目（INTEGRATION / TESTS 这类）中文一行写得下，后面的条目依次上移
 const COL = (x0, x1, rows, lines) => ({ r: [x0, 166, x1, 180 + 30 * (rows - 1) + 14], t: lines.map(l => '- ' + l).join('\n'), x: x0 + 7, y: 180, size: 18, weight: 700, lh: 30 / 18, color: '#1a1a1a' });
 window.SPEC = { src: 'src/all-code-is-slop/testing-landscape.png', ...F, items: [
   { r: [136, 38, 322, 64], t: '上线前', size: 22, weight: 700, anchor: 'middle' },

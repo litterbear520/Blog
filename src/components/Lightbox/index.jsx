@@ -2,9 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
-// 放大查看：markdown 图片（theme/MDXComponents/Img）和课文配图（Diagram）共用。
-// 原生 dialog 用 portal 挂到 body，避免 dialog 出现在 <p> 里造成 SSR/水合不一致；点内容以外的地方或按 Esc 关闭。
-
 function ZoomIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,7 +22,6 @@ function CloseIcon() {
   );
 }
 
-// 右上角的放大按钮：放在 position: relative 的外层里，作为它的直接子元素；桌面端悬停外层时显示，触屏常显
 export function ZoomButton({ label, onClick }) {
   return (
     <button type="button" className={styles.zoom} onClick={onClick} aria-label={label} title={label}>
@@ -41,13 +37,11 @@ export default function Lightbox({ label, onClose, children }) {
     const dialog = dialogRef.current;
     if (!dialog) return undefined;
     if (!dialog.open) dialog.showModal();
-    // 背后页面不滚动靠 CSS 的 overscroll-behavior，不改 body 的 overflow（那样滚动条会消失、页面横跳）
     return () => {
       if (dialog.open) dialog.close();
     };
   }, []);
 
-  // 点放大的内容以外的区域关闭；Esc 由浏览器触发 onClose
   const handleClick = (e) => {
     if (!e.target.closest(`.${styles.content}`)) onClose();
   };

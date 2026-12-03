@@ -1,10 +1,3 @@
-// 《The Agent Loop》笔记里的默认分镜：一个 while 循环 + 读文件/改文件两个工具，修一个登录 bug。
-//
-// nodes：{ id, label, x, y, w, h, shape: 'rect' | 'diamond', tone?: 'end' }，x/y 是中心点，画布 500×440。
-// edges：{ from, to, label?, fromSide?, toSide?, via?: [[x, y], …], labelAt?: [x, y] }
-//   默认从 from 的底边中点连到 to 的顶边中点；via 是折线的中间拐点；label 默认放在线段中点旁边。
-// frames：{ title, desc, nodes: [id, …], edges: ['from->to', …], messages: [{ role, detail, tone }], tag?: { x, y, text } }
-//   messages 逐帧累积；tone 决定气泡配色：user / assistant / tool / end。
 export default {
   loopLabel: 'while (stop_reason === "tool_use")',
   nodes: [

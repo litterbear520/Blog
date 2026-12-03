@@ -1,5 +1,3 @@
-// 《Claude Code mod 入门》：hook 串成一条链。照原文配图的布局重画，标签译成中文；类名见 ./index.js。
-// 事件依次经过您的 hook、其他插件、Claude Code，next(e) 往下传、结果原路返回；“作答”是唯一的强调。
 export default `<svg viewBox="0 0 768 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mods-hook-chain-title mods-hook-chain-desc">
   <title id="mods-hook-chain-title">hook 串成一条链</title>
   <desc id="mods-hook-chain-desc">这张图说明一个事件怎样依次经过您的 hook、其他插件，最后到达 Claude Code：每一环都调用 next(e) 把它往下传，结果再原路返回；要作答的 hook 不调用 next，直接返回。</desc>

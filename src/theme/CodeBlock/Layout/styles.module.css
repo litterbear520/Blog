@@ -7,12 +7,11 @@
 
 .codeBlockContent {
   position: relative;
-  /* rtl:ignore */
   direction: ltr;
   border-radius: inherit;
 }
 
-/* 表头：左边标题或语言名（等宽、和代码正文同号、次要文字色），右边按钮；高度固定，按钮在浏览器里才渲染，水合前后不跳 */
+/* 表头：左边标题或语言名（等宽、和代码正文同号、次要文字色，照 Academy），右边按钮；高度固定，按钮在浏览器里才渲染，水合前后不跳 */
 .codeBlockHeader {
   display: flex;
   align-items: center;
@@ -26,7 +25,6 @@
   color: var(--th-text-3);
 }
 
-/* 长标题在窄屏上单行省略，按钮组不被挤走 */
 .codeBlockLabel {
   min-width: 0;
   overflow: hidden;
@@ -39,7 +37,6 @@
   flex-shrink: 0;
 }
 
-/* 没有表头的代码块：左栏是代码（横向滚动只在这一栏里），右栏是按钮，贴在右上角 */
 .headlessContent {
   display: flex;
   align-items: flex-start;
@@ -50,7 +47,6 @@
   min-width: 0;
 }
 
-/* 按钮在浏览器里才渲染，这一栏先占住一个按钮的宽度，水合后代码栏不会突然变窄太多 */
 .headlessButtons {
   flex-shrink: 0;
   min-width: 2.75rem;

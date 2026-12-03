@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：存算分离与执行环境解耦，照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 虚线以上是云端：Agent Loop（唯一强调）和 Session 数据库双向连通；虚线以下是三类执行环境，各跑一个端侧 daemon。
 export default `<svg viewBox="0 0 768 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-decouple-title super-agent-decouple-desc">
   <title id="super-agent-decouple-title">存算分离与执行环境解耦：Agent Loop 与持久化状态在云端分离，并通过端侧 daemon 按需接入各类执行环境</title>
   <desc id="super-agent-decouple-desc">这张图说明云端的 Agent Loop 是无状态的弹性容器，状态持久化在另一边的 Session 数据库里，两者双向连通；虚线下方，Agent Loop 分别接入个人开发机、云端托管 / 按需环境和间歇在线的个人设备，它们各自运行端侧 daemon。</desc>

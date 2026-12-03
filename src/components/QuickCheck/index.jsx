@@ -2,11 +2,6 @@ import React, { useId, useState } from 'react';
 import { validate, feedback, optionState } from './model.mjs';
 import styles from './styles.module.css';
 
-// 快速检查：课文里一道当场判对错的单选题，不计分、可以改选，每个选项都有解释。
-// <QuickCheck question="…" options={[{ text, explain }, { text, correct: true, explain }]} />
-// 题干、选项、解释里的 `反引号` 渲染成行内代码。已注册到 MDX 全局，正文里直接写。
-// 选项是原生单选框（藏起圆点、整颗胶囊可点），键盘行为由浏览器提供：一个 Tab 停靠点，方向键换选项。
-
 const inline = (text) =>
   String(text).split(/(`[^`]+`)/g).map((part, i) =>
     part.startsWith('`') && part.endsWith('`') && part.length > 1

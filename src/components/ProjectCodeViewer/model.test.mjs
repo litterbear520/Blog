@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildTree, closeFile, fileStatus, hasFile, isFocused, languageOf, openFile, syncSelection, treeWidth } from './model.mjs';
-// data URL also works with Node 18/20 when the repository is not type: module.
 const diffURL = `data:text/javascript;base64,${Buffer.from(readFileSync(new URL('./diff.js', import.meta.url), 'utf8')).toString('base64')}`;
 const { diffLines, plainRows } = await import(diffURL);
 const files = { 'main.py': 'old\n', 'tests/test_main.py': '', 'README.md': 'readme' };

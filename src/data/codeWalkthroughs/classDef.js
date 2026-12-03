@@ -1,4 +1,3 @@
-// class 背后的原理示例（classDis 是字节码逐段讲解，只有 dis.txt；默认导出只有 main.py，两个都是单文件演练）：在 /home/claude-user/class_example 下实跑录入（Python 3.10.21，Linux）。
 // 字节码要用 3.10 录：讲解里的 CALL_FUNCTION 和各条指令的偏移都是 3.10 的，3.11 起 class 的字节码变了。
 
 const DIS = `  1           0 LOAD_BUILD_CLASS

@@ -24,8 +24,6 @@ const ICONS = {
   'folder-red-code': TestFolderIcon,
 };
 
-// 原始 SVG 本地打包为 React 组件，不请求 CDN，也不使用系统 emoji。
-// 树和标签栏共用同一套映射；折叠状态交给箭头，保留 Symbols 原始文件夹形状。
 export default function SymbolsIcon({ path, folder = false, tree = false, expanded = false }) {
   const name = getSymbolIconName(path, { folder });
   const Icon = ICONS[name];

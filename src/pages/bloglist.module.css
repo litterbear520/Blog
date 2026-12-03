@@ -1,13 +1,10 @@
-/* ═══════════════════════════════════════════
-   Page — warm editorial palette
-   ═══════════════════════════════════════════ */
 .page {
-  --bg: var(--ifm-background-color); /* 跟随全局主题（custom.css 的 --th-page） */
+  --bg: var(--ifm-background-color);
   --card-bg: #f0eee6;
   --card-border: #e8e6dc;
   --text-1: #141413;
   --text-2: #5e5d59;
-  --text-3: #6b6a66; /* 小字在卡片底上 ≥4.5:1 */
+  --text-3: #6b6a66;
   --tag-bg: #e8e6dc;
   --tag-text: #5e5d59;
   --filter-bg: transparent;
@@ -33,9 +30,6 @@
   --filter-active-text: #1a1917;
 }
 
-/* ═══════════════════════════════════════════
-   Hero
-   ═══════════════════════════════════════════ */
 .hero {
   text-align: center;
   padding: 80px 24px 40px;
@@ -79,9 +73,6 @@
   border-radius: 1px;
 }
 
-/* ═══════════════════════════════════════════
-   Filter pills
-   ═══════════════════════════════════════════ */
 .filters {
   display: flex;
   justify-content: center;
@@ -118,9 +109,6 @@
   border-color: var(--filter-active-bg) !important;
 }
 
-/* ═══════════════════════════════════════════
-   Grid
-   ═══════════════════════════════════════════ */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -130,9 +118,6 @@
   padding: 0 32px;
 }
 
-/* ═══════════════════════════════════════════
-   Card
-   ═══════════════════════════════════════════ */
 .card {
   display: flex;
   flex-direction: column;
@@ -147,7 +132,6 @@
     box-shadow 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* 位移和缩放只给没开“减少动态效果”的读者；阴影、颜色变化人人都有 */
 @media (prefers-reduced-motion: no-preference) {
   .card {
     animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
@@ -192,9 +176,6 @@
   }
 }
 
-/* ═══════════════════════════════════════════
-   Card Visual — 涂鸦封面（透明 SVG + swatch 纯色底），整图居中不裁切
-   ═══════════════════════════════════════════ */
 .cardVisual {
   position: relative;
   height: 180px;
@@ -211,9 +192,6 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* ═══════════════════════════════════════════
-   Card Content
-   ═══════════════════════════════════════════ */
 .cardContent {
   padding: 28px 28px 24px;
   display: flex;
@@ -272,9 +250,6 @@
   color: var(--text-1);
 }
 
-/* ═══════════════════════════════════════════
-   Responsive
-   ═══════════════════════════════════════════ */
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);

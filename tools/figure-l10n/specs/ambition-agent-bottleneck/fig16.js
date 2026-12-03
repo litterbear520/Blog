@@ -1,4 +1,3 @@
-// 图 10：一次加一个零，盯着回滚率。2x、5x、10x、100x 保留原像素。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig16.jpg', items: [
   { r: [290, 130, 533, 170], t: '回滚率', size: 30 },
   { r: [1068, 133, 1373, 175], t: '跳过了检查', size: 32, anchor: 'end' },

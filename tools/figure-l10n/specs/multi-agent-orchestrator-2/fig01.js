@@ -1,4 +1,3 @@
-// 图 1：MCP 与 ACP 方向相反。MCP、ACP、产品名、delegate_task 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig01.jpg', items: [
   { r: [148, 50, 1228, 112], t: 'MCP 与 ACP：方向相反的两种协议', size: 54, weight: 700, anchor: 'middle' },
   { r: [155, 200, 378, 243], t: '编排器', size: 38, weight: 600, anchor: 'middle' },

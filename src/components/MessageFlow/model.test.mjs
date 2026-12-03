@@ -79,7 +79,6 @@ test('message table role cells are colored by who speaks', () => {
   assert.equal(rowTone('tool_result'), 'neutral');
 });
 
-// 注册表里的每一张图都要能通过校验，并且登记过（仓库不是 type: module，数据文件用 data URL 导入）
 test('every registered flow builds, and every flow file is registered', async () => {
   const dir = new URL('../../data/messageFlows/', import.meta.url);
   const registry = readFileSync(new URL('index.js', dir), 'utf8');

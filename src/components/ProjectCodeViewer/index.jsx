@@ -15,17 +15,6 @@ import styles from './styles.module.css';
 const EMPTY_PATHS = [];
 const EMPTY_RANGES = [];
 
-/**
- * One renderer for MCP, Python and roadmap projects. Lesson adapters own the
- * instructions/tour/terminal; this component owns files, tabs, icons and code.
- * Change stepKey to reveal preferredFiles. Omit previousFiles to disable diff.
- * focusRanges are inclusive, 1-based current-file line ranges (not diff rows).
- * single swaps the tree, tabs and picker for a filename header and lets the code
- * set the height; the adapter decides it from every step, so a later step cannot
- * add a sidebar.
- * run ({ output, status }) adds a code-block style run button and output panel;
- * the panel closes whenever stepKey changes.
- */
 export default function ProjectCodeViewer({
   files, previousFiles = null, preferredFiles = EMPTY_PATHS, stepKey = 0,
   focusFile, focusRanges = EMPTY_RANGES, onFileSelect, className, single = false, run = null,
@@ -39,8 +28,6 @@ export default function ProjectCodeViewer({
   const runOpen = run != null && runOpenAt !== null && Object.is(runOpenAt.stepKey, stepKey);
   const toggleRun = () => setRunOpenAt(runOpen ? null : { stepKey });
 
-  // Guarded, same-component state adjustment: never commit stale file contents
-  // for a new step. Unlike key-remounting the viewer, this preserves other tabs.
   if (selection.files !== files || !Object.is(selection.stepKey, stepKey)) {
     setSelection(syncSelection(selection, files, preferredFiles, stepKey));
   }
@@ -69,8 +56,6 @@ export default function ProjectCodeViewer({
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     container.scrollTo({ top, behavior: target && !reduceMotion ? 'smooth' : 'auto' });
     if (!target || typeof ResizeObserver === 'undefined') return undefined;
-    // Text size, late fonts or rotation move the lines after centring: keep the
-    // target centred until the reader scrolls the code themselves.
     let last = top;
     let readerScrolled = false;
     const stop = () => { readerScrolled = true; };
@@ -138,8 +123,6 @@ export default function ProjectCodeViewer({
           </aside>
         )}
         <div className={styles.editorMain}>
-          {/* The desktop tree is hidden on small screens. Keep ALL files reachable,
-              even when every tab has been closed; do not rely on existing tabs. */}
           {!single && (<>
             <label className={styles.mobilePicker}>
               <span>{UI['files.heading']}</span>

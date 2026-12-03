@@ -1,16 +1,6 @@
 import React from 'react';
 import styles from './InfoCards.module.css';
 
-/**
- * 文章里的横排信息卡（复刻 claude.com 博客的 ca-cards / ca-steps / ca-cta）。
- *
- * <CardGrid numbered>            并排卡片；numbered 时左上角显示 01 / 02 / 03
- *   <Card title="..." sub="...">正文</Card>
- * </CardGrid>
- * <LinkCallout label="参考实现" href="..." linkText="...">正文</LinkCallout>
- * <SkillList items={[['search-discovery', '搜索与发现'], ...]} />
- *   卡片里的技能清单：中文名为主，英文技能 id 作小号对照
- */
 export function CardGrid({ columns = 3, numbered = false, children }) {
   return (
     <div

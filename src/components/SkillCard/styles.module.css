@@ -1,6 +1,3 @@
-/* src/components/SkillCard/styles.module.css */
-/* 颜色变量由页面根元素（skills.module.css 的 .page）定义，经级联获得 */
-
 .card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -13,7 +10,6 @@
     border-color 0.3s ease;
 }
 
-/* 位移只给没开“减少动态效果”的读者 */
 @media (prefers-reduced-motion: no-preference) {
   .card {
     animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
@@ -37,7 +33,6 @@
   }
 }
 
-/* 键盘聚焦标题按钮时，焦点框画在整张卡片上 */
 .card:has(.toggle:focus-visible) {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
@@ -137,7 +132,6 @@
   transform: rotate(180deg);
 }
 
-/* ── 展开详情：grid-rows 0fr→1fr 过渡 ── */
 .cardDetail {
   display: grid;
   grid-template-rows: 0fr;
@@ -174,7 +168,7 @@
   display: block;
   font-size: 0.75rem;
   line-height: 1.6;
-  padding: 10px 44px 10px 12px; /* 右侧留出复制按钮位置，滚到末尾文字不被盖住 */
+  padding: 10px 44px 10px 12px;
   border-radius: 8px;
   border: none;
   background: var(--code-bg);
@@ -183,8 +177,6 @@
   white-space: nowrap;
 }
 
-/* Hermes 风格：不透明小按钮叠在命令块右侧，文字滚动经过时被按钮干净盖住
-   （命令块两种主题下均为深色，故直接用固定深色） */
 .copyBtn {
   position: absolute;
   top: 50%;

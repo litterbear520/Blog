@@ -1,10 +1,6 @@
-// 决定这次 push 要不要跑浏览器验证，结果写进 GITHUB_OUTPUT：browser=true|false。
-// 和线上版本比，不和上一次 push 比：上一次含代码的构建可能被新 push 取消，它的改动还没验证过。
-// 判断不了一律走全量，宁可多跑。
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-// 这些路径影响不到演练页和代码查看器；能否编译、链接是否有效由构建把关。
 const CONTENT_PATHS = [
   /^blog\//,
   /^docs\//,
@@ -27,7 +23,6 @@ export function needsBrowser(comparison) {
   const files = comparison?.files;
   if (comparison?.status !== 'ahead' || !Array.isArray(files)) return true;
   if (files.length === 0 || files.length >= MAX_LISTED_FILES) return true;
-  // 改名时两头都要看：把 src/ 下的文件挪进 blog/ 也动了代码
   return !files.every(({ filename, previous_filename: previous }) => (
     isContentPath(filename) && (previous === undefined || isContentPath(previous))
   ));

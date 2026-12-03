@@ -1,6 +1,5 @@
 import React from 'react';
 
-// GitHub alerts 同款图标：Octicons alert-16（实心路径，颜色随 currentColor）
 export default function AdmonitionIconWarning(props) {
   return (
     <svg viewBox="0 0 16 16" width={16} height={16} fill="currentColor" aria-hidden="true" {...props}>

@@ -1,8 +1,3 @@
-/**
- * Cursor-inspired Light Prism theme for Docusaurus
- * A lighter variant based on the Cursor aesthetic
- */
-
 const theme = {
     plain: {
         color: '#24292e',
@@ -100,14 +95,12 @@ const theme = {
                 fontStyle: 'italic',
             },
         },
-        // Python specific
         {
             types: ['decorator', 'annotation'],
             style: {
                 color: '#50a14f',
             },
         },
-        // JavaScript/TypeScript specific
         {
             types: ['module', 'control-flow'],
             style: {
@@ -115,28 +108,24 @@ const theme = {
                 fontStyle: 'italic',
             },
         },
-        // Type annotations
         {
             types: ['type', 'type-annotation'],
             style: {
                 color: '#13a8a8',
             },
         },
-        // Parameter
         {
             types: ['parameter'],
             style: {
                 color: '#b5641a',
             },
         },
-        // Self, this
         {
             types: ['self', 'this', 'language-variable'],
             style: {
                 color: '#d46b08',
             },
         },
-        // Import/Export
         {
             types: ['imports', 'exports'],
             style: {

@@ -1,4 +1,3 @@
-// 《pstack 使用指南》睡觉时让工作继续跑：通宵循环每一轮只做一个改动、验证一次、记一行决策。照原文的流程图重画；类名见 ./index.js。
 export default `<svg viewBox="0 0 768 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pstack-overnight-loop-title pstack-overnight-loop-desc">
   <title id="pstack-overnight-loop-title">通宵循环的每一轮</title>
   <desc id="pstack-overnight-loop-desc">这张图说明通宵循环每一轮先检查完成条件，做最小的合理改动，对照真实 artifact 验证；有进展就提交，没有就丢弃，两种情况都记一行决策，然后回到检查完成条件。</desc>

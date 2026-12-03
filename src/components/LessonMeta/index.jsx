@@ -1,9 +1,6 @@
 import React from 'react';
 import styles from './styles.module.css';
 
-// 课文标题下的两枚标签：第几课、大约几分钟读完。
-// 数字由 /lesson 技能的 lesson_lint.py 按目录里的课序和篇幅算出并核对，课文里写 <LessonMeta lesson={1} minutes={4} />。
-
 function BookIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

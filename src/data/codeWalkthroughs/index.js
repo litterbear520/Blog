@@ -1,5 +1,3 @@
-// Snapshot lesson registry: variant -> { steps }. Each step has title/body,
-// changed files (null deletes), optional file/lines, and prerecorded runs.
 import unittest from './unittest';
 import codeObject from './codeObject';
 import frame from './frame';

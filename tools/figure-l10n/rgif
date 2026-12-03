@@ -1,6 +1,4 @@
 #!/bin/bash
-# 在 Mac 上渲染动图：./rgif <slug>/figNN [gif.py 的其他参数]，成品取回到 out/
-# 需要 `ssh mac` 免密可用，Mac 上有 uv 和 ffmpeg（Homebrew）。
 set -eo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REMOTE='figure-l10n'

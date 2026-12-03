@@ -1,5 +1,3 @@
-// Actual shared CSS + matching DOM fixture; not a React/Docusaurus E2E test.
-// Run: CHROMIUM_BIN=/path/to/chromium node --test tools/code-viewer-layout.test.mjs
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -8,7 +6,6 @@ import { join } from 'node:path';
 import test from 'node:test';
 const css = readFileSync(new URL('../src/components/ProjectCodeViewer/styles.module.css', import.meta.url), 'utf8');
 const globalsPath = new URL('../src/css/custom.css', import.meta.url);
-// The fallback permits isolated CSS checks without downloading a full checkout.
 const fallback = `
 :root { --ifm-background-surface-color:#fcfcfb; --ifm-color-emphasis-100:#f3f3f0;
  --ifm-color-emphasis-200:#eae9e4; --ifm-color-emphasis-300:#e1e0d9;
@@ -133,7 +130,6 @@ function runCases(css, globals) {
       }
       setTabs(0); const pane=q('.codeScroll'); pane.className='empty'; pane.innerHTML='<p>没有打开的文件</p>';
       verify(metrics().every((x,i)=>close(x,initial[i])), 'no tabs remains stable');
-      // Single-file mode: a filename header instead of tree/tabs/picker; the card grows with the code.
       doc.querySelector('.preview').innerHTML = `<div class="editor single"><div class="editorMain">
         <div class="fileHeader"><span class="fileHeaderName">main.py</span></div>
         <div class="codeShell"><div class="codeActions"><button class="codeActionButton">C</button></div>
@@ -157,7 +153,6 @@ function runCases(css, globals) {
   return results;
 }
 
-// CDP pipe avoids opening a debugging port and works in offline containers.
 function connectChrome(dir) {
   const child = spawn(browser, ['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage',
     '--no-first-run','--disable-background-networking','--disable-extensions','--no-startup-window',
@@ -192,8 +187,6 @@ function connectChrome(dir) {
     child.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');
   });
   return {send,stop:async()=>{
-    // Give graceful shutdown time to flush files. On failure, terminate the
-    // isolated process group, not just the parent, before directory cleanup.
     const kill=setTimeout(()=>{
       try {
         if(process.platform==='win32')child.kill('SIGKILL');

@@ -1,9 +1,6 @@
 import React from 'react';
 import styles from './CourseHero.module.css';
 
-/**
- * 课程索引页顶部的信息卡：难度 / 课数标签、课程简介（children 里的 markdown），底部一行来源链接。
- */
 export default function CourseHero({ level, lessonCount, sourceHref, sourceLabel = 'Claude Academy', children }) {
   return (
     <div className={styles.hero}>

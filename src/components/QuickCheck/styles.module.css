@@ -1,4 +1,3 @@
-/* 快速检查：浅色圆角卡 + 胶囊选项；对错只靠语义色淡底和描边区分，不画竖线 */
 .card {
   --qc-right: var(--th-admonition-tip);
   --qc-wrong: var(--th-admonition-danger);
@@ -63,7 +62,6 @@
 .option:hover { border-color: var(--th-accent-border); }
 .option:has(.radio:focus-visible) { outline: 2px solid var(--th-accent); outline-offset: 2px; }
 
-/* 原生单选框只留给键盘和读屏，视觉上整颗胶囊就是选项 */
 .radio {
   position: absolute;
   opacity: 0;

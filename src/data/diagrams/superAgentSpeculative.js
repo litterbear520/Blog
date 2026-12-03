@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：投机执行示例，群内还在讨论解决方案时，Super-agent 已在后台提交了修复 Pull Request。照原图一比一重画；类名见 ./index.js。
-// 左列是说话人，右列是消息；虚线行是群内讨论的叙述，Super-agent 的消息用蓝底、说话人用蓝字，行内代码用小灰底。
 export default `<svg viewBox="0 0 768 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-speculative-title super-agent-speculative-desc">
   <title id="super-agent-speculative-title">投机执行示例：群内还在讨论解决方案时，Super-agent 已在后台提交了修复 Pull Request</title>
   <desc id="super-agent-speculative-desc">这张图说明群里还在讨论波浪号被渲染成删除线该怎么解决时，Super-agent 已经提交了只把成对波浪号渲染为删除线的 Pull Request，并在用户追问依据时给出各家 Markdown 实现的差异作为理由。</desc>

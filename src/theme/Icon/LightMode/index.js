@@ -1,6 +1,5 @@
 import React from 'react';
 
-// 覆盖 Docusaurus 自带的实心太阳，改用 Lucide sun 线条图标，与导航栏 GitHub 图标同规格
 export default function IconLightMode(props) {
   return (
     <svg

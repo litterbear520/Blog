@@ -1,6 +1,3 @@
-/* 放大查看的按钮和弹层，markdown 图片和课文配图共用 */
-
-/* 右上角放大按钮：外层悬停或获得焦点时显示，触屏常显 */
 .zoom {
   position: absolute;
   top: 8px;
@@ -42,7 +39,6 @@
   }
 }
 
-/* 弹层：铺满视口、透明底，真正的暗色遮罩交给 ::backdrop */
 .dialog {
   width: 100vw;
   height: 100vh;
@@ -72,7 +68,6 @@
   animation: lb-fade 0.18s ease-out;
 }
 
-/* 滚动区：小图居中，长图可上下滚动 */
 .scroller {
   display: flex;
   width: 100%;
@@ -95,7 +90,6 @@
   height: auto;
 }
 
-/* 右上角关闭按钮 */
 .close {
   position: fixed;
   top: 16px;

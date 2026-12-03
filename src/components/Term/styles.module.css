@@ -36,7 +36,6 @@
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
 }
 
-/* 补上词和弹层之间的空隙，鼠标从词移到弹层的途中不会丢掉悬停 */
 .tip::before {
   content: '';
   position: absolute;
@@ -75,7 +74,6 @@
   transform: none;
 }
 
-/* 窄屏放不下词旁边的弹层，固定到屏幕底部；触屏没有悬停，点一下靠 :focus 显示 */
 @media (max-width: 1024px) {
   .tip {
     position: fixed;
@@ -100,7 +98,6 @@
   }
 }
 
-/* 按了 Esc：鼠标离开或失焦后才恢复。放在最后，压过上面窄屏的显示规则 */
 .term[data-dismissed] .tip {
   opacity: 0;
   visibility: hidden;

@@ -1,4 +1,3 @@
-// 图 1：单一 harness 与编排工具。Claude Code、Codex 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator/fig01.jpg', items: [
   { r: [195, 50, 1180, 115], t: 'Agent Harness 与编排工具', size: 60, weight: 700, anchor: 'middle' },
   { r: [225, 200, 495, 245], t: '单一 Harness', size: 38, weight: 600, anchor: 'middle' },

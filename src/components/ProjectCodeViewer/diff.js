@@ -1,5 +1,3 @@
-// 行级 diff（最长公共子序列）：把旧文本和新文本对齐成一串行，
-// 每行标记 same / add / del，供代码区按行上色。文件都很小，O(n·m) 足够。
 export function diffLines(oldText, newText) {
   const a = oldText.replace(/\n$/, '').split('\n');
   const b = newText.replace(/\n$/, '').split('\n');

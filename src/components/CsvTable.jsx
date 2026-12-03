@@ -12,7 +12,6 @@ export default function CsvTable({ data }) {
   }
 
   const rows = lines.map(line => {
-    // 处理 CSV 中可能包含逗号的字段（用引号包裹）
     const regex = /(".*?"|[^,]+)(?=\s*,|\s*$)/g;
     const matches = line.match(regex);
     return matches ? matches.map(cell => cell.replace(/^"|"$/g, '').trim()) : [];

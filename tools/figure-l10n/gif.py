@@ -66,7 +66,7 @@ def ink(f, it):
         bg = np.array(it['bg'], float)
     elif fill == 'ring':
         bg = ring(f, it['r'])
-    else:   # 逐列：每列和遮盖区上方 / 下方那一行比（底色在变时不把底色当成字）
+    else:
         bg = f[y0 - 1 if fill == 'above' else y1 + 1, x0:x1 + 1].astype(float)[None]
     d = np.sqrt(((reg - bg) ** 2).sum(2)); maxd = d.max()
     m = d > it.get('thr', 40)
@@ -76,7 +76,6 @@ def ink(f, it):
     col = reg[d >= 0.8 * maxd].mean(0)
     return bg, maxd, (x0 + xs.min(), y0 + ys.min(), x0 + xs.max(), y0 + ys.max()), col
 
-# 第一遍：每项取文字最清楚的一帧，定下遮盖范围和锚点
 geo = []
 for it in ITEMS:
     best = None
@@ -105,7 +104,7 @@ def render(i, debug=False):
         bg, maxd, _, col = ink(f, it)
         if maxd < it.get('min', 15):
             continue
-        if col is None:   # 字迹很淡、低于 thr：取最远的那些像素当颜色
+        if col is None:
             x0, y0, x1, y1 = it['r']; reg = f[y0:y1 + 1, x0:x1 + 1].astype(float)
             d = np.sqrt(((reg - bg) ** 2).sum(2)); col = reg[d >= 0.8 * maxd].mean(0)
         if 'color' in it:

@@ -1,7 +1,4 @@
 'use strict';
-// 手绘涂鸦库 v3：照 claude.com/blog 封面的画法——纸白剪纸块 + 墨黑毛笔线，两层各画各的东西。
-// 纸片不描边；墨线画折线、连线、箭头、框架，叠在纸片上面（不画手）。纯函数、无 DOM，输出 SVG 字符串。
-// 画布 1000×1000，背景透明，底色由页面 CSS 或预览脚本提供。
 
 const SWATCHES = require('../../../src/data/swatches.json');
 
@@ -17,7 +14,6 @@ function mulberry32(a) {
   };
 }
 
-// Catmull-Rom 采样：每段 segs 个点，末尾补上最后一个控制点
 function catmull(pts, segs) {
   const out = [];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -35,7 +31,6 @@ function catmull(pts, segs) {
   return out;
 }
 
-// 按弧长重采样，保证宽度起伏在长直线上也均匀
 function resample(pts, step) {
   const out = [pts[0]];
   let carry = 0;
@@ -64,7 +59,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
   const els = [];
   const stack = [];
 
-  // 局部坐标 → 画布坐标；栈顶是最内层变换
   function T([x, y]) {
     let px = x, py = y;
     for (let i = stack.length - 1; i >= 0; i--) {
@@ -75,10 +69,8 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     }
     return [px, py];
   }
-  // 当前变换的总缩放：线宽按画布像素给，不随 at({ s }) 放大，全图线宽才统一
   const scale = () => stack.reduce((k, f) => k * f.s, 1);
 
-  // 在变换下绘制：at({ x, y, s, rot, flip }, () => ...)，rot 为角度，顺时针为正；flip 左右镜像（先镜像再旋转）
   function at({ x = 0, y = 0, s = 1, rot = 0, flip = false } = {}, fn) {
     const a = (rot * Math.PI) / 180;
     stack.push({ x, y, s, cos: Math.cos(a), sin: Math.sin(a), fx: flip ? -1 : 1 });
@@ -94,13 +86,7 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
   });
 
-  // 毛笔线：输出填充多边形（官方 SVG 同样是 fill path 而非 stroke）。
-  // w 是画布像素，不受 at 缩放影响；粗细沿路径缓慢起伏，两端略收、圆头。
-  // 2 个点是直线，3 个以上经 Catmull-Rom 平滑成曲线；smooth: false 时逐点直连、保留硬转角
-  // （坐标轴、书框这类直角）；closed 时首尾相接成一圈。
-  // trim：把线的两头裁到离画布边 trim 像素以内（贴边的长线用它自动收尾）
   function brush(pts, { w = 20, amp = 1.5, taper = 0.12, closed = false, smooth = true, trim = 0, color = INK } = {}) {
-    // 闭合线按开口线画、首尾多绕一段叠住接缝：直角处内外边线会交叉，不能用 evenodd 填一个环
     if (closed) {
       const jp = pts.map((p) => [p[0] + j(amp), p[1] + j(amp)]);
       const n = jp.length;
@@ -131,7 +117,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
       const b = sm[Math.min(i + 1, n - 1)];
       let dx = b[0] - a[0], dy = b[1] - a[1];
       const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      // 两侧各带一点独立的毛边，像毛笔在纸上拖出的边
       const hl = ww / 2 + j(0.5), hr = ww / 2 + j(0.5);
       L.push([sm[i][0] - dy * hl, sm[i][1] + dx * hl]);
       R.push([sm[i][0] + dy * hr, sm[i][1] - dx * hr]);
@@ -141,7 +126,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     cap(sm[0]); cap(sm[n - 1]);
   }
 
-  // 剪纸块：剪刀剪出来的直边多边形，不描边。顶点略歪，长边中途偶尔拐一个小折角。
   function cut(pts, { amp = 6, kink = 0.4, color = PAPER } = {}) {
     const k = scale();
     const out = [];
@@ -159,7 +143,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     fill(out.map(T), color);
   }
 
-  // 剪纸圆：官方的“圆”是剪出来的不规则八~十一边形，棱角看得见
   function disc(cx, cy, r, { sides = 9, amp = 0.05, color = PAPER } = {}) {
     const step = (Math.PI * 2) / sides;
     const a0 = rnd() * step;
@@ -171,7 +154,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     fill(pts.map(T), color);
   }
 
-  // 实心圆点：连线的节点、折线的数据点。r 是画布像素
   function dot(cx, cy, r = 26, { color = INK } = {}) {
     const k = scale();
     const pts = circle(cx, cy, r / k, 20).map(([x, y]) => [x + j(r * 0.05 / k), y + j(r * 0.05 / k)]);
@@ -181,7 +163,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
   const ring = (cx, cy, r, { w = 20, n = 14, amp = 2, color = INK } = {}) =>
     brush(circle(cx, cy, r, n), { w, closed: true, amp, color });
 
-  // 折线 + 节点：每段一笔（段中略弯），dots 为 'all' / 'ends' / 'none' 或下标数组
   function link(pts, { w = 20, r = 26, dots = 'all', bow = 6, color = INK } = {}) {
     for (let i = 0; i < pts.length - 1; i++) {
       const [a, b] = [pts[i], pts[i + 1]];
@@ -196,7 +177,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     idx.forEach((i) => dot(pts[i][0], pts[i][1], r, { color }));
   }
 
-  // 带开口箭头的线：终点画一个 < 形箭头（两笔，不填充）
   function arrow(pts, { w = 20, head = 46, color = INK } = {}) {
     brush(pts, { w, color, taper: 0.05 });
     const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
@@ -208,7 +188,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
     }
   }
 
-  // 虚线：一段段短毛笔线沿曲线排布
   function dashed(pts, { w = 20, dash = 56, gap = 40, color = INK } = {}) {
     const k = scale();
     const sm = resample(catmull(pts, 16), 2);
@@ -223,7 +202,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
         acc = 0; drawing = true; seg = [sm[i]];
       }
     }
-    // 末尾不足半段的碎尾巴不画，免得线头多出一颗孤立的小墨点
     if (drawing && seg.length > 1 && acc >= dash / 2) brush([seg[0], seg[seg.length - 1]], { w, amp: 0.5, taper: 0.2, color });
   }
 
@@ -236,7 +214,6 @@ function makeDraw(seed = 1, { bg = '#d97757' } = {}) {
   return { bg, tint: shade(bg), brush, cut, disc, dot, ring, link, arrow, dashed, at, rect, circle, svg, j, rnd, INK, PAPER };
 }
 
-// 底色调深一档：官方偶尔用“比底色深一点”的色块代替纸白（如摊开的书页）
 function shade(hex, k = 0.9) {
   const n = parseInt(hex.slice(1), 16);
   const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));

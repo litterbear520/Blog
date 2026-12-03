@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：链式召回。照原文配图重画，文字原样保留；原图四列横排在 768 宽里放不下，改成向右下逐跳的阶梯，跳转顺序不变；类名见 ./index.js。
-// Trigger #42 内联 thread_id，读出 Thread #08；Thread #08 再内联 trigger_ids / worker_ids，读出 Trigger #40 和 Worker #03；Worker #03 又带出 Thread #15。
 export default `<svg viewBox="0 0 768 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-recall-title super-agent-recall-desc">
   <title id="super-agent-recall-title">链式召回：每次召回的对象均内联下一跳关联对象的 ID，支持沿引用关系逐跳展开上下文</title>
   <desc id="super-agent-recall-desc">这张图说明链式召回怎样逐跳展开上下文：Trigger #42 以 Inline 方式注入前 50 字与相邻消息、thread_id: #08 和 worker_id: #03，剩余内容可用 read_trigger(#42) 按需续读；read_thread(#08) 读出的 Thread #08 又内联 trigger_ids 和 worker_ids，分别经 read_trigger(#40) 和 read_worker(#03) 读出 Trigger #40 详情与 Worker #03 状态，Worker #03 里的 thread_id: #15 再经 read_thread(#15) 读出关联 Pull Request 的 Thread #15 详情。</desc>

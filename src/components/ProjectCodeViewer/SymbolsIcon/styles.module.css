@@ -1,4 +1,3 @@
-/* 保留 Symbols 原始配色；只约束尺寸，避免长文件名挤扁图标。 */
 .icon {
   display: block;
   width: 1rem;
@@ -13,7 +12,6 @@
   flex-shrink: 0;
 }
 
-/* 叶子文件保留同宽占位，让同层级的图标与名称对齐。 */
 .chevron {
   display: block;
   width: 0.625rem;

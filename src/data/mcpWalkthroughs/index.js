@@ -1,4 +1,3 @@
-// Guided-reader data and UI copy shared by the MCP courses.
 import sampling from './sampling';
 import notifications from './notifications';
 import roots from './roots';

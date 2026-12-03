@@ -4,7 +4,7 @@
 from PIL import Image, ImageDraw, ImageFont
 
 BG = (252, 252, 252)
-FADE = 0.18          # 淡化后线条的深浅，照原图量出来的约 16%～20%
+FADE = 0.18
 FONT = 'fonts/Xiaolai-Regular.ttf'
 PAGES = {
     'code-is-memory': (['代码就是记忆'], 128),
@@ -18,11 +18,10 @@ for name, (lines, size) in PAGES.items():
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype(FONT, size)
     lh = size * 1.25
-    cx, cy = 732, 422     # 原图大字的中心
+    cx, cy = 732, 422
     top = cy - lh * (len(lines) - 1) / 2
     for k, line in enumerate(lines):
         d.text((cx, top + k * lh), line, font=f, fill=(13, 13, 13), anchor='mm', stroke_width=1, stroke_fill=(13, 13, 13))
-    # 右下角的 @poteto 水印在原图里没有淡化，从原图贴回来
     box = (1350, 770, 1466, 815)
     im.paste(Image.open(f'src/all-code-is-slop/{name}.png').convert('RGB').crop(box), box[:2])
     im.save(f'out/all-code-is-slop/{name}.png')

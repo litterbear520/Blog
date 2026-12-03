@@ -1,4 +1,3 @@
-// Pure viewer state: both guided tours and snapshot lessons use these rules.
 export const hasFile = (files, path) => path != null && Object.hasOwn(files, path);
 
 export function buildTree(paths) {
@@ -26,9 +25,6 @@ export function buildTree(paths) {
   return sort(root.children);
 }
 
-// The tree is as wide as its widest row (clamped in CSS), so deep package paths are not cut off:
-// row padding 8 + 14 per level, 32 for chevron and icon, 7.2 per monospace character at 12px,
-// and 32 on the right for padding and the stable scrollbar gutter (about 15px in Chrome).
 export function treeWidth(nodes, depth = 0) {
   return nodes.reduce((widest, node) => Math.max(
     widest,
@@ -37,8 +33,6 @@ export function treeWidth(nodes, depth = 0) {
   ), 0);
 }
 
-// A new step reveals its preferred files, retaining other still-existing tabs.
-// A refreshed files object in the SAME step must not undo a user's selection.
 export function syncSelection(previous, files, preferredFiles, stepKey) {
   const navigating = !previous || !Object.is(previous.stepKey, stepKey);
   const preferred = [...new Set(preferredFiles)].filter((path) => hasFile(files, path));

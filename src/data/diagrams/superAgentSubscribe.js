@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：订阅与直通。照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 初始事件走虚线经 Router 层创建 Worker 并订阅（Slow Path），同一 Thread 的后续事件走蓝色实线直达 Worker Session（Fast Path）。
 export default `<svg viewBox="0 0 768 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-subscribe-title super-agent-subscribe-desc">
   <title id="super-agent-subscribe-title">订阅与直通：初始事件经由 Router 层创建 Worker 并建立订阅，同一 Thread 的后续事件直接发往该 Worker</title>
   <desc id="super-agent-subscribe-desc">这张图说明同一 Thread 的初始事件走 Slow Path，先经过 Router 层创建 Worker 并建立订阅，再到达 Worker Session；之后的事件走 Fast Path，绕过 Router 层直接发往已订阅该 Thread 的 Worker Session。</desc>

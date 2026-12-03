@@ -1,6 +1,3 @@
-// 类装饰器示例：只有讲稿里实际运行过的步骤带 runs，输出用 Python 3.13 实跑录入
-// （add_objprint 那步装了 objprint，已去掉终端颜色）。其余步骤是讲解用的中间形态，有的直接运行会报错。
-
 export const steps = [
   {
     title: '用 Timer 类装饰函数',

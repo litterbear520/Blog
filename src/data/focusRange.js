@@ -1,12 +1,5 @@
-// Resolve semantic anchors instead of maintaining fragile, hard-coded line numbers.
-// A source change must fail loudly rather than highlight an unrelated code block.
-// Shared by every guided walkthrough whose steps point into synced source snapshots.
-
-// Blank lines, a lone opening bracket and decorators belong to the code after the end anchor.
 const LEADS_INTO_NEXT = /^\s*(?:[[{(]\s*)?$|^\s*@\w/;
 
-// `after`: when the start / end markers repeat in the file (e.g. every tool's "input_schema"), anchor on a
-// unique line first and take the first start after it, then the first end after the start.
 export function focusRange(source, start, end, { after } = {}) {
   const lines = source.split(/\r?\n/);
   const matchesFrom = (marker, from = 0) => lines.flatMap((line, index) =>

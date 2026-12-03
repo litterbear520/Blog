@@ -1,5 +1,3 @@
-// 复制 Markdown：plugins/copy-markdown-source 把每页 MDX 转成纯 Markdown（convert.mjs），
-// 构建后写成同名 .md、在页面头部声明、汇总成 llms.txt（index.js）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +12,6 @@ const plugin = require('../plugins/copy-markdown-source/index.js');
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://huangsitao.fun';
 
-// 不经过构建的转换：素材给假地址，站内链接按源文件路径拼
 function convert(source, { file = path.join(ROOT, 'docs/demo/page.mdx'), ...rest } = {}) {
   return toMarkdown(source, {
     file, siteDir: ROOT, siteUrl: SITE, pageUrl: `${SITE}/docs/demo/page`, title: '示例',
@@ -24,7 +21,6 @@ function convert(source, { file = path.join(ROOT, 'docs/demo/page.mdx'), ...rest
   });
 }
 
-// 去掉开头的标题和元信息，只看正文
 const body = (md) => md.slice(md.indexOf('---\n') + 4).trim();
 
 test('开头写标题、描述和原文地址；文章自己的 H1 不重复', async () => {
@@ -203,7 +199,6 @@ test('CodeWalkthrough：累积到这一步的代码、命令和输出都写出�
     '**第 2 步 · 再加一行**', '`main.py`（重点看第 2 行）：', '```python\na = 1\nprint(a)\n```',
     '```bash\npython main.py\n```', '输出：', '```text\n1\n```',
   ].join('\n\n'));
-  // 代码没变、只换个位置讲的步骤只摘那几行
   assert.equal(codeWalkthroughStep(steps, 3), ['**第 3 步 · 回头看第一行**', '讲解。', '`main.py` 第 1 行：', '```python\na = 1\n```'].join('\n\n'));
 });
 
@@ -211,7 +206,6 @@ test('dedent 去掉组件内容的共同缩进', () => {
   assert.equal(dedent('\n    第一行\n      缩进\n    第二行\n  '), '第一行\n  缩进\n第二行');
 });
 
-// 全站每一页都能转换：不报错，正文外不留组件标签、提示块记号和相对路径的素材
 test('docs、博客、路线的每一页都能转换干净', async () => {
   const files = [];
   const walk = (dir) => {
@@ -248,7 +242,6 @@ test('postBuild：写出 .md、在页面头部声明、生成 llms.txt', async (
     fs.mkdirSync(path.join(out, dir), { recursive: true });
     fs.writeFileSync(path.join(out, dir, 'index.html'), `<html><head><title>t</title></head><body>${assets}</body></html>`);
   };
-  // 一个带引号，一个是压缩后不带引号的写法
   page('blog/which-claude-model', '<source src="/assets/medias/fig-a-alley-312565c1b4.mp4"><source src=/assets/medias/fig-c-render-styles-9f8e7d6c5b.mp4>');
   page('docs/python/描述器');
   const plugins = [
@@ -273,7 +266,6 @@ test('postBuild：写出 .md、在页面头部声明、生成 llms.txt', async (
   assert.match(blogMd, /^# 该用哪个 Claude 模型\n\n> 模型选择\n\n- 原文：<https:\/\/huangsitao\.fun\/blog\/which-claude-model>\n- 日期：2026-11-10\n/);
   assert.match(blogMd, /\[视频：图 A：同一张小巷照片[^\]]*\]\(https:\/\/huangsitao\.fun\/assets\/medias\/fig-a-alley-312565c1b4\.mp4\)/);
   assert.match(blogMd, /\]\(https:\/\/huangsitao\.fun\/assets\/medias\/fig-c-render-styles-9f8e7d6c5b\.mp4\)/);
-  // 页面里没有构建地址的视频退回仓库里的原文件
   assert.match(blogMd, /\]\(https:\/\/github\.com\/litterbear520\/Blog\/raw\/main\/blog\/which-claude-model\/fig-b-portfolio\.mp4\)/);
 
   const docMd = fs.readFileSync(path.join(out, 'docs/python/描述器.md'), 'utf8');

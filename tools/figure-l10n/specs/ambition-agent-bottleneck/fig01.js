@@ -1,4 +1,3 @@
-// 图 1：工厂换了电动机，天轴和皮带照旧。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig01.jpg', items: [
   { r: [110, 258, 342, 348], t: '蒸汽机\n（已拆除）', size: 28, anchor: 'middle', lh: 1.5 },
   { r: [100, 900, 402, 945], t: '电动机', size: 32, anchor: 'middle' },

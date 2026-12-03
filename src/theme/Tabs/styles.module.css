@@ -1,4 +1,3 @@
-/* 提示词卡片：外框、底色和代码块一致；标签栏是 40px 高的表头，复制按钮叠在表头右侧 */
 .card {
   position: relative;
   border: 1px solid var(--th-code-border);
@@ -11,7 +10,6 @@
   margin: 0;
 }
 
-/* 表头：标签贴底，选中的那个带强调色下划线；右边给复制按钮留位置 */
 .tabList {
   min-height: 2.5rem;
   padding: 0 3rem 0 0.5rem;
@@ -28,8 +26,7 @@
   font-weight: 500;
 }
 
-/* 标签和代码之间不再隔一段空白：Infima 的 .margin-top--md 是 @layer 里的 !important，
-   层外的 !important 压不过它，所以让面板往上收回这 1rem */
+/* Infima 的 .margin-top--md 是 @layer 里的 !important，层外的 !important 压不过它，所以让面板往上收回这 1rem */
 .card :global(.tabs-container > .margin-top--md > [role='tabpanel']) {
   margin-top: -1rem;
 }

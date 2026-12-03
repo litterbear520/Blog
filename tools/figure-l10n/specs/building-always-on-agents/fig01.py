@@ -1,5 +1,3 @@
-# 运行周期动图：上方时间轴横向滚动，下方四步卡片轮流高亮，事件到达时上方弹出气泡。
-# 下半部分的文字位置固定，用 ITEMS；时间轴和气泡在 hook 里逐帧重画。
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -15,11 +13,11 @@ ITEMS = [
     {'r': [213, 553, 443, 576], 't': '在多次 run 之间保留', 'size': 17, 'x': 158},
 ]
 
-GRAY = np.array([221, 219, 210], float)   # 时间轴“休眠”段的底色
-PERIOD, BLOCK = 400, 60                    # 橙色块每 400 像素一个，宽 60
-BAND = (160, 214)                          # 时间轴里文字所在的行
-ASLEEP_DX, NOTE_DX = 87, 181               # 原文 Asleep、no tokens spent 的起点相对橙色块左缘
-CALLOUTS = {209: '收到一个 webhook', 149: 'Timer 触发', 281: '用户发来一条消息'}   # 气泡宽度 → 译文
+GRAY = np.array([221, 219, 210], float)
+PERIOD, BLOCK = 400, 60
+BAND = (160, 214)
+ASLEEP_DX, NOTE_DX = 87, 181
+CALLOUTS = {209: '收到一个 webhook', 149: 'Timer 触发', 281: '用户发来一条消息'}
 ORANGE = np.array([213, 94, 0], float)
 
 
@@ -45,15 +43,12 @@ def strip(i, a, T):
     row = f[156].astype(int)
     blocks = [r for r in runs((row[:, 0] - row[:, 2]) > 40) if r[1] - r[0] >= BLOCK - 4]
     L = min(blocks, key=lambda r: abs((r[0] + r[1]) / 2 - 600))[0]
-    # 原文文字颜色：取离中间最近、完整的一组标签
     ks = range(-3, 4)
     k0 = min(ks, key=lambda k: abs(L + k * PERIOD + ASLEEP_DX + 40 - 600) if 150 < L + k * PERIOD + ASLEEP_DX < 900 else 1e9)
     x0 = L + k0 * PERIOD
     c_big = ink_color(f[174:201, x0 + ASLEEP_DX:x0 + ASLEEP_DX + 86], GRAY)
     c_small = ink_color(f[178:199, x0 + NOTE_DX:x0 + NOTE_DX + 138], GRAY)
-    # 抹掉文字：逐列复制时间轴上沿的颜色（保留两端的白色渐隐）
     a[BAND[0]:BAND[1]] = f[156][None]
-    # 中文写进一张遮罩，再按每列的渐隐程度混合
     mask = Image.new('L', (T.W, T.H), 0); md = ImageDraw.Draw(mask)
     mask2 = Image.new('L', (T.W, T.H), 0); md2 = ImageDraw.Draw(mask2)
     big, small = '休眠', '不消耗 token'
@@ -85,9 +80,8 @@ def callout(i, a, T):
     wid = cols.max() - cols.min() + 1
     key = min(CALLOUTS, key=lambda k: abs(k - wid))
     alpha = np.clip((255 - f[70, 600, 1]) / (255 - 94), 0, 1)
-    # 擦掉原气泡（留下中间往下的箭头）
     a[66:110, 440:761] = 255
-    a[104:110, 590:611] = f[114, 590:611][None]   # 箭头上端从下面一行接回来
+    a[104:110, 590:611] = f[114, 590:611][None]
     t = CALLOUTS[key]; size = 17
     pw = T.width(t, size, 600) + 40; S = 4
     W2, H2 = int(pw) + 8, 44

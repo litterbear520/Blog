@@ -1,6 +1,3 @@
-// unittest 示例项目的演进快照：每一步只写本步改动的文件（内容为 null 表示删除），其余文件从上一步继承。
-// runs 里的输出是在项目根目录用伪终端实跑 `python -m unittest` 录下来的（Python 3.12，Linux）。
-
 export const steps = [
   {
     title: "搭好项目骨架",

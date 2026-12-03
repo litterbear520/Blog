@@ -1,4 +1,3 @@
-// 图 4：每个倍数下的瓶颈。2x、5x、10x、100x 保留原像素。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig05.jpg', items: [
   { r: [1012, 93, 1257, 135], t: '卡在哪里', size: 30 },
   { r: [1012, 205, 1270, 257], t: '决策', size: 40 },

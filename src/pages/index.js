@@ -18,7 +18,6 @@ function HomepageHeader() {
     if (!ctx) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // 运行时状态
     let drops = [];
     let animationId = 0;
     let lastTs = 0;
@@ -26,13 +25,11 @@ function HomepageHeader() {
     let isInViewport = true;
     const FRAME_INTERVAL = 1000 / 30;
 
-    // 画布尺寸与 DPR（限制以降低开销）
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let widthCss = 0;
     let heightCss = 0;
 
-    // 基于面积的雨滴密度与上下限
-    const DENSITY_PER_PIXEL = 0.00012; // 每像素雨滴密度（经验值）
+    const DENSITY_PER_PIXEL = 0.00012;
     const MIN_DROPS = 60;
     const MAX_DROPS = 400;
 
@@ -46,15 +43,13 @@ function HomepageHeader() {
       }
       reset(randomY = false) {
         this.x = Math.random() * widthCss;
-        // 长度和速度正相关以提升观感
         this.length = rand(8, 22);
         this.y = randomY ? Math.random() * heightCss : -this.length;
-        this.speed = this.length * rand(18, 32); // px/s，和长度相关
+        this.speed = this.length * rand(18, 32);
       }
       update(dt) {
         this.y += this.speed * dt;
         if (this.y > heightCss + 4) {
-          // 从顶部重新进入
           this.reset(false);
         }
       }
@@ -76,7 +71,6 @@ function HomepageHeader() {
     }
 
     function applyCanvasSize() {
-      // 使用 CSS 尺寸作为逻辑坐标系，内部像素用 DPR 放大
       const nextWidth = canvas.clientWidth || window.innerWidth;
       const nextHeight = canvas.clientHeight || window.innerHeight;
       const nextDpr = Math.min(window.devicePixelRatio || 1, nextWidth <= 600 ? 1 : 1.5);
@@ -88,10 +82,9 @@ function HomepageHeader() {
       canvas.width = Math.max(1, Math.floor(widthCss * dpr));
       canvas.height = Math.max(1, Math.floor(heightCss * dpr));
 
-      // 将坐标系缩放到 CSS 像素，避免到处手动乘 dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineWidth = 1; // 1 个 CSS 像素
-      ctx.strokeStyle = 'rgba(174,194,224,0.55)'; // 固定透明度，便于批量描边
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(174,194,224,0.55)';
 
       ensureDrops();
     }
@@ -120,16 +113,13 @@ function HomepageHeader() {
       animationId = requestAnimationFrame(animate);
       const elapsed = ts - lastFrameTs;
       if (lastFrameTs && elapsed < FRAME_INTERVAL) return;
-      // 保留不足一帧的余量，避免在高刷新率屏幕上出现帧率漂移。
       lastFrameTs = ts - (elapsed % FRAME_INTERVAL);
       const dtMs = lastTs ? Math.min(100, ts - lastTs) : FRAME_INTERVAL;
       lastTs = ts;
-      const dt = dtMs / 1000; // 转换为秒
+      const dt = dtMs / 1000;
 
-      // 更新
       for (let i = 0; i < drops.length; i += 1) drops[i].update(dt);
 
-      // 绘制（单次路径、批量描边，减少调用次数）
       ctx.clearRect(0, 0, widthCss, heightCss);
       ctx.beginPath();
       for (let i = 0; i < drops.length; i += 1) {
@@ -151,7 +141,6 @@ function HomepageHeader() {
     observer.observe(canvas);
 
     applyCanvasSize();
-    // 初始时让雨滴分布均匀
     for (let i = 0; i < drops.length; i += 1) drops[i].reset(true);
     syncAnimation();
 
@@ -172,7 +161,6 @@ function HomepageHeader() {
           srcSet={portraitWallpaper}
           type="image/webp"
         />
-        {/* 同一张图按宽度出三档，屏幕小的只下够用的那档；cover 铺满时宽度取 100vw 与 16:9 按高折算宽的较大者 */}
         <img
           className={styles.wallpaper}
           src={wallpaper}
@@ -194,7 +182,6 @@ export default function Home() {
   return (
     <Layout description="小熊的个人技术博客：AI Agent、Claude Code、MCP、服务器与网络、编程笔记">
       <main>
-        {/* 首页只放壁纸；标题给读屏和搜索引擎，视觉上不显示 */}
         <h1 className={styles.visuallyHidden}>小熊的博客</h1>
         <HomepageHeader />
       </main>

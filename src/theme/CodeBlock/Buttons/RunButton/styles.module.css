@@ -1,4 +1,3 @@
-/* 与 CopyButton 同尺寸；展开输出后按钮常亮，提示当前处于「已运行」状态 */
 :global(.theme-code-block:hover) .runButtonOpen,
 .runButtonOpen {
   opacity: 1 !important;

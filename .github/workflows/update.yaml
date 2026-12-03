@@ -3,12 +3,8 @@ on: push
 
 jobs:
   build:
-    # 固定 24.04：ubuntu-latest 从 2026-10-19 起会切到 Ubuntu 26.04，
-    # 下面的 Chromium 测试对系统和字体敏感，换镜像要单独开一次改动验证后再升
     runs-on: ubuntu-24.04
-    # 浏览器步骤偶尔会卡住，别让它占满默认的 6 小时
     timeout-minutes: 25
-    # 同一分支连续 push 时取消上一次还没跑完的构建
     concurrency:
       group: build-${{ github.ref }}
       cancel-in-progress: true
@@ -29,7 +25,6 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
 
-      # 只改文章、图片时演练页不受影响，后面的浏览器步骤都跳过
       - name: Decide whether browser checks are needed
         id: scope
         env:
@@ -42,8 +37,6 @@ jobs:
       - uses: ./.github/actions/setup-browser
         if: steps.scope.outputs.browser != 'false'
 
-      # 真实 Chromium 偶尔起不来（首条 CDP 命令无应答），重试两次再判失败；
-      # 真实回归会连着三次都挂，不会被重试掩盖。
       - name: Run project viewer layout tests
         if: steps.scope.outputs.browser != 'false'
         run: |
@@ -54,7 +47,6 @@ jobs:
           done
           exit 1
 
-      # 测试上面已经单独跑过，这里跳过 prebuild 不再重复。
       # Docusaurus 用 git log --name-status 一次读出每个文件的最后提交时间；git 默认把中文文件名
       # 转义成 "\345..."，和真实路径对不上，中文路径的页面就没有最后更新时间和 sitemap 的 lastmod
       - name: Build site
@@ -62,7 +54,6 @@ jobs:
           git config --global core.quotepath false
           npm run build --ignore-scripts
 
-      # 线上版本的标记：部署后靠它确认新版本到了，下次 push 靠它算改动范围
       - name: Write revision marker
         run: printf '{"revision":"%s"}' "$GITHUB_SHA" > build/walkthrough-revision.json
 
@@ -70,7 +61,6 @@ jobs:
         if: steps.scope.outputs.browser != 'false'
         run: |
           if ! node tools/walkthrough-browser.mjs; then
-            # Preserve the static site for reproducing a browser failure offline.
             mkdir -p test-results
             cp -a build test-results/repro-site
             exit 1
@@ -95,15 +85,12 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # 部署排队，不取消已经开始的部署；排队中的旧部署会被新的顶替
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
-    # 部署权限只给这个 job，npm ci 和构建都碰不到
     permissions:
       pages: write
       id-token: write
-      # 部署卡住重试时要列出这次运行的产物，并建一个不挂分支的新提交当部署版本号
       actions: read
       contents: write
     environment:
@@ -172,7 +159,6 @@ jobs:
       - uses: actions/checkout@v7
         if: needs.build.outputs.browser != 'false'
         with:
-          # 这个作业有写仓库的权限（重试部署用），检出的代码不留凭据
           persist-credentials: false
       - uses: actions/setup-node@v7
         if: needs.build.outputs.browser != 'false'

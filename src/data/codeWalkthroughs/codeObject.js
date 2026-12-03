@@ -1,6 +1,3 @@
-// CodeObject 示例的演进快照：每一步只写本步改动的文件，其余文件从上一步继承。
-// runs 里的输出是在 /home/claude-user/codeobject_example 下用 `python main.py` 实跑录下来的（Python 3.11.16，Linux）。
-
 export const steps = [
   {
     title: "打印 f.__code__",

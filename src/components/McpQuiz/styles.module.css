@@ -14,7 +14,6 @@
   background: var(--ifm-background-surface-color);
 }
 
-/* ── 头部：题号 / 已回答 + 进度分段 ── */
 .header {
   display: flex;
   flex-direction: column;
@@ -87,7 +86,6 @@
   background: var(--ifm-color-primary);
 }
 
-/* ── 题干 + 选项 ── */
 .body {
   display: flex;
   flex-direction: column;
@@ -143,7 +141,6 @@
   accent-color: var(--ifm-color-emphasis-900);
 }
 
-/* ── 底部按钮 ── */
 .footer {
   display: flex;
   align-items: center;
@@ -171,7 +168,6 @@
   text-decoration: none;
 }
 
-/* 中性色主按钮：浅色主题黑底白字，深色主题白底黑字 */
 .btnPrimary {
   background: var(--ifm-color-emphasis-900);
   color: var(--ifm-color-emphasis-0);
@@ -197,7 +193,6 @@
   cursor: not-allowed;
 }
 
-/* ── 未作答确认 ── */
 .confirm {
   border-radius: 12px;
   border: 1px solid var(--ifm-color-warning-dark);
@@ -223,7 +218,6 @@
   margin-top: 0.75rem;
 }
 
-/* ── 结果页 ── */
 .result {
   align-items: center;
   text-align: center;
@@ -241,7 +235,6 @@
   color: var(--ifm-color-content-secondary);
 }
 
-/* 得分条：左侧"您的得分 N%"，下方进度条；未通过时在通过线位置有一道刻度 */
 .scoreBox {
   display: flex;
   width: 100%;
@@ -322,7 +315,6 @@
   font-size: 0.88em;
 }
 
-/* ── 逐题解析：题库写了 explain 才出现，放在得分卡下面 ── */
 .review {
   border-radius: 12px;
   border: 1px solid var(--ifm-color-emphasis-200);
@@ -356,7 +348,6 @@
   margin-bottom: 0.35rem;
 }
 
-/* 对错只用淡底胶囊区分，不画竖线 */
 .reviewTag {
   border-radius: 999px;
   padding: 0.05rem 0.55rem;

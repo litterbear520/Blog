@@ -1,5 +1,3 @@
-// 头图：标题和图中四个动作词换成中文，Claude Code、Codex 保留原像素。
-// 标题下那道橙色笔触一起盖掉，渲染后由 underline.py 把原笔触缩放到“编排器”下面贴回去。
 window.SPEC = { src: 'src/multi-agent-orchestrator/hero.jpg', items: [
   { r: [505, 110, 1500, 204], t: '如何从零构建', size: 80, weight: 600, anchor: 'middle', x: 1000, y: 150, color: '#0a0a0a' },
   { r: [505, 205, 1500, 310], t: '多 Agent 编排器', size: 80, weight: 600, anchor: 'middle', x: 1000, y: 244, color: '#0a0a0a' },

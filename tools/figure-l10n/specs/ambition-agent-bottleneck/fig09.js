@@ -1,4 +1,3 @@
-// 图 6：按风险和验证难度给 backlog 分四格。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig09.png', items: [
   { r: [605, 115, 912, 160], t: '容易验证', size: 32, anchor: 'middle' },
   { r: [1172, 115, 1478, 160], t: '难以验证', size: 32, anchor: 'middle' },

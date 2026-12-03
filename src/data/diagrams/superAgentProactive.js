@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：在公共群聊中静默监听，主动识别问题并提交修复 Pull Request。照原图一比一重画；类名见 ./index.js。
-// 左列是行标签，右列是消息；虚线行是叙述（群内日常消息、后台静默执行），Super-agent 的消息用蓝底、标签用蓝字。
 export default `<svg viewBox="0 0 768 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-proactive-title super-agent-proactive-desc">
   <title id="super-agent-proactive-title">持续关注公共群聊，在无人 @ 的情况下主动识别缺陷并提交修复 Pull Request</title>
   <desc id="super-agent-proactive-desc">这张图说明 Super-agent 在日常消息很多的产品用户群里静默监听：用户 A 抱怨一个误触发的问题后，没有人 @ 它，它自己判断这是一条具体缺陷，在后台复现、排查并提交修复 Pull Request，再把根因说明发回群里。</desc>

@@ -2,15 +2,6 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import clsx from 'clsx';
 import styles from './styles.module.css';
 
-/**
- * 单选测验：一次只显示一道题，答完点"下一题"，最后一题点"提交"；
- * 有未作答的题会先确认，交卷后显示是否通过、答对题数和得分条，可重新参加。
- * 每道题的选项顺序在首次进入和每次重新参加时都随机打乱（在挂载后打乱，避免 SSR 水合不一致）。
- * questions: [{ text, options: string[], answer: number, explain?: string }]，answer 为原始选项下标。
- * 题库里只要有一题写了 explain，交卷后就在得分卡下面逐题列出对错、正确答案和解析。
- * 题干、选项、解析里的 `反引号` 渲染成行内代码。
- */
-
 function InlineCode({ text }) {
   return String(text).split(/(`[^`]+`)/g).map((part, i) =>
     part.length > 2 && part.startsWith('`') && part.endsWith('`') ? (
@@ -69,8 +60,6 @@ export default function McpQuiz({ questions, passingPercentage = 70 }) {
   const confirmId = useId();
   const submitRef = useRef(null);
   const backRef = useRef(null);
-  // 确认框出现时焦点移到“返回”（安全的那个选项），读屏会读出它所在的确认框；
-  // 点“返回”后焦点回到“提交”
   useEffect(() => {
     if (confirming) backRef.current?.focus();
   }, [confirming]);
@@ -79,7 +68,6 @@ export default function McpQuiz({ questions, passingPercentage = 70 }) {
     submitRef.current?.focus();
   };
   const [attempt, setAttempt] = useState(1);
-  // orders[qi] = 该题展示顺序对应的原始选项下标；answers 里存的是原始下标
   const [orders, setOrders] = useState(() => identityOrders(questions));
 
   useEffect(() => {
@@ -237,7 +225,6 @@ export default function McpQuiz({ questions, passingPercentage = 70 }) {
       </div>
 
       {confirming && (
-        // 页内的确认提示，不是模态框，所以用 group 而不是 alertdialog
         <div
           className={styles.confirm}
           role="group"

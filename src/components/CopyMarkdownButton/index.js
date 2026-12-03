@@ -3,20 +3,13 @@ import clsx from 'clsx';
 import { ChevronDown, Copy } from 'lucide-react';
 import styles from './styles.module.css';
 
-// 页面标题旁的“复制页面”分体按钮，由 src/theme/Root.js 插到有 .md 的页面上。
-// 左边复制本页 Markdown；右边下拉四项：复制为 Markdown、新标签页打开 Markdown、带着本页地址去 Claude.ai 或 ChatGPT 对话。
-// .md 由 plugins/copy-markdown-source 在构建时生成，地址是页面地址加 .md。
-
 const RESET_MS = 2000;
-// 菜单离屏幕两边至少留这么多
 const EDGE = 8;
 
-// 中文路径解码后再拼，发给 Claude、ChatGPT 的那句话里读得懂
 const pageUrl = () => window.location.origin + decodeURI(window.location.pathname).replace(/\/$/, '');
 const askText = () => `我想讨论这个页面的内容：${pageUrl()}`;
 const mdUrl = () => `${window.location.pathname.replace(/\/$/, '')}.md`;
 
-// 斜向箭头：从左下角伸到右上角，比 Lucide 的 ArrowUpRight 长，和参考站一致
 function OpenIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,7 +18,6 @@ function OpenIcon() {
   );
 }
 
-// Claude 的星芒标志
 function Spark() {
   return (
     <svg className={styles.spark} viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
@@ -34,7 +26,6 @@ function Spark() {
   );
 }
 
-// ChatGPT 的标志（OpenAI 花结），跟文字同色
 function OpenAILogo() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fillRule="evenodd" aria-hidden="true">
@@ -46,7 +37,6 @@ function OpenAILogo() {
 export default function CopyMarkdownButton() {
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
-  // 菜单的水平位置（相对按钮组左边）；null 表示和按钮组右边对齐
   const [menuLeft, setMenuLeft] = useState(null);
   const resetTimer = useRef(null);
   const wrapRef = useRef(null);
@@ -85,7 +75,6 @@ export default function CopyMarkdownButton() {
       clearTimeout(resetTimer.current);
       resetTimer.current = setTimeout(() => setCopied(false), RESET_MS);
     } catch (err) {
-      // 剪贴板被拒（个别应用内浏览器）：直接打开 .md，读者自己复制
       console.error('复制 Markdown 失败:', err);
       window.open(mdUrl(), '_blank', 'noopener');
     }
@@ -96,7 +85,6 @@ export default function CopyMarkdownButton() {
     if (focusToggle) toggleRef.current?.focus();
   }, []);
 
-  // 点菜单外面关闭
   useEffect(() => {
     if (!open) return undefined;
     const onDown = (e) => {
@@ -106,8 +94,6 @@ export default function CopyMarkdownButton() {
     return () => document.removeEventListener('pointerdown', onDown);
   }, [open]);
 
-  // 打开时在绘制前量一次位置：默认和按钮组右边对齐；按钮靠左（手机上在标题下面）时这样会伸出屏幕左边，
-  // 就改成从下拉箭头处往右展开（参考站手机版的做法）；最后再夹在屏幕里
   useLayoutEffect(() => {
     if (!open) {
       setMenuLeft(null);
@@ -123,7 +109,6 @@ export default function CopyMarkdownButton() {
     setMenuLeft(left === wrap.width - width ? null : left);
   }, [open]);
 
-  // 打开时焦点落到第一项
   useEffect(() => {
     if (open) menuRef.current?.querySelector('[role="menuitem"]')?.focus();
   }, [open]);
@@ -167,7 +152,6 @@ export default function CopyMarkdownButton() {
       <div className={styles.group} role="group" aria-label="复制页面">
         <button type="button" className={clsx(styles.segment, styles.main)} onClick={copy} aria-live="polite">
           <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
-          {/* 两个文字叠在同一格里，切换时按钮宽度不跳 */}
           <span className={styles.labels}>
             <span className={clsx(!copied && styles.hidden)} aria-hidden={!copied}>已复制</span>
             <span className={clsx(copied && styles.hidden)} aria-hidden={copied}>复制页面</span>

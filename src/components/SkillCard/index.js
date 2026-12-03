@@ -1,15 +1,13 @@
-// src/components/SkillCard/index.js
 import React, { useId, useState } from 'react';
 import clsx from 'clsx';
 import { Check, Copy, Github, X } from 'lucide-react';
 import styles from './styles.module.css';
 
 function CopyButton({ command }) {
-  // 状态：idle → copied / failed，2 秒后回到 idle
   const [state, setState] = useState('idle');
 
   const handleCopy = async (e) => {
-    e.stopPropagation(); // 不触发卡片收起
+    e.stopPropagation();
     try {
       await navigator.clipboard.writeText(command);
       setState('copied');
@@ -46,7 +44,6 @@ function CopyButton({ command }) {
 export default function SkillCard({ skill, expanded, onToggle, delay }) {
   const detailId = useId();
   return (
-    // 开合由标题里的按钮负责；卡片上的点击只是给鼠标的方便，按钮的点击也冒泡到这里
     <article
       className={clsx(styles.card, expanded && styles.cardExpanded)}
       style={{ '--delay': `${delay}ms` }}
@@ -77,7 +74,6 @@ export default function SkillCard({ skill, expanded, onToggle, delay }) {
         </span>
       </div>
 
-      {/* 收起时 inert：读屏和 Tab 都跳过详情，只剩视觉上的收起动画 */}
       <div className={styles.cardDetail} id={detailId} inert={!expanded}>
         <div className={styles.cardDetailInner}>
           <div className={styles.cardDetailContent}>

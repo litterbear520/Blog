@@ -7,8 +7,6 @@ import VideoFigure from '@site/src/components/VideoFigure';
 import FigCaption from '@site/src/components/FigCaption';
 import Table from './Table';
 
-// table：markdown 表格套外框（见 ./Table）
-// 注册到 MDX 全局作用域，docs / roadmap / blog 正文里可直接写 <Term tip="...">、<QuickCheck …>、<ReadMore …>、<LessonMeta …>、<VideoFigure …>、<FigCaption>，无需 import
 export default {
   ...MDXComponents,
   table: Table,

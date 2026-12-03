@@ -1,4 +1,4 @@
-// 类里的装饰器示例：每一步都实跑录入，第 5 步用 Python 3.9（3.10 起 staticmethod 对象可直接调用，不再报错），其余用 Python 3.12。
+// 第 5 步用 Python 3.9 录入：3.10 起 staticmethod 对象可直接调用，不再报错。
 
 export const steps = [
   {

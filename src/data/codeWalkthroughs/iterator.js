@@ -1,5 +1,3 @@
-// 示例输出在 /private/tmp/blog-iterator-recording 下用 CPython 3.10.19 实跑录入。
-
 const loopSteps = [
   {
     title: '遍历列表',

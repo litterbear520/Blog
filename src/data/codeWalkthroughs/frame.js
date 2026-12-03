@@ -1,5 +1,3 @@
-// frame 示例按文中的顺序展示；输出用 Python 3.13 实跑录入（第 1 步装了 objprint，已去掉终端颜色）。
-
 export const steps = [
   {
     title: '查看当前 frame',

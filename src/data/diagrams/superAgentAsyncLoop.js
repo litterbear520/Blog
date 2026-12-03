@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：经典 ReAct Loop 与异步 ReAct Loop 对比。照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 上半是经典循环：调用 run() 后前台阻塞，等工具跑完才继续；下半是异步循环：start() 立即返回 Started 通知，后台跑工具时还能接新消息。
 export default `<svg viewBox="0 0 768 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-async-loop-title super-agent-async-loop-desc">
   <title id="super-agent-async-loop-title">经典 ReAct Loop 与异步 ReAct Loop 对比：异步调用立即返回 Started 通知，后台工具运行期间仍可响应新消息</title>
   <desc id="super-agent-async-loop-desc">这张图说明经典 ReAct Loop 里 LLM 调用 run() 后要同步阻塞等待耗时工具返回结果，而异步 ReAct Loop 里 LLM 调用 start() 后立即收到 Started 通知，工具在后台执行期间仍能处理用户消息 2 并即时回复，工具完成后结果作为新消息投递，再由 LLM 交付任务结果。</desc>

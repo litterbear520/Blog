@@ -1,5 +1,3 @@
-// 示例输出用 CPython 3.10.21 实跑录入。
-
 const nodeSteps = [
   {
     title: '用生成器实现 __iter__',

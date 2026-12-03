@@ -1,6 +1,5 @@
 const F = { font: 'fonts/Xiaolai-Regular.ttf', latinFont: 'fonts/excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2' };
 const RED = '#bf535e', GREEN = '#469a84';
-// kind: 'bad' 人工验证 slop；'good' 彩色强调的好代码 / Agent；'plain' 同 good 但不着色。dy 是这一组整体的上下偏移
 const loop = (lx, rx, bx, kind, dy = 0) => {
   const bad = kind === 'bad', hl = kind !== 'plain';
   return [

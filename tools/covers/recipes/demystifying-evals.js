@@ -1,10 +1,7 @@
-// 揭秘 AI Agent 评测：一张大纸白评分表，九格墨线对勾和叉，代表多个任务的多次试验；
-// 背后错开一张 tint 卡片，表示下一轮评测
 module.exports = {
   swatch: 'sky',
   seed: 7,
   draw(d, m) {
-    // 纸片：背后的卡片 + 主评分表
     d.at({ x: 545, y: 470, rot: 7 }, () => d.cut(d.rect(-385, -400, 770, 800), { color: d.tint, amp: 5 }));
     d.at({ x: 465, y: 530, rot: -4 }, () => {
       d.cut(d.rect(-395, -395, 790, 790), { amp: 5 });

@@ -1,4 +1,3 @@
-// 结构图数据的约定检查：无框架依赖，node --test tools/diagrams.test.mjs
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';

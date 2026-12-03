@@ -1,4 +1,3 @@
-// 《pstack 使用指南》用 /poteto-mode 分派工作：提示词经过 poteto-mode 匹配到常见的 playbook，最后都走验证并汇报。照原文的流程图重画，playbook 名保留英文；类名见 ./index.js。
 export default `<svg viewBox="0 0 768 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pstack-routing-title pstack-routing-desc">
   <title id="pstack-routing-title">提示词怎样被分到 playbook</title>
   <desc id="pstack-routing-desc">这张图说明 poteto-mode 收到提示词后先读 Principles 一节，再按任务类型分到 Investigation、Bug fix、Feature、Refactoring、Perf issue 或 figure-it-out，每条路线最后都要验证并汇报。</desc>

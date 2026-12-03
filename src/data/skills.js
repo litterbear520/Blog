@@ -1,7 +1,3 @@
-// src/data/skills.js
-// SkillHub 技能数据。新增技能 = 追加一个对象，无需改组件/页面。
-// category 必须是 CATEGORIES 之一，筛选栏按 CATEGORIES 的顺序生成；数组也按这个顺序排。
-// source 取值：'官方' | '社区' | '自建'，显示为卡片徽标；'自建' 的技能另外收进筛选栏的「个人」。
 export const CATEGORIES = ['设计', '工程', '联网', '分析'];
 
 export const SKILLS = [

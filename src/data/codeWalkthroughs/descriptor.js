@@ -1,6 +1,3 @@
-// 描述器示例：每一步都用 `python3 main.py` 实跑录入（Python 3.12.3，Linux）；3.9～3.14 跑出来的结果相同，第 3 步 object 的地址每次运行都不一样。
-// 第 1 步是第 2 步里那行 `# print(o.name)` 还没注释、也还没加 `print(A.name)` 时的写法；第 2～7 步和讲稿给的代码一致。
-
 export default { steps: [
   {
     title: '打印 o.name',

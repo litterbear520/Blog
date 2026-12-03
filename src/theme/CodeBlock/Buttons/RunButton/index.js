@@ -4,7 +4,6 @@ import Button from '@theme/CodeBlock/Buttons/Button';
 import {useRunOutput} from '@site/src/theme/CodeBlock/RunOutput/context';
 import styles from './styles.module.css';
 
-// Lucide play / square 线条图标，与导航栏 GitHub、深浅切换图标同一风格
 function IconPlay(props) {
   return (
     <svg

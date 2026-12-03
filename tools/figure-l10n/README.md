@@ -14,7 +14,7 @@ mkdir -p src/<slug>   # 原图按文章里出现的顺序存成 fig01.png、fig0
 
 ## 流程
 
-每张图写一个规格文件 `specs/<slug>/figNN.js`（字段说明在 `render.html` 顶部注释，例子见 `specs/components-of-agent-memory/`），然后：
+每张图写一个规格文件 `specs/<slug>/figNN.js`（字段见下文“规格字段”，例子见 `specs/components-of-agent-memory/`），然后：
 
 ```bash
 ./rmac <slug>/figNN --debug     # 只画洋红框（遮盖范围），打印每项的字迹框 ink、高度 h、底色 bg、文字色
@@ -59,3 +59,31 @@ GIF 动图用 `gif.py` 逐帧处理：每帧按同一份规格盖住英文、写
 - 中文用全角标点，数字和中文之间加空格（“413 个文件”），千分位逗号保留。
 - 图里的术语要和正文、图注、alt 一致：先写一份术语表（例：`specs/components-of-agent-memory/GLOSSARY.md`），多人或多个子代理分工时都照它。
 - 交付前让没看过过程的人对照原图逐张检查：残留英文、误译、压线、被遮掉的图形。
+
+## 规格字段
+
+规格文件设置 `window.SPEC = { src, items: [...] }`，`src` 相对本目录，坐标一律用原图像素。`render.html?fig=<slug>/figNN[&debug=1][&crop=x0,y0,x1,y1][&orig=1]` 是渲染入口，平时由 `render.py` / `rmac` 调用。
+
+`items` 每项的字段：
+
+| 字段 | 含义 |
+| ---- | ---- |
+| `r` | `[x0,y0,x1,y1]`，粗略框住要替换的英文（框里不要混进别的线条） |
+| `t` | 替换后的文字，`\n` 换行；不写就只遮盖 |
+| `size`、`weight` | 字号（原图像素）和字重，字重默认 400 |
+| `anchor` | `'start'`、`'middle'` 或 `'end'`，默认 start，对齐原文字迹的左、中、右 |
+| `x`、`y` | 直接指定锚点（`y` 是第一行的中线）；不写就跟原文字迹对齐 |
+| `dx`、`dy` | 在自动位置上微调 |
+| `color` | 文字颜色，默认取原文字迹颜色 |
+| `bg` | 遮盖用的底色，默认取框外一圈的中位色 |
+| `patch` | `[x0,y0,x1,y1]`，直接指定遮盖范围（默认是字迹外扩 `pad`） |
+| `pad` | 字迹外扩像素，默认 6 |
+| `thr` | 判定字迹的色差阈值，默认 40 |
+| `lh` | 行高倍数，默认 1.3 |
+| `mono` | `true` 用等宽字体 |
+| `noPatch` | `true` 不遮盖，只写字 |
+| `segs` | `[{t, color, weight, ul}]`，单行分段着色（如后半句换色），`ul: true` 给这一段加下划线；`t` 仍写全文 |
+| `inpaint` | `{color, tol, grow}`：不整块遮盖，只抹掉 `patch` 内接近 `color` 的字迹再从周围补回。字压在连线上时用，要同时写 `patch`、`x`、`y`、`color` |
+| `rot` | 旋转角度（如 -90），以原文字迹中心为锚点居中书写；`x`、`y` 可覆盖锚点 |
+
+`SPEC` 顶层还可以写 `font`（中文字体文件，相对本目录，如 `'fonts/Xiaolai-Regular.ttf'`，不写用 NotoSansSC）和 `latinFont`（英文字体文件，只用于 U+20–7E 的字母、数字和半角标点，中文和全角标点仍用 `font`）。

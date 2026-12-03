@@ -1,5 +1,4 @@
 const F = { font: 'fonts/Xiaolai-Regular.ttf', latinFont: 'fonts/excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2' };
-// 天空上的英文先由 clean.py 用平铺的蜡笔排线抹掉（src 指向 -clean.png），这里只写字
 const T = (x, y, t, size = 30) => ({ r: [x - 5, y - 5, x + 5, y + 5], noPatch: true, x, y: size === 30 ? y - 6 : y, color: '#141414', t, size, anchor: 'middle', weight: 700, lh: 1.12 });
 window.SPEC = { src: 'src/all-code-is-slop/slop-vs-craft-clean.png', ...F, items: [
   T(403, 111, '我们的神圣手艺', 52),

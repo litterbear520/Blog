@@ -1,6 +1,5 @@
 import React from 'react';
 
-// 跟随系统模式的图标（当前 respectPrefersColorScheme 关闭，未启用），Lucide monitor
 export default function IconSystemColorMode(props) {
   return (
     <svg

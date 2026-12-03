@@ -1,4 +1,3 @@
-// 图 6：编排层的外层沙箱与原生沙箱。Claude Code、ACP、Worktree A/B、API、Git 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig06.jpg', items: [
   { r: [60, 52, 1325, 115], t: '编排层的外层沙箱与原生沙箱', size: 54, weight: 700, anchor: 'middle' },
   { r: [465, 188, 1248, 228], t: '编排层的外层沙箱（项目边界）', size: 32, weight: 600, anchor: 'middle' },
@@ -7,7 +6,6 @@ window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig06.jpg', items: [
   { r: [470, 412, 815, 448], t: '写代码的容器（读写）', size: 28, weight: 600, anchor: 'middle' },
   { r: [900, 412, 1268, 448], t: '做审查的容器（只读）', size: 28, weight: 600, anchor: 'middle' },
   { r: [575, 522, 712, 560], t: '沙箱', size: 30, weight: 600, anchor: 'middle' },
-  // Open 换成“开源”，CLI 保留原像素
   { r: [1015, 482, 1094, 522], t: '开源', size: 30, weight: 600, anchor: 'end', pad: 3 },
   { r: [943, 522, 1262, 560], t: '（沙箱很弱或没有）', size: 27, weight: 500, anchor: 'middle' },
   { r: [690, 595, 760, 632], t: '（读写）', size: 26, weight: 500, dx: -6 },

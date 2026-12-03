@@ -1,22 +1,18 @@
-// prism-grammar-tweaks.js 对 Python 的切分：node --test tools/prism-grammar.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { Prism } from 'prism-react-renderer';
 
-// prism-grammar-tweaks.js 是 .js 里写的 ES 模块，按 data URL 导入
 const source = readFileSync(new URL('../src/theme/prism-grammar-tweaks.js', import.meta.url), 'utf8');
 const { default: refinePrismGrammars } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 refinePrismGrammars(Prism);
 
-// 每个词元变成 { 类型, 别名, 文字 }；嵌套的词元展开
 function tokens(code, language = 'python') {
   const out = [];
   const walk = (list) => {
     for (const t of list) {
       if (typeof t === 'string') continue;
       if (Array.isArray(t.content)) walk(t.content);
-      // async-flow / for-in 里的 for、in 用别名带上 control-keyword，按 control-keyword 算
       else out.push({ type: [].concat(t.alias || []).includes('control-keyword') ? 'control-keyword' : t.type, alias: t.alias, text: String(t.content).trim() });
     }
   };

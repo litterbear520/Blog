@@ -3,13 +3,12 @@ import { Cloud, GitBranch, HardDrive, Pause, Play, RotateCcw, SkipBack, SkipForw
 import { BRANCH_NAME, COMMITS, STEPS } from "./steps";
 import styles from "./styles.module.css";
 
-// 画布布局常量（viewBox 坐标）
 const W = 600;
 const NODE_W = 80;
 const NODE_H = 30;
-const X0 = 176; // 第一个提交的中心 x
-const DX = 104; // 相邻提交的中心间距
-const ROW_DY = 44; // 同一区域内两行分支的间距
+const X0 = 176;
+const DX = 104;
+const ROW_DY = 44;
 const LABEL_X = 24;
 
 const LANES = [
@@ -27,7 +26,6 @@ function nodeX(col) {
   return X0 + col * DX;
 }
 
-/** 某一步里，某个区域的分支行列表：[{ key, branch, commits, rowIndex }] */
 function laneRows(lane, step) {
   if (lane.id === "disk") {
     if (!step.disk) return [];
@@ -56,7 +54,7 @@ function arrowEndpoints(arrow, step) {
 
 export default function GitWorkflowViz() {
   const [step, setStep] = useState(0);
-  // 同一页放两个动画时箭头 marker 的 id 不能重复；useId 带的标点在 url(#…) 里要去掉
+  // useId 带的标点在 url(#…) 里要去掉
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [playing, setPlaying] = useState(false);
   const timer = useRef(null);
@@ -182,7 +180,6 @@ export default function GitWorkflowViz() {
         </svg>
       </div>
 
-      {/* 手动翻帧时读屏读出新说明；自动播放时不念，免得一直打断 */}
       <div className={styles.annotation} aria-live={playing ? "off" : "polite"}>
         <div className={styles.annotationHead}>
           <span className={styles.stepBadge}>{step + 1}</span>

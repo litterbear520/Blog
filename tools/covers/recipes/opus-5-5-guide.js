@@ -1,9 +1,7 @@
-// 把整个任务交给它：墨线从最低一级起跳，一跳一跳沿纸白长台阶往上，落到顶上的终点旗
 module.exports = {
   swatch: 'heather',
   seed: 55,
   draw(d, m) {
-    // 纸白长台阶（主物件）：四级，从左下铺到右上
     const x0 = 80, x1 = 900, base = 900, n = 4;
     const sw = (x1 - x0) / n, rise = 165;
     const poly = [[x0, base]];
@@ -13,11 +11,9 @@ module.exports = {
     }
     poly.push([x1, base]);
     d.cut(poly, { amp: 5 });
-    // 终点旗：纸白三角旗面离台阶足够远，不会粘连
     const fx = x1 - 40, top = base - 150 - rise * (n - 1);
     d.cut([[fx - 8, 50], [fx + 90, 95], [fx - 8, 150]], { amp: 3 });
     d.brush([[fx, top - 30], [fx + 2, 40]], { amp: 1 });
-    // 一跳一跳往上：起点是最低一级上的墨点，依次落在第二、三、四级
     const land = (i) => [x0 + sw * i + sw * 0.3, base - 150 - rise * i];
     const start = land(0);
     d.dot(start[0], start[1] - 50, 26);

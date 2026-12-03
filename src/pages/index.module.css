@@ -1,8 +1,3 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
   padding: 0;
   text-align: center;
@@ -10,7 +5,7 @@
   overflow: hidden;
   background-color: #2a2a2a;
   height: 100vh;
-  height: 100svh; /* 手机地址栏展开时也不被挡住一截 */
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,55 +26,18 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1; /* Ensure canvas is above the background image */
+  z-index: 1;
 }
 
 .hero__title {
-  color: black !important; /* Set Welcome! text color to black */
+  color: black !important;
 }
-
-/* Remove .hero__subtitle if it was present and is no longer needed */
-/* .hero__subtitle { */
-/*   color: #555; */
-/* } */
 
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 2rem;
   }
 }
-
-/* Remove all BlogSection related styles */
-/* .blogSection { */
-/*   padding: 2rem 0; */
-/*   text-align: center; */
-/* } */
-
-/* .blogSection h2 { */
-/*   margin-bottom: 1.5rem; */
-/*   font-size: 2.5em; */
-/*   color: #333; */
-/* } */
-
-/* .blogSection ul { */
-/*   list-style: none; */
-/*   padding: 0; */
-/*   margin: 0; */
-/* } */
-
-/* .blogSection li { */
-/*   margin-bottom: 0.8rem; */
-/* } */
-
-/* .blogSection li a { */
-/*   font-size: 1.1em; */
-/*   color: #007bff; */
-/*   text-decoration: none; */
-/* } */
-
-/* .blogSection li a:hover { */
-/*   text-decoration: underline; */
-/* } */
 
 .visuallyHidden {
   position: absolute;

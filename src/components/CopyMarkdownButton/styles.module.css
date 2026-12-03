@@ -1,13 +1,7 @@
-/* 照 platform.claude.com 文档页标题旁的“Copy page”分体按钮量出来的尺寸：
-   按钮高 28、圆角 7，左半边内边距 0 10、图标和文字隔 6，右半边 28 见方，中间 1px 分隔线；
-   菜单在按钮下方 6px 处右对齐，圆角 12、内边距 4，每项高 32、内边距 6 10、圆角 8。
-   浅色是透明底加 10% 黑的内描边，深色改成 10% 白的填充底、不描边；展开和悬停都叠一层约 5% 的前景色。 */
-
 .wrap {
   position: relative;
   display: inline-flex;
   flex: none;
-  /* 按钮插在 h1 里，字号、字重、字体都不能继承标题的 */
   font: 400 14px / 20px var(--ifm-font-family-base);
   letter-spacing: normal;
   color: var(--th-text);
@@ -26,12 +20,6 @@
   --cm-menu-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* 按钮放在标题旁边、不放进 h1 里，读屏时标题不会多出“复制页面”几个字。
-   标题和按钮同一行，header 里的其他内容（博客的日期）另起一行。
-   按钮要等页面加载后由 Root.js 插进来；为了插入时正文不跳，笔记、路线和博文页的 header
-   从首次渲染起就按这个两列布局排好，窄屏先空出按钮那一行的高度。
-   这几类页面线上都有 .md，按钮一定会来；本地开发服务器没有 .md，会留一块空白。
-   Root.js 加的 copy-md-row 类留给别的页面（标题不在这两种 header 里的情况）。 */
 :global(.copy-md-row),
 :global(html.docs-doc-page article .markdown > header),
 :global(html.blog-post-page article > header) {
@@ -61,7 +49,6 @@
   grid-row: 1;
 }
 
-/* 窄屏：照参考站的手机版，按钮挪到标题下面靠左（博客文章在日期下面），尺寸不变 */
 @media (max-width: 1023px) {
   :global(.copy-md-row),
   :global(html.docs-doc-page article .markdown > header),
@@ -69,7 +56,6 @@
     column-gap: 0;
   }
 
-  /* 按钮还没插进来时先空出它的位置：按钮高 28px + 下边距 20px */
   :global(html.docs-doc-page article .markdown > header:not(:has(> [data-copy-md-btn]))),
   :global(html.blog-post-page article > header:not(:has(> [data-copy-md-btn]))) {
     padding-bottom: 48px;
@@ -82,9 +68,7 @@
     grid-row: auto;
     order: 1;
     justify-self: start;
-    /* 宽屏时 Root.js 按标题行高算的上边距，这里不要 */
     margin-top: 0 !important;
-    /* 和下面正文隔开约 28px，与参考站手机版一致 */
     margin-bottom: 20px;
   }
 }
@@ -99,7 +83,6 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-/* 描边画在最上层，不被按钮的悬停底色盖住 */
 .group::after {
   content: '';
   position: absolute;
@@ -152,7 +135,6 @@
   background: var(--th-line);
 }
 
-/* “复制页面”和“已复制”叠在同一格，按较长的那个占位 */
 .labels {
   display: inline-grid;
 }

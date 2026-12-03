@@ -1,5 +1,3 @@
-// Symbols 主题中当前演练所需的关联；未知类型使用同主题的默认图标。
-// 上游定义及 SVG 来源见 README.md，不改变 Prism 的语法高亮语言。
 const FILE_NAMES = new Map([
   ['.gitignore', 'git'],
   ['.gitignore-global', 'git'],
@@ -44,7 +42,6 @@ export function getSymbolIconName(path, { folder = false } = {}) {
     : '';
 
   if (folder) return TEST_FOLDERS.has(name) ? 'folder-red-code' : 'folder';
-  // 文件名优先于扩展名，例如 requirements.txt 仍然使用 Python 图标。
   if (FILE_NAMES.has(name)) return FILE_NAMES.get(name);
   if (name.startsWith('.env.') || name.endsWith('.env.example')) return 'gear';
 

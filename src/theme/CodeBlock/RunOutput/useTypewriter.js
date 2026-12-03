@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 
-const START_DELAY = 350; // 点击后先「运行中」一小会
-const LINE_DELAY = 80; // 逐行打印间隔
+const START_DELAY = 350;
+const LINE_DELAY = 80;
 
 function prefersReducedMotion() {
   return (
@@ -11,8 +11,6 @@ function prefersReducedMotion() {
   );
 }
 
-// 逐行显示预录输出：返回已显示的行数、是否已开始打印、是否打印完毕。
-// 代码块的输出面板和 CodeWalkthrough 的终端共用。
 export default function useTypewriter(lines, active) {
   const total = lines.length;
   const [shown, setShown] = useState(0);

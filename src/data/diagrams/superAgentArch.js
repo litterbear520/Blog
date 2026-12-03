@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：整体系统架构，照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 事件经两级过滤进入 Router 层，再分给各 Worker Session；Session 数据库持久化全部状态，Watchdog 在外部监控。
 export default `<svg viewBox="0 0 768 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-arch-title super-agent-arch-desc">
   <title id="super-agent-arch-title">Super-agent 整体系统架构，标号 [2] 至 [6] 对应下文第 2 至第 6 节</title>
   <desc id="super-agent-arch-desc">这张图说明环境事件经过两级过滤进入共享上下文的 Router 层，Router 层一边经多信道对外交互，一边把任务分给隔离上下文的 Worker Session（两级过滤也可以订阅直通 Worker Session），Worker Session 通过轻量 daemon 接入执行环境，Router 层和各 Worker Session 的状态都写入 Session 数据库，Watchdog 在外部监控并负责自愈。</desc>

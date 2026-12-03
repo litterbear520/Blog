@@ -6,7 +6,6 @@ import styles from './styles.module.css';
 
 const RESET_MS = 2000;
 
-// The viewer keys this by step, file and source, so stale async work is discarded.
 export default function CopyCodeButton({ text, path }) {
   const [status, setStatus] = useState('idle');
   const resetTimer = useRef(null);
@@ -26,7 +25,6 @@ export default function CopyCodeButton({ text, path }) {
     clearTimeout(resetTimer.current);
     setStatus('copying');
     try {
-      // Copy raw source, not rendered tokens, line numbers or deleted diff rows.
       await navigator.clipboard.writeText(text);
       if (id !== requestId.current) return;
       setStatus('copied');

@@ -1,4 +1,3 @@
-// 图 4：持久化 Mailbox 队列。Worker A/B、Coordinator、Mailbox 保留英文。
 window.SPEC = { src: 'src/multi-agent-orchestrator/fig04.jpg', items: [
   { r: [215, 45, 1160, 100], t: '持久化 Mailbox 队列（Orca 的做法）', size: 50, weight: 500, anchor: 'middle' },
   { r: [585, 200, 795, 240], t: '（不受打扰）', size: 30, weight: 500, anchor: 'middle' },
@@ -7,7 +6,6 @@ window.SPEC = { src: 'src/multi-agent-orchestrator/fig04.jpg', items: [
   { r: [1112, 425, 1300, 465], t: '（持久运行）', size: 30, weight: 500, anchor: 'middle' },
   { r: [1106, 490, 1306, 514], pad: 2, t: '空闲时读取队列', size: 20, weight: 500, anchor: 'middle', bg: '#e8eef5', color: '#101218' },
   { r: [335, 305, 490, 372], t: '1. 发出问题\n并挂起', size: 26, weight: 500, lh: 1.25 },
-  // 原文第二行右边紧挨 Worker B 方框的左上角，分两项遮盖，免得切掉方框
   { r: [885, 303, 1125, 340], t: '2. 排队，等对方', size: 26, weight: 500, anchor: 'middle' },
   { r: [925, 340, 1052, 372], t: '空闲时送达', size: 26, weight: 500, anchor: 'middle', pad: 3 },
   { r: [890, 532, 1065, 565], t: '3. 发回答复', size: 26, weight: 500 },

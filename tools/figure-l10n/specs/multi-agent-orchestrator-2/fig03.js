@@ -1,4 +1,3 @@
-// 图 3：多 Agent 并发的三层隔离。auth/、Agent A/B、Git Worktree、Worktree A/B、Docker 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig03.jpg', items: [
   { r: [160, 52, 1215, 112], t: '多 Agent 并发：三层隔离', size: 54, weight: 700, anchor: 'middle' },
   { r: [112, 158, 395, 200], t: '1. 文件锁 / 目录锁', size: 34, weight: 600, anchor: 'middle' },

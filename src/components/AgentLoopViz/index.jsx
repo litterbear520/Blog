@@ -4,17 +4,9 @@ import { Play, Pause, SkipBack, SkipForward, RotateCcw } from 'lucide-react';
 import RUNS from '@site/src/data/agentRuns';
 import styles from './styles.module.css';
 
-/**
- * Agent 循环的分镜动画：左边是流程图（节点 + 连线），右边是 messages[] 随帧增长，下方是本帧说明与播放控件。
- * 静止在第 0 帧时就是这一步的架构图，按播放就是一次运行示例。
- * 数据驱动：<AgentLoopViz variant="claudeCode" />，分镜在 src/data/agentRuns/，不传 variant 用笔记里的 claudeCode。
- * 配色全部引用 custom.css 的 --th-* 令牌，深浅模式自动跟随。
- */
-
 const VIEW_W = 500;
 const VIEW_H = 440;
 
-// 节点某一边的中点（菱形取顶点）
 function anchor(node, side) {
   const hw = node.w / 2;
   const hh = node.h / 2;
@@ -40,7 +32,6 @@ function edgeGeometry(edge, nodeById) {
   const d = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
   let labelAt = edge.labelAt;
   if (!labelAt && edge.label) {
-    // 没指定位置：竖线放右侧，横线放上方
     const [x1, y1] = points[0];
     const [x2, y2] = points[points.length - 1];
     labelAt = Math.abs(x1 - x2) < 1 ? [x1 + 44, (y1 + y2) / 2 + 4] : [(x1 + x2) / 2, Math.min(y1, y2) - 10];
@@ -62,7 +53,7 @@ function Viz({ run }) {
   const total = frames.length;
 
   const [current, setCurrent] = useState(0);
-  // 同一页放两个动画时箭头 marker 的 id 不能重复；useId 带的标点在 url(#…) 里要去掉
+  // useId 带的标点在 url(#…) 里要去掉
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const [playing, setPlaying] = useState(false);
   const timerRef = useRef(null);
@@ -181,7 +172,6 @@ function Viz({ run }) {
         </div>
       </div>
 
-      {/* 手动翻帧时读屏读出新说明；自动播放时不念，免得一直打断 */}
       <div className={styles.annotation} aria-live={playing ? 'off' : 'polite'}>
         <div className={styles.annotationTitle}>{frame.title}</div>
         <div className={styles.annotationDesc}>{frame.desc}</div>

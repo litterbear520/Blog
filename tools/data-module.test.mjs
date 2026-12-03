@@ -1,4 +1,3 @@
-// tools/data-module.mjs：演练浏览器测试靠它在 Node 里导入 src/data/ 下的数据文件
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';

@@ -1,6 +1,3 @@
-// MessageFlow 的纯数据层：校验一张消息流图，算出每一项占哪几列、箭头朝哪边。
-// 不依赖 React，组件和 node --test 共用。数据写错时直接抛错，不画一张错位的图。
-
 export const ROLES = ['neutral', 'process', 'done', 'external'];
 const KINDS = ['primary', 'secondary'];
 
@@ -8,7 +5,6 @@ function fail(message) {
   throw new Error(`MessageFlow: ${message}`);
 }
 
-// 消息小表的角色格按角色名上色：user 是外部输入，assistant 是模型，其余（tool_result、system…）中性
 export function rowTone(role) {
   const name = String(role).trim().toLowerCase();
   if (name.startsWith('user')) return 'external';
@@ -79,7 +75,6 @@ export function buildFlow(flow, upTo) {
     };
   });
 
-  // 一张图最多一个结论框：陶土色一多就不再是重点
   if (built.filter((item) => item.focal).length > 1) fail('at most one focal item per flow');
 
   const count = upTo === undefined ? built.length : upTo;

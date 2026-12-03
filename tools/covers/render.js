@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 'use strict';
-// 博客封面渲染：配方 → 透明 SVG（static/img/blog/cover-<slug>.svg）
-// --preview 另出带底色的 PNG（tools/covers/.preview/<slug>.png）供人眼检查，不需要浏览器。
 
 const fs = require('fs');
 const path = require('path');
@@ -12,10 +10,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const RECIPES = path.join(__dirname, 'recipes');
 const OUT_DIR = path.join(ROOT, 'static', 'img', 'blog');
 const PREVIEW_DIR = path.join(__dirname, '.preview');
-// 预览卡片：照 src/pages/bloglist.module.css 的 .cardVisual（高 180px）和 .coverImg（上下各留 16px），
-// 插图高度占 (180 - 32) / 180 ≈ 82%。那边的数字改了，这里跟着改。
 const CARD = { w: 2400, h: 1140, illo: 0.82 };
-// 深色底；其余算浅色。列表里相邻两篇深浅交替
 const DARK_SWATCHES = new Set(['clay', 'plum', 'mineral', 'olive', 'fig', 'sky']);
 const PAPER_FILL = '#FAF9F5';
 const FLAGS = new Set(['--preview', '--all', '--motifs', '--sheet', '--help']);
@@ -50,7 +45,6 @@ function buildSvg(recipe) {
   return d.svg();
 }
 
-// 从 SVG 路径坐标量出图形范围：占画布多少、有几个点越出画布（官方的线和纸片都在画布内收尾）
 function measure(svg) {
   const nums = (svg.match(/ d="[^"]+"/g) || []).join(' ').match(/-?\d+(\.\d+)?/g) || [];
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, out = 0, near = 0;
@@ -63,7 +57,6 @@ function measure(svg) {
   return { x0, y0, x1, y1, out, near, long: Math.max(x1 - x0, y1 - y0) };
 }
 
-// 纸白剪纸块的顶点。剪纸块顶点少（直边多边形、十来边的圆）；纸白的毛笔线是几百个点的细长多边形，不算纸片
 function paperPolys(svg) {
   const polys = [];
   for (const [, d] of svg.matchAll(new RegExp(`<path fill="${PAPER_FILL}" d="([^"]+)"`, 'g'))) {
@@ -89,7 +82,6 @@ function inside([px, py], poly) {
   return hit;
 }
 
-// 相邻纸片的最小间距。一块套在另一块里面（中间隔着 tint 的同心圆）不算相邻
 function minPaperGap(svg) {
   const polys = paperPolys(svg);
   let gap = Infinity;
@@ -107,8 +99,6 @@ function minPaperGap(svg) {
   return gap;
 }
 
-// 能用数字查的规则都在这里；返回一组提示，空数组就是全部通过。
-// 纸片间距的标称值是 30，顶点抖动会吃掉几个像素，所以按 25 卡。
 function check(svg) {
   const b = measure(svg);
   const warn = [];
@@ -121,7 +111,6 @@ function check(svg) {
   return warn;
 }
 
-// 博客列表里的顺序和底色：[{ slug, swatch }]，最新的在前
 function listedPosts() {
   const file = path.join(ROOT, 'src', 'pages', 'bloglist.js');
   if (!fs.existsSync(file)) return [];
@@ -129,11 +118,9 @@ function listedPosts() {
     .map(([, slug, swatch]) => ({ slug, swatch }));
 }
 
-// 底色和列表里的邻居撞不撞：相邻两篇不同色、深浅交替。老文章不追溯，只在渲染那一篇时提示
 function swatchWarnings(slug, swatch, posts = listedPosts()) {
   const i = posts.findIndex((p) => p.slug === slug);
   const others = posts.filter((p) => p.slug !== slug);
-  // 还没登记的新文章会排在最前面
   const at = i < 0 ? 0 : i;
   const near = [others[at - 2], others[at - 1], others[at], others[at + 1]].filter(Boolean);
   const warn = [];
@@ -147,7 +134,6 @@ function swatchWarnings(slug, swatch, posts = listedPosts()) {
 
 const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 
-// 把 1000² 插图放到卡片比例的纯色底上
 function cardSvg(illoSvg, bg) {
   const s = CARD.h * CARD.illo;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.w}" height="${CARD.h}">` +
@@ -192,7 +178,6 @@ function renderOne(slug, preview, checkSwatch = false) {
   }
 }
 
-// 母题总览：每个母题一格，按 motifs.js 的导出顺序排列
 function renderMotifSheet() {
   const items = Object.keys(motifs).map((name) => [name, undefined, `m.${name}(d)`]);
   const cols = 4, cell = 1000;
@@ -214,7 +199,6 @@ function renderMotifSheet() {
   console.log(`✓ ${path.relative(ROOT, png)}\n  母题顺序：${items.map((it) => it[2]).join(', ')}`);
 }
 
-// 封面总览：所有配方按底色拼成一张，检查新封面和已有封面放在一起是否统一
 function renderCoverSheet(slugs) {
   const cols = 4, cell = 1000;
   const rows = Math.ceil(slugs.length / cols);
@@ -244,7 +228,6 @@ function main() {
     slugs = fs.readdirSync(RECIPES)
       .filter((f) => f.endsWith('.js') && f !== 'example.js')
       .map((f) => f.replace(/\.js$/, ''));
-    // 按博客列表页的顺序排，总览里相邻两格就是列表里相邻的两篇
     const order = listedPosts().map((p) => p.slug);
     const rank = (sl) => (order.includes(sl) ? order.indexOf(sl) : order.length);
     slugs.sort((a, b) => rank(a) - rank(b));
@@ -255,7 +238,6 @@ function main() {
     console.log(USAGE);
     process.exit(1);
   }
-  // 点名渲染某一篇时才查它的底色，--all 重渲不追溯老文章
   const named = !flags.has('--all');
   slugs.forEach((slug) => renderOne(slug, flags.has('--preview'), named));
 }

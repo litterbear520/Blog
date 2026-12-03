@@ -4,10 +4,6 @@ import DIAGRAMS from '@site/src/data/diagrams';
 import Lightbox, { ZoomButton } from '@site/src/components/Lightbox';
 import styles from './styles.module.css';
 
-// 课文配图：按规则画好的 SVG 原样嵌入；SVG 里只有类名，配色在 styles.module.css。
-// SVG 自带 role="img" 和 <title>/<desc>，读屏软件读的就是它们。右上角可以放大查看。
-
-// 放大的那一份和页面上的同时存在，id 加后缀，免得 url(#…) 和 aria-labelledby 指到两处
 function withSuffix(svg, suffix) {
   return svg
     .replace(/\bid="([^"]+)"/g, `id="$1${suffix}"`)

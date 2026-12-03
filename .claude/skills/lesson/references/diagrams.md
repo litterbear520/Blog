@@ -36,7 +36,7 @@ Academy 课文里，机制主要靠图讲：Sampling 用两张同布局的时序
 
 下面是 diagram-design 画的图的接入步骤。academy 的图照它自己的第 4 步存成 WebP，课文里用 `![一句话](image/<课文名>/<图名>.webp)` 嵌入。
 
-1. **入库。** 把 `<svg>` 放进 `src/data/diagrams/<名字>.js`（`export default` 一个模板字符串），登记到同目录 `index.js`。SVG 里只写类名，不写颜色、字号和字体；类名清单（结构图的 `n-*`、`t-*`，场景零件 `s-*`）在 `index.js` 的注释里，配色映射在 `src/components/Diagram/styles.module.css`，深浅色跟着博客令牌切换。
+1. **入库。** 把 `<svg>` 放进 `src/data/diagrams/<名字>.js`（`export default` 一个模板字符串），登记到同目录 `index.js`。SVG 里只写类名，不写颜色、字号和字体；类名清单（结构图的 `n-*`、`t-*`，场景零件 `s-*`）在 `src/components/README.md` 的“Diagram 的类名”一节，配色映射在 `src/components/Diagram/styles.module.css`，深浅色跟着博客令牌切换。
 2. **无障碍。** `<svg>` 带 `role="img"` 和 `aria-labelledby`，所有 id 用这张图的文件名作前缀；`<desc>` 写成“这张图说明……”一整句。
 3. **嵌入。** 课文里写 `<Diagram variant="名字" />`。`npm run test:diagrams` 检查第 1、2 条。
 

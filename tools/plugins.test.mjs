@@ -1,5 +1,3 @@
-// 代码运行输出插件和开头图片插件的单测（复制 Markdown 的在 copy-markdown.test.mjs）；
-// 外加一遍全站扫描，保证每个 run 围栏后面都跟着 output 围栏。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,7 +38,6 @@ test('run 围栏和后面的 output 围栏合并', () => {
   });
 });
 
-// 配对失败时构建不会报错：页面上少一个 ▷ 按钮，多一个叫 output 的普通代码块。在这里拦住。
 test('全站每个 run 围栏后面都紧跟 output 围栏，没有落单的 output', () => {
   const files = [];
   const walk = (dir) => {
@@ -55,7 +52,7 @@ test('全站每个 run 围栏后面都紧跟 output 围栏，没有落单的 out
   const problems = [];
   for (const file of files) {
     const lines = fs.readFileSync(file, 'utf8').split('\n');
-    const fences = []; // { lang, meta, line, endLine }
+    const fences = [];
     let open = null;
     lines.forEach((line, i) => {
       const mark = line.match(/^(\s*)(`{3,}|~{3,})(.*)$/);
@@ -72,7 +69,6 @@ test('全站每个 run 围栏后面都紧跟 output 围栏，没有落单的 out
     });
     const rel = path.relative(ROOT, file);
     fences.forEach((fence, k) => {
-      // 写在四个反引号示例里的围栏（讲怎么写 run 的文档）已经被外层围栏吃掉，不会出现在这里
       const next = fences[k + 1];
       const between = next ? lines.slice(fence.endLine + 1, next.line).join('').trim() : 'x';
       const paired = next && next.lang === 'output' && between === '' && next.indent === fence.indent;

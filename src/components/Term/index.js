@@ -2,14 +2,6 @@ import React, { useCallback, useEffect, useId, useRef } from 'react';
 import { placeTip } from './placement.mjs';
 import styles from './styles.module.css';
 
-/**
- * 术语提示：正文里的词加虚线下划线，悬停 / 键盘聚焦时在上方弹出解释。
- * 显示靠 CSS，可聚焦（tabIndex）并用 aria-describedby 关联，读屏和键盘都能拿到解释。
- * 弹层用 fixed 定位，不会被表格这类带滚动的容器裁掉；坐标在弹出时算，见 placement.mjs。
- * 按 Esc 关掉（焦点和鼠标不用移开）；鼠标可以移到弹层上，方便放大镜用户和选中文字。
- *
- *   <Term tip="读取局部变量">LOAD_FAST</Term>
- */
 export default function Term({ tip, children }) {
   const id = useId();
   const termRef = useRef(null);
@@ -19,7 +11,6 @@ export default function Term({ tip, children }) {
     const term = termRef.current;
     const el = tipRef.current;
     if (!term || !el) return;
-    // 词可能折成多行，以第一行为准，弹层不会盖住词本身
     const anchor = term.getClientRects()[0] ?? term.getBoundingClientRect();
     const { left, top, side, arrow } = placeTip({
       anchor,
@@ -44,7 +35,7 @@ export default function Term({ tip, children }) {
     if (termRef.current) delete termRef.current.dataset.dismissed;
   }, [place, onKey]);
 
-  // fixed 不随页面滚动，弹出期间跟着词走；capture 才收得到表格内部的滚动
+  // capture 才收得到表格内部的滚动
   const show = useCallback(() => {
     place();
     window.addEventListener('scroll', place, { capture: true, passive: true });

@@ -271,7 +271,7 @@ export default function BlogListPage() {
               key={post.slug}
               to={`/blog/${post.slug}`}
               className={styles.card}
-              style={{ '--delay': `${Math.min(i, 5) * 120}ms` }} // 封顶，后面的卡片不用排队干等
+              style={{ '--delay': `${Math.min(i, 5) * 120}ms` }}
             >
               <div
                 className={styles.cardVisual}
@@ -304,8 +304,6 @@ export default function BlogListPage() {
   );
 }
 
-// 封面是装饰，卡片标题已经给出链接名，所以 alt 为空。
-// 只有第一行（桌面最多三张）立即加载，其余等滚到附近再下载。
 function CoverImage({ src, eager }) {
   const [error, setError] = React.useState(false);
 

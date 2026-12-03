@@ -22,7 +22,6 @@ def orange(p):
     r, g, b = p
     return r > 170 and 90 < g < 175 and b < 150 and r - b > 60
 
-# 原笔触
 x0, y0, x1, y1 = map(int, a.stroke.split(','))
 sx0, sy0, sx1, sy1 = 10**9, 10**9, -1, -1
 for y in range(y0, y1):
@@ -31,7 +30,6 @@ for y in range(y0, y1):
             sx0, sy0, sx1, sy1 = min(sx0, x), min(sy0, y), max(sx1, x), max(sy1, y)
 stroke = src.crop((sx0 - 2, sy0 - 2, sx1 + 3, sy1 + 3))
 
-# 第二行标题按空白列切成字形，从右往左数
 b0, b1 = map(int, a.band.split(','))
 W = out.size[0]
 ink = [any(sum(out.getpixel((x, y))) < 200 for y in range(b0, b1)) for x in range(W)]
@@ -46,7 +44,6 @@ pick = segs[len(segs) - a.skip - a.chars: len(segs) - a.skip]
 left, right = pick[0][0] - 4, pick[-1][1] + 4
 stroke = stroke.resize((right - left, stroke.height), Image.LANCZOS)
 
-# 白底上只贴橙色部分：按偏离白色的程度当透明度
 mask = Image.new('L', stroke.size)
 mask.putdata([min(255, int((765 - sum(p)) * 1.2)) for p in stroke.get_flattened_data()])
 out.paste(stroke, (left, bottom + a.gap), mask)

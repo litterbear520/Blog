@@ -1,6 +1,3 @@
-// 退出方式示例：每一步都在 /home/claude-user/exit_example 下用 `python3 main.py` 实跑录入（Python 3.12.3，Linux）；
-// 第 1 步用 `python3 -S main.py`，查看状态码的几步用 `python3 main.py; echo $?`。
-
 export const steps = [
   {
     title: '用 python -S 运行',

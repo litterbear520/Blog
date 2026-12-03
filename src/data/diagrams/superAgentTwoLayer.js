@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：双层架构，照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 左边是对外的 IM / GitHub / 邮件 / 日程，中间是 Router 层（唯一强调），右边是多个隔离的 Worker Session，两侧都是双向连线。
 export default `<svg viewBox="0 0 768 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-two-layer-title super-agent-two-layer-desc">
   <title id="super-agent-two-layer-title">双层架构：Router 层统一负责路由与对外交互，多个 Worker Session 隔离并发执行任务</title>
   <desc id="super-agent-two-layer-desc">这张图说明 Router 层居中共享上下文、负责路由与交互：它一侧和 IM、GitHub、邮件 / 日程这些外部信道双向连通，另一侧和 Worker Session 1、2、3 双向连通，每个 Worker Session 各自隔离上下文。</desc>

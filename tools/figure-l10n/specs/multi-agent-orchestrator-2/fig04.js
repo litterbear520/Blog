@@ -1,4 +1,3 @@
-// 图 4：防止逻辑冲突。CODEOWNERS、API、Schema、Worker、api/*、ui/*、Rebase -> CI、Main 保留原像素。
 window.SPEC = { src: 'src/multi-agent-orchestrator-2/fig04.jpg', items: [
   { r: [275, 105, 1400, 212], t: '防止逻辑冲突', size: 76, weight: 700, anchor: 'middle' },
   { r: [520, 225, 1290, 278], t: '借用人类团队验证过的规范', size: 44, weight: 500 },

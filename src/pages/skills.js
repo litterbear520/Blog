@@ -1,4 +1,3 @@
-// src/pages/skills.js
 import React, { useState } from 'react';
 import Layout from '@theme/Layout';
 import clsx from 'clsx';
@@ -6,7 +5,6 @@ import SkillCard from '@site/src/components/SkillCard';
 import { CATEGORIES, SKILLS } from '@site/src/data/skills';
 import styles from './skills.module.css';
 
-// 「个人」按来源筛：自建技能除了出现在自己的用途分类里，也都收在这一栏
 const FILTERS = ['全部', ...CATEGORIES, '个人'];
 const matches = (skill, filter) =>
   filter === '全部' ||
@@ -15,7 +13,7 @@ const countOf = (filter) => SKILLS.filter((s) => matches(s, filter)).length;
 
 export default function SkillsPage() {
   const [activeFilter, setActiveFilter] = useState('全部');
-  const [expandedId, setExpandedId] = useState(null); // accordion：只记录一个展开 id
+  const [expandedId, setExpandedId] = useState(null);
 
   const filtered = SKILLS.filter((s) => matches(s, activeFilter));
 
@@ -41,7 +39,7 @@ export default function SkillsPage() {
               )}
               onClick={() => {
                 setActiveFilter(filter);
-                setExpandedId(null); // 切换筛选时收起已展开卡片，避免"幽灵展开"
+                setExpandedId(null);
               }}
             >
               {filter}
@@ -59,7 +57,7 @@ export default function SkillsPage() {
               onToggle={() =>
                 setExpandedId(expandedId === skill.id ? null : skill.id)
               }
-              delay={Math.min(i, 5) * 100} // 封顶，卡片多了后面的不用干等
+              delay={Math.min(i, 5) * 100}
             />
           ))}
         </section>

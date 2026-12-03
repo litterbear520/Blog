@@ -1,9 +1,3 @@
-/**
- * 包一层 @docusaurus/theme-classic 的 Tabs：
- * groupId="prompt-lang" 的中英提示词（一个 TabItem 里放一个代码块）画成一张提示词卡片：
- * 标签栏就是卡片表头，右边一个复制按钮复制当前显示的那份提示词；里面的代码块经
- * PromptCardContext 得知自己在卡片里，只留代码。其他 Tabs 原样渲染。
- */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import Tabs from '@theme-original/Tabs';
@@ -13,8 +7,7 @@ import {PromptCardContext} from '@site/src/theme/CodeBlock/promptCard';
 import {promptText} from './promptText.mjs';
 import styles from './styles.module.css';
 
-// 和 Docusaurus 的代码块复制按钮同一条路径：剪贴板接口只在 HTTPS 和 localhost 下有，
-// 用局域网 HTTP 打开时改用 copy-text-to-clipboard
+// 剪贴板接口只在 HTTPS 和 localhost 下有，用局域网 HTTP 打开时改用 copy-text-to-clipboard
 async function copyToClipboard(text) {
   if (navigator.clipboard) {
     return navigator.clipboard.writeText(text);

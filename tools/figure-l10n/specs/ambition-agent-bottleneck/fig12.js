@@ -1,4 +1,3 @@
-// 图 8：走出去，再走回来，问新团队会做什么。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig12.png', items: [
   { r: [583, 150, 1175, 197], t: '一支新团队会做什么？', size: 32, anchor: 'middle' },
   { r: [1163, 405, 1347, 450], t: '走出去', size: 32, color: '#6d6659' },

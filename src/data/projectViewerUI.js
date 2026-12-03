@@ -1,4 +1,3 @@
-// Shared viewer text only: importing this never loads a lesson's code snapshots.
 export const UI = {
   'files.heading': '文件',
   'copy.idle': '复制代码',

@@ -52,7 +52,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 - `--th-dg-*`：图表角色色 neutral / process / done / external，加 body、stroke、loop，深浅两套，画图的组件都用它。
 - `--th-admonition-*`：提示块配色。
 
-正文版式笔记、博文、路线三处统一照 Academy 课文，数值写在 `custom.css`「正文版式」一节。标题字体、字重和配色是站点自己的风格，不跟参考站改。
+正文版式笔记、博文、路线三处统一照 Academy 课文，数值写在 `custom.css` 里 `.theme-doc-markdown`（docs / roadmap）和 `.blog-post-page .markdown`（博文）的规则上。标题字体、字重和配色是站点自己的风格，不跟参考站改。
 
 ## 组件
 
@@ -60,7 +60,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 
 ## 主题覆盖
 
-- `MDXComponents/`：注册全局组件；`Table/` 给 markdown 表格套一层 `.md-table` 卡片（组件里手写的 `<table>` 不经过这层）；`Img/` 给 markdown 图片加放大按钮。样式在 `custom.css`「表格」一节。
+- `MDXComponents/`：注册全局组件；`Table/` 给 markdown 表格套一层 `.md-table` 卡片（组件里手写的 `<table>` 不经过这层）；`Img/` 给 markdown 图片加放大按钮。样式在 `custom.css` 的 `.markdown .md-table` 规则。
 - `Admonition/`：补中文默认标签；`Types.js` 注册自定义的 `important` 类型（关键字在三个内容插件的 `admonitions.keywords`）。样式照 GitHub alerts 的图标和配色，但不画左侧竖线，改用 8px 圆角卡片，靠淡底和淡边区分类型。
 - `BlogPostItem/Header/Info/`：包住原组件，在博文标题下的日期行末尾接上 `src/data/reposts.js` 里的“译文”“转载”。
 - `CodeBlock/`：代码块的 ▷ 运行按钮和预录输出面板，配合 `plugins/remark-run-output.js`。带语言、`title` 或 `run` 的代码块有表头（左边标题或语言名，右边按钮），`text` 这类不带语言的块没有表头、按钮浮在右上角；外框画在 `.theme-code-block` 上，颜色用 `--th-code-bg` / `--th-code-border`。

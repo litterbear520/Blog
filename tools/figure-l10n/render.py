@@ -12,14 +12,12 @@ ap.add_argument('--quiet', action='store_true')
 a = ap.parse_args()
 
 out = a.o or os.path.join(HERE, 'out', a.fig + ('-crop' if a.crop else '') + ('-debug' if a.debug else '') + ('-orig' if a.orig else '') + '.png')
-# 先删掉上一次的成品：这次渲染失败时不会留下旧图冒充新图
 if os.path.exists(out):
     os.remove(out)
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
 
-# 端口 0 让系统分一个空闲端口，不会把端口上别的进程当成自己的服务；--port 指定的端口被占用时直接报错
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), functools.partial(Quiet, directory=HERE))
 port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()

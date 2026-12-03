@@ -3,10 +3,6 @@ import { useLocation } from '@docusaurus/router';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import styles from './styles.module.css';
 
-// 阅读更多：把边缘情况和支线收进一张折叠卡，标题写成读者会问的问题。
-// <ReadMore title="为什么不按情况增删工具？">（空一行）正文 Markdown（空一行）</ReadMore>
-// 已注册到 MDX 全局，正文里直接写；收起时浏览器的页内查找也能搜到内容。
-// 传 id 时正文可以用 [文字](#id) 跳过来，跳转后卡片自动展开。
 export default function ReadMore({ id, title, label = '阅读更多', children }) {
   const ref = useRef(null);
   const { hash } = useLocation();

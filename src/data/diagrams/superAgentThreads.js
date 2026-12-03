@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：Thread 示例。照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 左边一条 IM 群话题、右边一条 GitHub Pull Request，各自三条连续的 Trigger 串成一条 Thread，最后一条加粗边。
 export default `<svg viewBox="0 0 768 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-threads-title super-agent-threads-desc">
   <title id="super-agent-threads-title">Thread 示例：同一个 IM 话题或同一个 GitHub Pull Request 下的连续 Trigger 构成一条 Thread</title>
   <desc id="super-agent-threads-desc">这张图说明同一个 IM 群话题下的 Trigger #39、#40、#42 构成 Thread #08，同一个 GitHub Pull Request &#35;128 下的 Trigger #51、#54、#58 构成 Thread #15，每条 Thread 里的 Trigger 按时间先后相连。</desc>

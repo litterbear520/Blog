@@ -1,4 +1,3 @@
-// 图 2：交给 Agent 的任务就是能摸清的能力上限。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig02.png', items: [
   { r: [240, 145, 670, 195], t: '只适合做小事', size: 32, anchor: 'middle' },
   { r: [375, 325, 538, 365], t: '业务', size: 30, anchor: 'middle' },

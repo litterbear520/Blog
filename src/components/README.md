@@ -14,10 +14,37 @@
 | `CodeWalkthrough` | “一步步改代码”的演练（如 `docs/python/unittest.mdx`）。每一步只写本步改动的文件（`null` 表示删除）、说明和可运行命令；只写 `file` + `lines: [[起, 止]]` 的步骤用来在同一份代码里逐段讲。文章每节写 `<CodeWalkthrough variant="..." step={3} />` 停在对应步骤，只给最后一个实例加 `nav`。终端输出必须是本地实跑录下来的 | `src/data/codeWalkthroughs/` |
 | `McpWalkthrough` | `<McpWalkthrough variant="..." />`：分步说明 + 代码查看器 | `src/data/mcpWalkthroughs/`；高亮行号可用 `src/data/focusRange.js` 的语义锚点算 |
 | `ProjectCodeViewer` | 上面两种演练共用的代码查看器，唯一实现，新演练别另写一份 | 界面文案在 `src/data/projectViewerUI.js` |
-| `Diagram` | `<Diagram variant="..." />`：diagram-design 技能画的 SVG 原样嵌入，另有手写场景图用的 `s-*` 零件。SVG 里只写类名，配色由 `styles.module.css` 映射到令牌 | `src/data/diagrams/`，`index.js` 注释里是类名清单 |
-| `MessageFlow` | `<MessageFlow variant="..." upTo={n} />`：消息流（泳道）图，`upTo` 只画前 n 项 | `src/data/messageFlows/`，数据形状写在 `index.js` 文件头；校验在 `model.mjs`，带单测 |
+| `Diagram` | `<Diagram variant="..." />`：diagram-design 技能画的 SVG 原样嵌入，另有手写场景图用的 `s-*` 零件。SVG 里只写类名，配色由 `styles.module.css` 映射到令牌 | `src/data/diagrams/`，类名清单见下文“Diagram 的类名” |
+| `MessageFlow` | `<MessageFlow variant="..." upTo={n} />`：消息流（泳道）图，`upTo` 只画前 n 项 | `src/data/messageFlows/`，数据形状见下文“MessageFlow 的数据形状”；校验在 `model.mjs`，带单测 |
 | `McpQuiz` | `<McpQuiz questions={...} />`：单选测验，题目带 `explain` 时交卷后逐题显示解析 | `src/data/mcp*Quiz.js` |
 | `CourseHero` | 课程索引页顶部信息卡（在 `McpCourse/`） | |
 | `InfoCards` | `CardGrid`（可编号）+ `Card` + `SkillList` + `LinkCallout` | |
 | `GitWorkflowViz` | Git 工作流分步演示，在 `docs/Git工作流/index.mdx` 里用 `BrowserOnly` 挂载 | `steps.js` |
 | 其他 | `CsvTable`、`SkillCard`（SkillHub）、`CopyMarkdownButton`（由 `Root.js` 注入到有 `.md` 的页面标题旁）、`Lightbox`（markdown 图片和 `Diagram` 共用的放大弹层） | |
+
+## Diagram 的类名
+
+`src/data/diagrams/` 一张图一个文件，`export default` 一个 SVG 字符串，写完在同目录 `index.js` 登记。图按 diagram-design 技能的规则画（类型选择、连线、间距、自检都以它为准），viewBox 宽 768，页面上按正文列宽缩放（1280 宽的屏幕上约 702px），高度随内容，课文配图常用 432（16:9）或 480（8:5）。
+
+SVG 里不写颜色和字号，只写下面这些类名，映射在 `src/components/Diagram/styles.module.css`：
+
+- 形状：`mask`（标签底）、`zone`（容器）、`band`（容器标题带）、`divider`（记录框分隔线）、`boundary`（边界虚线）；`n-neutral` 中性、`n-process` 处理、`n-done` 完成、`n-external` 外部、`n-focal` 结论框（每张图至多一个）；`em` 强调边（叠在 `n-*` / `zone` / `s-card` 上，换成回路蓝粗边）；`n-option` 选项标签（选项对照图底部那条，实心陶土底；紧跟的 `<text>` 是标签文字）。
+- 连线：`arrow`、`arrow loop`（回路）；箭头 marker 里用 `mk` / `mk-loop`（开口 V 形）。
+- 文字：`t-name` 名称、`t-band` 标题带、`t-sub` 说明、`t-note` 旁注、`t-label` 连线标签、`t-mono` / `t-mono-strong` 代码名、`t-code`（`t-note` 里的行内代码）、`t-accent` 强调色文字（和 `s-leader` 配对的标注）、`t-info` 蓝色文字。
+- 场景：`s-window` 窗口、`s-bar` 窗口标题条、`s-bubble-user` 顾客 / 用户气泡、`s-bubble-agent` Agent 气泡、`s-card` 商品卡（写真实的名字和一项关键数据，不画图片占位）、`s-panel` 代码 / 终端面板（墨色实底）、`s-hl` 强调框（框住一个词或一行）、`s-leader` 强调色曲线标注、`s-dim` 淡化的元素（被禁用、没发生的路径）、`mk-accent` 强调色箭头、`t-msg` 气泡里的话（14px）、`t-who` 说话人、`t-panel` 面板里的代码。
+
+`<svg>` 要带 `role="img"` 和 `aria-labelledby`，id 统一用这张图的文件名作前缀，`<desc>` 写成“这张图说明……”一整句。
+
+## MessageFlow 的数据形状
+
+`src/data/messageFlows/` 一张消息流（泳道）图一个文件，写完在同目录 `index.js` 登记。校验规则在 `src/components/MessageFlow/model.mjs`。
+
+- `summary`：必填。读屏软件读的一段话：这张图说明了什么。
+- `title`：可选。写成这张图要回答的问题，作为图的无障碍名称，不显示（课文配图不写图题）。
+- `participants`：`[{ id, name, sub?, role? }]`，从左到右排列；`role` 取 `neutral` / `process` / `done` / `external`。
+- `items`：从上到下，两种。
+  - 消息 `{ from, to, label?, rows?, kind?, collapsed?, focal? }`：`label` 支持行内代码；`rows` 是 `[角色, 块类型, 内容]` 组成的小表，角色格按 user / assistant 自动上色；`kind` 为 `secondary` 时画成细线（次要消息）；`collapsed` 表示讲过的消息，折叠成斜体占位。
+  - 注释 `{ note: 参与者 id 或 [两个 id], text, focal? }`：画在生命线上，用来写门控、判断这类发生在一方内部的事。
+- `focal`：整张图最多一项，画成陶土色结论框。
+
+页面里写 `<MessageFlow variant="名字" />`，加 `upTo={n}` 只画前 n 项，同一张图可以在几处逐步展开。

@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：两级过滤。照原文配图一比一重画，文字原样保留；类名见 ./index.js。
-// 三条 Trigger 先过程序层策略（Fast Path）筛掉 Trigger 1，候选事件再交语义层策略（Slow Path）判断，只有 Trigger 3 开始路由。
 export default `<svg viewBox="0 0 768 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-filter-title super-agent-filter-desc">
   <title id="super-agent-filter-title">两级过滤：先由程序层策略筛除大部分无关消息，再交由语义层策略判断</title>
   <desc id="super-agent-filter-desc">这张图说明三条 Trigger 先经过程序层策略（Fast Path）按群组范围和来源白名单拦截 Trigger 1、放行 Trigger 2 和 3，候选事件再由语义层策略（Slow Path）让 LLM 按提示词判断语义，静默 Trigger 2、触发 Trigger 3，最后只有 Trigger 3 开始路由。</desc>

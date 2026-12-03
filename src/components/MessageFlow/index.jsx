@@ -4,13 +4,6 @@ import FLOWS from '@site/src/data/messageFlows';
 import { buildFlow, rowTone } from './model.mjs';
 import styles from './styles.module.css';
 
-/**
- * 消息流（泳道）图：参与者从左到右排成几列，每列一条虚线生命线，消息画成两条生命线之间的箭头，
- * 发生在一方内部的事（门控、判断）画成生命线上的注释框。
- * 用 HTML 网格而不是 SVG 排版：中文标签和消息小表由浏览器换行，窄屏横向滚动，字号不跟着缩小。
- * 数据在 src/data/messageFlows/<variant>.js，形状见那里的 index.js；upTo={n} 只画前 n 项。
- */
-
 function InlineCode({ text }) {
   return text.split(/(`[^`]+`)/g).map((part, i) =>
     part.length > 2 && part.startsWith('`') && part.endsWith('`') ? (
@@ -19,7 +12,6 @@ function InlineCode({ text }) {
   );
 }
 
-// 每一行都铺满生命线，行与行首尾相接，虚线看起来就是连续的
 function Lanes({ count }) {
   return Array.from({ length: count }, (_, i) => (
     <span key={i} aria-hidden="true" className={styles.lane} style={{ gridColumn: i + 1 }} />

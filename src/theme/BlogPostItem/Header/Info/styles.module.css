@@ -1,4 +1,3 @@
-/* 原组件的容器带上下外边距，基线对齐让标签和日期行落在同一条线上 */
 .row {
   display: flex;
   flex-wrap: wrap;

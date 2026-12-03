@@ -4,7 +4,6 @@ import WALKTHROUGHS, { UI } from '@site/src/data/mcpWalkthroughs';
 import ProjectCodeViewer from '../ProjectCodeViewer';
 import styles from './styles.module.css';
 
-// Guided lesson adapter: keep the tour/accordion, delegate all file UI.
 const TOUR = ['steps', 'buttons', 'editor'];
 
 function fmt(template, vars) {
@@ -45,9 +44,6 @@ function Walkthrough({ data }) {
   const [highlight, setHighlight] = useState(steps[0] ?? null);
   const [selectionKey, setSelectionKey] = useState(0);
   const [tour, setTour] = useState(0);
-  // Static HTML is readable before hydration, but controls must not promise an
-  // action before React has attached their handlers. The navigation marker is
-  // published at the same point, so browser tests wait for real interactivity.
   useEffect(() => { setReady(true); }, []);
   const focusRanges = useMemo(() => highlight ? [[highlight.line, highlight.endLine ?? highlight.line]] : [], [highlight]);
   const goToStep = (index) => {
@@ -56,7 +52,6 @@ function Walkthrough({ data }) {
     setCurrent(index);
     setExpanded(index);
     setHighlight(step);
-    // Reopening the current lesson must also reveal its file after manual browsing.
     setSelectionKey((key) => key + 1);
   };
 
@@ -68,8 +63,6 @@ function Walkthrough({ data }) {
     const bounds = step.getBoundingClientRect();
     const top = viewport.top + list.clientTop;
     const bottom = top + list.clientHeight;
-    // Scroll ONLY the inner list, not the article. A long mobile explanation
-    // starts at its header and remains fully reachable by scrolling the list.
     if (bounds.height > list.clientHeight || bounds.top < top) {
       list.scrollTop += bounds.top - top;
     } else if (bounds.bottom > bottom) {

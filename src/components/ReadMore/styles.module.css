@@ -1,4 +1,3 @@
-/* 阅读更多：和快速检查同一套卡片外观；不垫图标色块、不画竖线 */
 .card {
   margin: 1.5rem 0;
   border: 1px solid var(--th-line);

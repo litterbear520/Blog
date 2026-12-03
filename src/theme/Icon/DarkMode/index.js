@@ -1,6 +1,5 @@
 import React from 'react';
 
-// 覆盖 Docusaurus 自带的实心月亮，改用 Lucide moon 线条图标
 export default function IconDarkMode(props) {
   return (
     <svg

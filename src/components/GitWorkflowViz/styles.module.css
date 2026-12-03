@@ -1,5 +1,4 @@
 .container {
-  /* 全部取自 custom.css 的主题强调色，改 --th-accent* 即可整体换色 */
   --gwv-accent: var(--th-accent);
   --gwv-accent-fill: var(--th-accent-fill);
   --gwv-accent-soft: var(--th-accent-tint);
@@ -25,7 +24,6 @@
   background: var(--ifm-background-color);
 }
 
-/* 区域 */
 .laneLine {
   stroke: var(--ifm-color-emphasis-300);
   stroke-width: 1;
@@ -56,7 +54,6 @@
   fill: var(--ifm-color-emphasis-500);
 }
 
-/* 分支标签 */
 .branchLabel {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
@@ -76,7 +73,6 @@
   fill: #fff;
 }
 
-/* 提交节点 */
 .node {
   fill: var(--ifm-color-emphasis-100);
   stroke: var(--ifm-color-emphasis-400);
@@ -105,7 +101,6 @@
   fill: var(--gwv-accent);
 }
 
-/* 提交之间的连线 */
 .edge {
   stroke: var(--ifm-color-emphasis-500);
   stroke-width: 1.5;
@@ -124,7 +119,6 @@
   fill: var(--gwv-accent);
 }
 
-/* 跨区域传输箭头 */
 .transfer {
   stroke: var(--gwv-accent-fill);
   stroke-width: 1.8;
@@ -141,7 +135,6 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-/* 说明区 */
 .annotation {
   margin-top: 0.75rem;
   border-radius: 0.5rem;
@@ -192,7 +185,6 @@
   color: var(--ifm-color-content-secondary);
 }
 
-/* 控制栏 */
 .controls {
   margin-top: 0.75rem;
   display: flex;

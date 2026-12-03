@@ -1,6 +1,3 @@
-/* 消息流（泳道）图。版面和 Diagram 的课文配图一致（画布底、无边框、四周留白），
-   配色全部走 --th-dg-* 图表角色色，深浅模式跟着令牌切换。 */
-
 .figure {
   margin: 2rem 0;
   padding: 2rem 1.5rem 1.25rem;
@@ -20,7 +17,6 @@
   border: 0;
 }
 
-/* 窄屏横向滚动：每列至少 150px，字号不跟着屏幕缩小 */
 .scroller {
   overflow-x: auto;
 }
@@ -35,7 +31,6 @@
   align-items: center;
 }
 
-/* 同一行里的生命线和消息叠在同一条网格轨道上 */
 .row > * {
   grid-row: 1;
 }
@@ -52,7 +47,6 @@
   opacity: 0.55;
 }
 
-/* ── 参与者 ── */
 .actor {
   justify-self: center;
   display: flex;
@@ -85,7 +79,6 @@
   line-height: 1.4;
 }
 
-/* ── 消息：从起点生命线画到终点生命线，左右各缩进半列 ── */
 .message {
   z-index: 1;
   display: flex;
@@ -94,11 +87,9 @@
   gap: 0.3rem;
   min-width: 0;
   margin: 0.6rem calc(100% / (2 * var(--span)));
-  /* 消息小表按这条消息的实际宽度排版，见文件末尾的 @container */
   container-type: inline-size;
 }
 
-/* 标签底色和画布相同，跨过中间的生命线时盖住虚线 */
 .body {
   max-width: 100%;
   padding: 0 0.35rem;
@@ -144,7 +135,6 @@
   right: 0;
 }
 
-/* 开口 V 形箭头 */
 .head {
   position: absolute;
   top: 0;
@@ -187,7 +177,6 @@
   border-top-style: dashed;
 }
 
-/* ── 生命线上的注释：门控、判断这类发生在一方内部的事 ── */
 .note {
   z-index: 1;
   justify-self: center;
@@ -203,7 +192,6 @@
   text-align: center;
 }
 
-/* 结论框：每张图最多一个，和 Diagram 的焦点标签同一个实心陶土底 */
 .focal,
 .note.focal {
   padding: 0.35rem 0.75rem;
@@ -218,13 +206,11 @@
   font-weight: 600;
 }
 
-/* 结论框里的消息小表照常用正文色：表格底色不跟着结论框变，深色模式下墨色字会看不见 */
 .focal .rows {
   color: var(--th-dg-text);
   font-weight: 400;
 }
 
-/* ── 消息小表：角色 │ 块类型 │ 内容 ── */
 .rows {
   display: table;
   margin: 0.15rem auto 0;
@@ -265,7 +251,6 @@
   overflow-wrap: anywhere;
 }
 
-/* 相邻两条生命线之间放不下三列：改成“角色 + 块类型”一行、内容另起一行 */
 @container (max-width: 320px) {
   .rows,
   .rows tbody {

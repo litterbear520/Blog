@@ -5,22 +5,16 @@
 import numpy as np
 from PIL import Image
 
-# 名字 -> [(x0, y0, x1, y1, 底色)]：矩形要把整段文字框进去，边框可以和矩形边缘相交；底色写 None 时取框内出现最多的颜色
 JOBS = {
     'formal-verification': [(176, 252, 402, 332, (252, 252, 252)), (420, 252, 652, 332, (252, 252, 252))],
     'read-the-code': [(272, 128, 680, 236, None)],
     'unsolicited-markdown': [(492, 132, 680, 254, None), (92, 360, 246, 420, None)],
 }
 
-# 名字 -> [(x0, y0, x1, y1, dy)]：有纹理的底（纸纹）上的文字。框内和底色差别大的像素外扩 2 像素后，
-# 换成同一列 dy 像素外的原图像素（那里要是没有文字的纹理），纹理就接得上，不会补出一块平涂
 SHIFT = {
     'each-copy': [(60, 88, 1372, 172, -86), (92, 720, 380, 768, 44), (836, 720, 1064, 774, 44)],
 }
 
-# 名字 -> (取样矩形, [文字矩形])：底是蜡笔排线这类没法借上下方的纹理时，把框内的深色笔画（亮度低于 120）外扩 6 像素
-# （字周围有一圈没涂排线的浅边，要一起换掉）后，
-# 换成取样矩形里按坐标平铺的纹理。取样矩形要选一块没有文字、没有线条的底
 TILE = {
     'slop-vs-craft': ((560, 175, 750, 300), [
         (155, 86, 655, 146), (768, 86, 1334, 146),
@@ -42,7 +36,6 @@ def tile(a, src, box, grow=6):
         m = g
     ys, xs = np.nonzero(m)
     fill = t[(ys + y0 - sy0) % th, (xs + x0 - sx0) % tw].astype(int)
-    # 取样区的排线和标签附近的深浅不一样：按框内没抹掉的像素的平均色整体偏移，补出来的纹理才不显成色斑
     fill = fill - t.reshape(-1, 3).mean(0) + reg[~m].mean(0)
     reg[ys, xs] = np.clip(fill, 0, 255)
     a[y0:y1, x0:x1] = reg
@@ -95,7 +88,6 @@ def clean(a, box, thr=30):
                     keep.add(n)
     text = (lab > 0) & ~np.isin(lab, list(keep))
     border = np.isin(lab, list(keep))
-    # 文字外扩 2 像素，盖住抗锯齿的灰边，但不碰边框
     grown = text.copy()
     for _ in range(2):
         g = grown.copy()

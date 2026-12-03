@@ -1,6 +1,3 @@
-// 少写 for 循环示例：每一步在 /home/claude-user/lessfor_example 下用 `uv run --no-project --python 3.10 main.py` 实跑录入（Python 3.10.21，Linux）。
-// 用 3.10 录：讲解里 list comprehension 快将近一倍、built-in max 快一倍这些速度结论是 3.10 的行为。
-
 export default { steps: [
   {
     title: '用 list comprehension 建立 list',

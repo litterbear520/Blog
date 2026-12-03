@@ -1,4 +1,3 @@
-// 图 5：帝国大厦的钢材按时运到，一周盖好几层。
 window.SPEC = { src: 'src/ambition-agent-bottleneck/fig08.png', items: [
   { r: [1195, 290, 1502, 385], t: '一周能盖\n好几层', size: 32, lh: 1.6 },
   { r: [222, 778, 590, 823], t: '钢材按时到', size: 32 },

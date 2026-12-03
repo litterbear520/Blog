@@ -1,7 +1,3 @@
-/**
- * Swizzle 自 @docusaurus/theme-classic 的 prism-include-languages：
- * 原样加载 themeConfig.prism.additionalLanguages，然后用 prism-grammar-tweaks.js 细化切分。
- */
 import siteConfig from '@generated/docusaurus.config';
 import refinePrismGrammars from './prism-grammar-tweaks';
 
@@ -15,10 +11,8 @@ export default function prismIncludeLanguages(PrismObject) {
   globalThis.Prism = PrismObject;
   additionalLanguages.forEach((lang) => {
     if (lang === 'php') {
-      // eslint-disable-next-line global-require
       require('prismjs/components/prism-markup-templating.js');
     }
-    // eslint-disable-next-line global-require, import/no-dynamic-require
     require(`prismjs/components/prism-${lang}`);
   });
   refinePrismGrammars(PrismObject);

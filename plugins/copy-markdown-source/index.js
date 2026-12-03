@@ -2,19 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-/**
- * 构建后给每一页生成同名的 .md（页面地址后面加 .md），供“复制 Markdown”按钮和模型读取。
- * 做法照 claude.dev、platform.claude.com、code.claude.com：
- *   - 笔记（docs）、路线（roadmap）、博客文章（blog）三处都生成；
- *   - 交互组件展开成文字，代码一个不丢，转换规则在 ./convert.mjs；
- *   - 每页 HTML 头部加 <link rel="alternate" type="text/markdown">；
- *   - 站点根目录生成 llms.txt，列出所有页面的 .md 地址。
- */
-
-// 链接地址里的空格和括号会让 Markdown 断开，转义掉；中文保留，读起来方便
 const safeUrl = (url) => url.replace(/[ ()<>]/g, (c) => encodeURIComponent(c));
 
-// 构建好的这一页 HTML
 function htmlFileOf(outDir, permalink) {
   const p = decodeURIComponent(permalink).replace(/\/$/, '');
   for (const candidate of [path.join(outDir, p, 'index.html'), path.join(outDir, `${p}.html`)]) {
@@ -23,7 +12,6 @@ function htmlFileOf(outDir, permalink) {
   return null;
 }
 
-// 页面里引用的 /assets/ 文件按“原文件名去掉扩展名”登记：构建产物的文件名是“原名-哈希.扩展名”
 function assetsOf(html) {
   const map = new Map();
   // 构建后的 HTML 经过压缩，属性值可能不带引号（src=/assets/…）
@@ -37,7 +25,6 @@ function assetsOf(html) {
   return map;
 }
 
-// 一个内容插件里的所有页面：[{ source, permalink, title, description, date, frontMatter, instance, sidebarPosition }]
 function pagesOf(plugin, siteDir) {
   const toAbs = (source) => path.join(siteDir, source.replace(/^@site\//, ''));
   if (plugin.name === 'docusaurus-plugin-content-docs') {
@@ -80,7 +67,6 @@ module.exports = function copyMarkdownSourcePlugin(context) {
       const urlOf = (page) => safeUrl(siteUrl + page.permalink.replace(/\/$/, ''));
       const byFile = new Map(pages.map((p) => [p.file, p]));
 
-      // DocCardList 列出的下级页面：同目录的其他页面，加上直接子目录的 index 页
       const childPages = (page) => {
         if (!/^index\.mdx?$/.test(path.basename(page.file))) return [];
         const dir = path.dirname(page.file);
@@ -117,7 +103,6 @@ module.exports = function copyMarkdownSourcePlugin(context) {
             loadModule,
           });
         } catch (error) {
-          // 一篇转换失败不拦部署：这一篇给源文件，构建日志里报出来
           failed.push(`${path.relative(siteDir, page.file)}：${error.message}`);
           md = fs.readFileSync(page.file, 'utf8');
         }
@@ -128,14 +113,12 @@ module.exports = function copyMarkdownSourcePlugin(context) {
         page.mdUrl = `${urlOf(page)}.md`;
         count++;
 
-        // 页面头部声明 .md 版本，抓取工具和浏览器插件靠它找到
         if (htmlFile && !html.includes('type="text/markdown"')) {
           const link = `<link rel="alternate" type="text/markdown" href="${page.mdUrl}">`;
           fs.writeFileSync(htmlFile, html.replace('</head>', `${link}</head>`), 'utf8');
         }
       }
 
-      // llms.txt：按博客、笔记、路线分组列出每一页的 .md
       const lines = [`# ${siteConfig.title}`, '', `> ${siteConfig.tagline}。中文个人技术博客，每一页都有对应的 Markdown 版本，地址是页面地址后面加 .md。`, ''];
       for (const [instance, heading] of Object.entries(SECTIONS)) {
         const list = pages.filter((p) => p.instance === instance && p.mdUrl);

@@ -1,5 +1,3 @@
-// 《Super-agent 设计探索》：同一个任务在 IM 群聊与 GitHub Pull Request 评审之间连续推进。照原图一比一重画；类名见 ./index.js。
-// 左列是渠道胶囊（IM / GitHub），中列是说话人，右列是消息；Super-agent 的消息用蓝底、说话人用蓝字，其余是灰底。
 export default `<svg viewBox="0 0 768 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="super-agent-channels-title super-agent-channels-desc">
   <title id="super-agent-channels-title">同一个任务在 IM 群聊与 GitHub Pull Request 评审之间连续推进</title>
   <desc id="super-agent-channels-desc">这张图说明一个字体设置需求怎样从 IM 群聊里提出，经 Super-agent 提交 Pull Request，再在 GitHub 上由维护者和设计师评审、由 Super-agent 逐条修改，最后回到 IM 告知 Pull Request 已合并。</desc>

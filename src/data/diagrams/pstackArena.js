@@ -1,4 +1,3 @@
-// 《pstack 使用指南》写代码之前先做设计：/arena 让评审组的几个子代理各写一份候选方案，交叉评审后选底稿、嫁接、验证。照原文的流程图重画；类名见 ./index.js。
 export default `<svg viewBox="0 0 768 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pstack-arena-title pstack-arena-desc">
   <title id="pstack-arena-title">/arena 的流程</title>
   <desc id="pstack-arena-desc">这张图说明 /arena 把一个任务交给配置好的评审组，评审组产出 N 份候选方案，交叉评审之后选一个底稿，嫁接其他方案里最好的部分，最后验证。</desc>

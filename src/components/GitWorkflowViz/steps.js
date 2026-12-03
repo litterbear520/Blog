@@ -1,14 +1,3 @@
-/**
- * Git 工作流演示的每一步状态。
- *
- * 三个区域：remote（GitHub）、local（本地 git 仓库）、disk（磁盘上的工作区）。
- * remote / local 各有 main、feature 两个分支槽位，disk 只显示当前检出的分支。
- * 每个提交用一个 id 表示，同一 id 在不同区域出现代表"同一个提交被复制过去了"。
- *
- * highlight：本步新增或变化的节点，格式 "区域.分支.提交id" 或 "区域.分支"（整行标签）。
- * arrows：跨区域传输箭头，从 from 区域的某个提交指向 to 区域的同列提交。
- */
-
 export const COMMITS = {
   init: { label: "Init" },
   update: { label: "update" },
