@@ -320,6 +320,37 @@ html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h5 {
   font-weight: 600;
 }
 
+/* pstack 使用指南：每章有几到二十几条示例提示词，每条是一组 English / 中文 标签页。
+   这里把提示词做成 Academy 那样的素净文本框：去掉仿窗口的三点和顶部留白、自动折行、
+   标签栏压薄、前后留白收紧。只对这份指南生效（<html> 上的类名在空格处断开，
+   所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类） */
+html.docs-doc-id-AI编程\/pstack .theme-code-block::before {
+  content: none;
+}
+
+html.docs-doc-id-AI编程\/pstack .theme-code-block pre {
+  padding-top: 0 !important;
+}
+
+html.docs-doc-id-AI编程\/pstack .theme-code-block code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 3.5rem;
+}
+
+html.docs-doc-id-AI编程\/pstack :is(.theme-doc-markdown) > :is(.theme-code-block, .tabs-container) {
+  margin-block: 1.5rem;
+}
+
+html.docs-doc-id-AI编程\/pstack .tabs-container > .tabs .tabs__item {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+html.docs-doc-id-AI编程\/pstack .tabs-container > .margin-top--md {
+  margin-top: 0.5rem !important;
+}
+
 /* 正文用次级灰，加粗与标题回到主文字色 */
 .markdown strong {
   color: var(--th-text);
