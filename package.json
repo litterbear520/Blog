@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 3003",
-    "prebuild": "npm run test:code-viewer && npm run test:focus-range && npm run test:message-flow && npm run test:diagrams && npm run test:quick-check && npm run test:term && npm run test:prompt-card && npm run test:ci-scope && npm run test:covers && npm run test:plugins && npm run test:data-module",
+    "prebuild": "npm run test:code-viewer && npm run test:focus-range && npm run test:message-flow && npm run test:diagrams && npm run test:quick-check && npm run test:term && npm run test:prompt-card && npm run test:prism-grammar && npm run test:ci-scope && npm run test:covers && npm run test:plugins && npm run test:data-module",
     "build": "docusaurus build",
     "test:code-viewer": "npm run test:code-viewer-unit && npm run test:code-viewer-layout",
     "test:code-viewer-unit": "node --test src/components/ProjectCodeViewer/model.test.mjs src/components/ProjectCodeViewer/actions.test.mjs src/components/ProjectCodeViewer/SymbolsIcon/icons.test.mjs",
@@ -16,6 +16,7 @@
     "test:quick-check": "node --test src/components/QuickCheck/model.test.mjs",
     "test:term": "node --test src/components/Term/placement.test.mjs",
     "test:prompt-card": "node --test src/theme/Tabs/promptText.test.mjs",
+    "test:prism-grammar": "node --test tools/prism-grammar.test.mjs",
     "test:ci-scope": "node --test tools/ci-scope.test.mjs",
     "test:covers": "node --test tools/covers.test.mjs",
     "test:plugins": "node --test tools/plugins.test.mjs tools/copy-markdown.test.mjs",

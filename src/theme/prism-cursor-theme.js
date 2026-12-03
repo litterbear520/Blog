@@ -117,11 +117,11 @@ const theme = {
             languages: ['rust'],
             style: { color: '#EFB080' },
         },
-        // YAML：entity.name.tag.yaml 没有规则，键跟前景色
+        // YAML：键是 entity.name.tag.yaml（青色）；true / false / null 见下面 important 之后那条
         {
             types: ['key', 'atrule'],
             languages: ['yaml', 'yml'],
-            style: { color: FG },
+            style: { color: '#82D2CE' },
         },
         // support.type.primitive.ts（string / number / boolean 类型）
         {
@@ -190,6 +190,12 @@ const theme = {
             languages: ['java'],
             style: { color: '#EFB080' },
         },
+        // keyword.control.flow.python / keyword.control.import.python：斜体（token 由 prism-grammar-tweaks.js 提供）
+        {
+            types: ['control-keyword'],
+            languages: ['python', 'py'],
+            style: { fontStyle: 'italic' },
+        },
         // variable.parameter：斜体、跟正文色；Python 参数黄色
         {
             types: ['parameter'],
@@ -205,14 +211,11 @@ const theme = {
             types: ['type', 'type-annotation'],
             style: { color: '#82D2CE' },
         },
-        // variable.language（this / super）；Python self 是橙色
+        // variable.language（this / super / Python 的 self）；self 作参数时 TextMate 是橙色，
+        // 但 Cursor 开着语义高亮，selfParameter 也是 #cc7c8a，所以 self 一律用这个色
         {
-            types: ['this', 'language-variable'],
+            types: ['this', 'language-variable', 'self'],
             style: { color: '#CC7C8A' },
-        },
-        {
-            types: ['self'],
-            style: { color: '#EFB080' },
         },
         // import { a, b } 里的名字：variable.other.readwrite.alias
         {
@@ -231,6 +234,13 @@ const theme = {
         {
             types: ['italic'],
             style: { fontStyle: 'italic' },
+        },
+        // YAML 的 true / false / null 是 constant.language.*.yaml：跟前景色、不加粗。Prism 给它们加了 important 别名，
+        // 同一类型的样式按定义顺序合并，所以这条要排在 important 的粗体后面
+        {
+            types: ['boolean', 'null', 'important'],
+            languages: ['yaml', 'yml'],
+            style: { color: FG, fontWeight: 'normal' },
         },
         // Markdown
         {
@@ -253,10 +263,11 @@ const theme = {
             languages: ['markdown', 'md'],
             style: { color: '#E394DC' },
         },
+        // markup.quote.markdown
         {
             types: ['blockquote'],
             languages: ['markdown', 'md'],
-            style: { color: '#4FC3F7' },
+            style: { color: '#F0F0F099' },
         },
         {
             types: ['inserted'],
