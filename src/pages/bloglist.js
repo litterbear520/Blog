@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: 'OpenAI 招聘经理的求职建议',
+    date: '2026-12-04',
+    slug: 'openai-hiring-tips',
+    category: 'AI',
+    swatch: 'coral',
+    cover: '/img/blog/cover-openai-hiring-tips.svg',
+  },
+  {
     title: '如何从零构建多 Agent 编排器（下）',
     date: '2026-12-03',
     slug: 'multi-agent-orchestrator-2',
