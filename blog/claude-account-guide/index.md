@@ -33,49 +33,49 @@ import './reading.css';
 
 <ChapterNav title="目录速查" items={[
   {
-    "title": "理解账号风控",
+    "title": "封号原理",
     "description": "了解原文介绍的风控因素、注册环境与日常使用条件。",
-    "href": "#一封号原理平台到底看什么封号"
+    "href": "#封号原理"
   },
   {
-    "title": "准备海外节点",
+    "title": "准备节点",
     "description": "比较自建 VPS 与独享静态 IP，确定固定的海外出口。",
-    "href": "#二准备节点什么样的海外-ip-才不会被秒封"
+    "href": "#准备节点"
   },
   {
-    "title": "配置网络防漏",
+    "title": "网络防漏",
     "description": "配置代理规则、DNS 和断网保护，附可复制的提示词。",
-    "href": "#三网络防漏为什么开着魔法网络还是会暴露国内-ip"
+    "href": "#网络防漏"
   },
   {
-    "title": "注册 Claude 账号",
+    "title": "注册账号",
     "description": "准备浏览器环境与邮箱，按步骤完成注册和身份验证。",
-    "href": "#四注册账号创建一个低风控概率的高权重账号"
+    "href": "#注册账号"
   },
   {
-    "title": "开通首次订阅",
+    "title": "开通订阅",
     "description": "按设备选择订阅方式，准备 Apple ID、礼品卡和手机网络。",
-    "href": "#五开通订阅没有海外银行卡如何安全完成首次订阅"
+    "href": "#开通订阅"
   },
   {
-    "title": "升级订阅档位",
+    "title": "升级顶配",
     "description": "了解升级时机与购买限制，查看联系苹果客服的步骤。",
-    "href": "#六升级顶配解开-72-小时风控顺利升级-max--ultra"
+    "href": "#升级顶配"
   },
   {
-    "title": "清理旧设备环境",
+    "title": "清理电脑",
     "description": "备份并清理旧登录环境，按原文步骤处理设备残留。",
-    "href": "#七清理电脑封过号的电脑怎么避免新号连坐"
+    "href": "#清理电脑"
   },
   {
-    "title": "日常使用 Claude Code",
+    "title": "日常使用",
     "description": "查看账号切换、额度查询、多设备使用和日常注意事项。",
-    "href": "#八日常使用长期高强度跑-claude-code-不翻车"
+    "href": "#日常使用"
   },
   {
-    "title": "申诉与退款",
+    "title": "申诉退款",
     "description": "查看账号申诉、应用商店退款及重新注册的步骤与模板。",
-    "href": "#九申诉退款被封后成功解封退款的实操方案"
+    "href": "#申诉退款"
   }
 ]} />
 
@@ -91,7 +91,7 @@ import './reading.css';
 
 <a id="section-1" />
 
-## 一、封号原理：平台到底看什么封号
+## 封号原理
 
 <a id="section-2" />
 
@@ -135,7 +135,7 @@ import './reading.css';
 
 <a id="section-4" />
 
-## 二、准备节点：什么样的海外 IP 才不会被秒封
+## 准备节点
 
 <a id="section-5" />
 
@@ -195,7 +195,7 @@ import './reading.css';
 
 <a id="section-7" />
 
-## 三、网络防漏：为什么开着魔法网络还是会暴露国内 IP
+## 网络防漏
 
 <a id="section-8" />
 
@@ -323,7 +323,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 <a id="section-10" />
 
-## 四、注册账号：创建一个低风控概率的高权重账号
+## 注册账号
 
 正式建号前先给已有号的朋友提个醒：<strong>如果你手头的付费老号已经在固定环境里稳定用了两三个月以上，千万别乱动原来的环境</strong>，直接跳到第六、七、八章看升级节奏、电脑清理和日常红线就行；但如果你是新开号，或者以前用普通机场随手注册的免费号现在想充钱，千万别在老底子上充，按这一章重新起一个干净新号最稳。
 
@@ -486,7 +486,7 @@ Anthropic 的 KYC 防的是虚假机器号，我群里好几位朋友升完 Max 
 
 <a id="section-14" />
 
-## 五、开通订阅：没有海外银行卡如何安全完成首次订阅
+## 开通订阅
 
 <a id="section-15" />
 
@@ -650,7 +650,7 @@ Codex 会给你一个配置文件和导入办法。导进小火箭、点「使�
 
 <a id="section-19" />
 
-## 六、升级顶配：解开 72 小时风控顺利升级 Max / Ultra
+## 升级顶配
 
 <a id="section-20" />
 
@@ -764,7 +764,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 <a id="section-23" />
 
-## 七、清理电脑：封过号的电脑怎么避免新号连坐
+## 清理电脑
 
 <a id="section-24" />
 
@@ -827,7 +827,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 <a id="section-26" />
 
-## 八、日常使用：长期高强度跑 Claude Code 不翻车
+## 日常使用
 
 完成了以上所有步骤，现在你有了一个 Pro 账号、一台清理过设备 ID/配置好网络的电脑。
 
@@ -966,7 +966,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 <a id="section-31" />
 
-## 九、申诉退款：被封后成功解封退款的实操方案
+## 申诉退款
 
 虽然希望你用不上这部分的内容，但万一哪天不小心操作失误（比如手机忘开魔法网络裸连点了一下），号还是被封了，怎么把号救回来、或者把钱退回来？
 
