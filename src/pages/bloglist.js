@@ -81,6 +81,14 @@ const POSTS = [
     cover: '/img/blog/cover-home-repo-pattern.svg',
   },
   {
+    title: '封了30多个号换来的Claude防封保姆级教程终极版（2026年11月最新）',
+    date: '2026-11-12',
+    slug: 'claude-account-guide',
+    category: '教程',
+    swatch: 'oat',
+    cover: '/img/blog/cover-claude-account-guide.svg',
+  },
+  {
     title: '该用哪个 Claude 模型来构建？Fable、Opus、Sonnet 还是 Haiku',
     date: '2026-11-10',
     slug: 'which-claude-model',

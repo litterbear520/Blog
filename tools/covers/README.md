@@ -88,6 +88,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 | all-code-is-slop | cactus | cover-all-code-is-slop.svg | recipes/all-code-is-slop.js |
 | building-always-on-agents | clay | cover-building-always-on-agents.svg | recipes/building-always-on-agents.js |
 | home-repo-pattern | coral | cover-home-repo-pattern.svg | recipes/home-repo-pattern.js |
+| claude-account-guide | oat | cover-claude-account-guide.svg | recipes/claude-account-guide.js |
 | which-claude-model | plum | cover-which-claude-model.svg | recipes/which-claude-model.js |
 | components-of-agent-memory | heather | cover-components-of-agent-memory.svg，头图 components-of-agent-memory.jpg | recipes/components-of-agent-memory.js |
 | super-agent-design | fig | cover-super-agent-design.svg | recipes/super-agent-design.js |
