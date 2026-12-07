@@ -23,6 +23,14 @@ function convert(source, { file = path.join(ROOT, 'docs/demo/page.mdx'), ...rest
 
 const body = (md) => md.slice(md.indexOf('---\n') + 4).trim();
 
+test('章节导航卡片导出标题和全部跳转链接，不暴露组件标签', async () => {
+  const links = '- [准备环境](#准备环境)\n- [开始使用](#开始使用)';
+  for (const [props, title] of [['', '章节导航'], [' title="目录速查"', '目录速查']]) {
+    const md = body(await convert(`<ChapterNav${props}>\n\n${links}\n\n</ChapterNav>`));
+    assert.equal(md, `**${title}**\n\n- [准备环境](${SITE}/docs/demo/page#准备环境)\n- [开始使用](${SITE}/docs/demo/page#开始使用)`);
+  }
+});
+
 test('开头写标题、描述和原文地址；文章自己的 H1 不重复', async () => {
   const md = await convert('---\ndescription: 一句话\n---\n# 我的标题\n\n正文\n');
   assert.equal(md, `# 我的标题\n\n> 一句话\n\n- 原文：<${SITE}/docs/demo/page>\n\n---\n\n正文\n`);

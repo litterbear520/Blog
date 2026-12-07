@@ -1,9 +1,10 @@
 # 组件
 
-正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / roadmap / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
+正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption`、`ChapterNav` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / roadmap / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
 
 | 组件 | 写法与约定 | 数据 |
 | ---- | ---- | ---- |
+| `ChapterNav` | `<ChapterNav title="目录速查">` 内写紧凑的 Markdown 链接列表（条目之间不留空行）。整张卡片可点击，桌面两列、手机单列；用于文章章节跳转，使用实际标题锚点。标题默认“章节导航”；导出 Markdown 时保留标题和链接列表 | |
 | `Term` | `<Term tip="解释">LOAD_FAST</Term>`：术语悬停或聚焦时弹出解释，弹层 fixed 定位，表格这类滚动容器裁不到 | 坐标计算在 `placement.mjs`，带单测 |
 | `QuickCheck` | `<QuickCheck question options />`：课文里当场判对错的单选，每个选项带解释，可改选，不计分 | 校验在 `model.mjs`，带单测 |
 | `ReadMore` | `<ReadMore title="...">`：折叠卡，标题写成读者会问的问题；传 `id` 后正文可用 `[文字](#id)` 跳过来并自动展开（视频笔记开头的简介块就是 `id="简介"`） | |

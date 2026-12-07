@@ -381,6 +381,7 @@ async function data(ctx, rel) {
 const interactive = (ctx, what) => `（这里是${what}，请在网页上查看：${ctx.pageUrl}）`;
 
 const RENDERERS = {
+  ChapterNav: async (props, inner) => `**${props.title ?? '章节导航'}**\n\n${await inner()}`,
   Tabs: (props, inner) => inner(),
   TabItem: async (props, inner) => `**${props.label ?? props.value}**\n\n${await inner()}`,
   ReadMore: async (props, inner) => `**${textOf(props.title) ?? props.label ?? '展开阅读'}**\n\n${await inner()}`,
