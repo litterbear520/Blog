@@ -79,6 +79,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 
 | 文章 slug | 底色 | 封面文件 | 配方 |
 | ---- | ---- | ---- | ---- |
+| claude-account-guide | sky | cover-claude-account-guide.svg | recipes/claude-account-guide.js |
 | openai-hiring-tips | coral | cover-openai-hiring-tips.svg | recipes/openai-hiring-tips.js |
 | multi-agent-orchestrator-2 | mineral | cover-multi-agent-orchestrator-2.svg，头图 hero-multi-agent-orchestrator-2.jpg | recipes/multi-agent-orchestrator-2.js |
 | ambition-agent-bottleneck | peach | cover-ambition-agent-bottleneck.svg，头图 hero-ambition-agent-bottleneck.jpg | recipes/ambition-agent-bottleneck.js |
@@ -88,7 +89,6 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 | all-code-is-slop | cactus | cover-all-code-is-slop.svg | recipes/all-code-is-slop.js |
 | building-always-on-agents | clay | cover-building-always-on-agents.svg | recipes/building-always-on-agents.js |
 | home-repo-pattern | coral | cover-home-repo-pattern.svg | recipes/home-repo-pattern.js |
-| claude-account-guide | oat | cover-claude-account-guide.svg | recipes/claude-account-guide.js |
 | which-claude-model | plum | cover-which-claude-model.svg | recipes/which-claude-model.js |
 | components-of-agent-memory | heather | cover-components-of-agent-memory.svg，头图 components-of-agent-memory.jpg | recipes/components-of-agent-memory.js |
 | super-agent-design | fig | cover-super-agent-design.svg | recipes/super-agent-design.js |

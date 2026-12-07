@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '封了30多个号换来的Claude防封保姆级教程终极版（2026年11月最新）',
+    date: '2026-11-12',
+    slug: 'claude-account-guide',
+    category: '教程',
+    swatch: 'sky',
+    cover: '/img/blog/cover-claude-account-guide.svg',
+  },
+  {
     title: 'OpenAI 招聘经理的求职建议',
     date: '2026-12-04',
     slug: 'openai-hiring-tips',
@@ -79,14 +87,6 @@ const POSTS = [
     category: 'AI',
     swatch: 'coral',
     cover: '/img/blog/cover-home-repo-pattern.svg',
-  },
-  {
-    title: '封了30多个号换来的Claude防封保姆级教程终极版（2026年11月最新）',
-    date: '2026-11-12',
-    slug: 'claude-account-guide',
-    category: '教程',
-    swatch: 'oat',
-    cover: '/img/blog/cover-claude-account-guide.svg',
   },
   {
     title: '该用哪个 Claude 模型来构建？Fable、Opus、Sonnet 还是 Haiku',
