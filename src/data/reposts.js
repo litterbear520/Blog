@@ -1,4 +1,5 @@
 export default {
+  'claude-account-guide': '转载',
   'openai-hiring-tips': '译文',
   'multi-agent-orchestrator-2': '译文',
   'ambition-agent-bottleneck': '译文',
