@@ -2,13 +2,12 @@
 slug: claude-account-guide
 title: 封了30多个号换来的Claude防封保姆级教程终极版（2026年11月最新）
 date: 2026-11-12
-toc_max_heading_level: 3
+toc_max_heading_level: 2
 ---
 
+import './reading.css';
 
-![](./01-HW7Cj6MbYAAzIjn.png)
-
-{/* truncate */}
+![文章头图](./01-HW7Cj6MbYAAzIjn.png)
 
 11月12日Anthropic史上最严的使用政策与地区风控新规正式生效，这篇文章帮你彻底搞定一件事
 
@@ -18,7 +17,7 @@ toc_max_heading_level: 3
 
 靠这套方案，我手头这 4 个号（3 个 Ultra、1 个 Pro）天天高强度跑 Claude Code，已经稳定用了 4 个多月，硬扛过一波又一波封号潮，到现在一个都没掉：
 
-![](./02-HW7C2YkaEAAWdgT.png)
+![作者四个 Claude 账号的使用情况](./02-HW7C2YkaEAAWdgT.png)
 
 这两天 Fable 5.2 刚上线，加上原本就断档第一的 Opus 5.5 和 Claude Code，不管是写代码做开发、让 Claude 当总导演做 AI 视频，还是写长文、跑个人 Agent，大家都想有个能敞开用的号。
 
@@ -30,17 +29,19 @@ toc_max_heading_level: 3
 
 <strong>其实你甚至不用自己把两万字从头到尾一点点啃完：直接把这篇文章的链接发给你的 Codex，跟它说一句「照着这篇文章带我一步步配好 Claude 防封环境」，让 Codex 当你的私人向导带着你一步步往下做就行。</strong>
 
-目录速查：
+{/* truncate */}
 
-一、封号原理：平台到底看什么封号
-二、准备节点：什么样的海外 IP 才不会被秒封
-三、网络防漏：为什么开着魔法网络还是会暴露国内 IP
-四、注册账号：创建一个低风控概率的高权重账号
-五、开通订阅：没有海外银行卡如何安全完成首次订阅
-六、升级顶配：解开 72 小时风控顺利升级 Max / Ultra
-七、清理电脑：封过号的电脑怎么避免新号连坐
-八、日常使用：长期高强度跑 Claude Code 不翻车
-九、申诉退款：被封后成功解封退款的实操方案
+**目录速查：**
+
+- [一、封号原理：平台到底看什么封号](#一封号原理平台到底看什么封号)
+- [二、准备节点：什么样的海外 IP 才不会被秒封](#二准备节点什么样的海外-ip-才不会被秒封)
+- [三、网络防漏：为什么开着魔法网络还是会暴露国内 IP](#三网络防漏为什么开着魔法网络还是会暴露国内-ip)
+- [四、注册账号：创建一个低风控概率的高权重账号](#四注册账号创建一个低风控概率的高权重账号)
+- [五、开通订阅：没有海外银行卡如何安全完成首次订阅](#五开通订阅没有海外银行卡如何安全完成首次订阅)
+- [六、升级顶配：解开 72 小时风控顺利升级 Max / Ultra](#六升级顶配解开-72-小时风控顺利升级-max--ultra)
+- [七、清理电脑：封过号的电脑怎么避免新号连坐](#七清理电脑封过号的电脑怎么避免新号连坐)
+- [八、日常使用：长期高强度跑 Claude Code 不翻车](#八日常使用长期高强度跑-claude-code-不翻车)
+- [九、申诉退款：被封后成功解封退款的实操方案](#九申诉退款被封后成功解封退款的实操方案)
 
 你可以先按自己手头的情况对号入座，重点看对应章节：
 
@@ -92,7 +93,7 @@ toc_max_heading_level: 3
 
 或者刚出生第二天就在美国和国内 IP 之间反复横跳，平台直接就会给你打上「高危灰产号」的底子，后面充钱不是弹 KYC 就是秒封。
 
-![](./03-HW7C46ca4AAtJI5.jpg)
+![决定账号生死的两个核心权重：原文配图 03](./03-HW7C46ca4AAtJI5.jpg)
 
 所以接下来的第 2 到第 8 章，咱们就围绕<strong>「把新号出生权重养到最干净」</strong>和<strong>「日常网络哪怕闪退也绝不漏国内 IP」</strong>这两件事，一步步把环境搭稳。
 
@@ -122,7 +123,7 @@ toc_max_heading_level: 3
 
 另外提前说一下：有些静态住宅 Socks5 因为是海外本地宽带、没做回国线路优化，国内直连可能会卡顿甚至连不上；遇到这种情况别急，到了第三章咱们用「高速节点做跳板 + 静态 IP 做最终落地」的<strong>链式代理（模式 B）</strong>，一下就能解决。
 
-![](./04-HW7C94AakAAwn_o.jpg)
+![海外节点选择：原文配图 04](./04-HW7C94AakAAwn_o.jpg)
 
 <a id="section-6" />
 
@@ -154,7 +155,7 @@ toc_max_heading_level: 3
 
 这取决于你平时的科学上网节点干不干净，分两种情况看：
 
-![](./05-HW7C_3AaEAAz_sq.jpg)
+![购买与使用的两条原则：三端同国锁死 + 静态固定：原文配图 05](./05-HW7C_3AaEAAz_sq.jpg)
 
 <a id="section-7" />
 
@@ -166,7 +167,9 @@ toc_max_heading_level: 3
 
 很多人平时开着科学上网软件用得好好的突然被封，最常见的原因就三个：
 
-<strong>第一，只给 </strong>[<strong>claude.ai</strong>](https://claude.ai)<strong> 和 </strong>[<strong>anthropic.com</strong>](https://anthropic.com)<strong> 配了代理规则。</strong>但 Claude 客户端遥测和错误报告会调第三方服务（如 Datadog 等），那些域名不在你的代理规则里，直接走了国内直连，一眼暴露你在国内。
+<strong>第一，只给 </strong>[<strong>claude.ai</strong>](https://claude.ai)<strong> 和 </strong>[<strong>anthropic.com</strong>](https://anthropic.com)<strong> 配了代理规则。</strong>
+
+但 Claude 客户端遥测和错误报告会调第三方服务（如 Datadog 等），那些域名不在你的代理规则里，直接走了国内直连，一眼暴露你在国内。
 
 <strong>第二，没开虚拟网卡模式（TUN），或者代理软件半路闪断。</strong>终端命令行默认不吃系统 HTTP 代理；而且一旦海外节点掉线或 Clash 崩溃退出，流量自动回落成本地直连（DIRECT），直接拿中国 IP 连了上去。
 
@@ -180,11 +183,11 @@ toc_max_heading_level: 3
 
 也不是不行，不过一旦开了纯全局，电脑上用飞书、微信传文件、刷国内网页会慢得想砸电脑，用不了半天你可能忍不住关掉，哪天忘了切回来的那一秒，号就交代了。
 
-所以最稳的办法是<strong>反过来配</strong>：拉取国内域名和国内 IP 段白名单（ [https://github.com/Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 的 direct 和 cncidr），先在规则最前面加一道 <strong>GEOSITE,geolocation-!cn</strong> 把混在白名单里的海外统计域名（如 googletagmanager 等）拦进海外出口，做到：
+所以最稳的办法是<strong>反过来配</strong>：拉取国内域名和国内 IP 段白名单（ [https://github.com/Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 的 direct 和 cncidr），先在规则最前面加一道 <strong>`GEOSITE,geolocation-!cn`</strong> 把混在白名单里的海外统计域名（如 googletagmanager 等）拦进海外出口，做到：
 
 <strong>只有纯国内白名单流量走直连，其余非中国流量与国外 DNS 解析 100% 锁死在海外出口，并把最后的直连兜底（DIRECT）彻底焊死。</strong>
 
-![](./06-HW7DBucaMAAWfLj.jpg)
+![终极防漏方案：虚拟网卡接管 + 国内白名单 + 断网防火墙：原文配图 06](./06-HW7DBucaMAAWfLj.jpg)
 
 为什么这套「国内白名单以外全走海外」的分流逻辑是绝对稳的呢？
 
@@ -196,7 +199,9 @@ toc_max_heading_level: 3
 
 你不需要手动去改复杂的配置文件，直接把下面这段完整的防漏配置 Prompt 整段复制发给你的 Codex（不需要装任何插件）：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="给 Codex 的完整网络配置提示词"
 帮我把这台电脑的代理配成「国内直连、其余全走海外、断了也不漏」
 
 你直接在我这台电脑上动手。我用的是什么代理客户端你自己查（Clash Verge、Mihomo Party、Surge、sing-box 都有可能），按它的方式实现下面的要求。做不到的项别硬做，告诉我「没做」和原因。
@@ -258,6 +263,8 @@ toc_max_heading_level: 3
 最后按 1~11 项把实测验收结果、一键还原命令（sudo sh "<备份目录>/restore.sh"）和解除断网开关命令（sudo sh "/Library/Application Support/clash-guard/off.sh"）列给我，并确认这时客户端开着、系统代理和 DNS 设置正常，桌面上的「断网急救.txt」跟最终的路径和名字一致。
 ```
 
+</div>
+
 发给 Codex 后，它会按顺序自动帮你跑完下面三步：
 
 <strong>第一步，先做只读体检并向你确认 3 件事：</strong>先扫描你电脑上的代理客户端和可用节点，问你选模式 A（直接出口）还是模式 B（跳板 + 静态住宅落地），你点头同意后才开始动手：
@@ -266,11 +273,11 @@ toc_max_heading_level: 3
 
 <strong>第三步，自动跑完 3 项极端断网演练与 11 项防漏实测验收：</strong>自动模拟「海外节点挂掉、虚拟网卡关闭、退出客户端」三种极端场景，实测系统防火墙能不能死死拦住外网流量，最后把 11 项验收结果列给你确认：
 
-![](./07-HW7DDwPbQAAtq_N.jpg)
+![终极防漏方案：虚拟网卡接管 + 国内白名单 + 断网防火墙：原文配图 07](./07-HW7DDwPbQAAtq_N.jpg)
 
 如果以后想一键还原到配之前的样子，或者 Clash 没开时想先临时恢复上网，随时在终端跑这两条命令就行（<strong>断网时也能跑，完全不依赖 AI</strong>）：
 
-```text
+```bash title="恢复网络的终端命令"
 # 一键完整还原到配置前的状态
 sudo sh ~/clash-guard-backup/备份时间/restore.sh
 
@@ -294,7 +301,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 装好登录之后，点击左上角蓝色的「新建环境」按钮，按下面 6 步把环境参数一步步配齐：
 
-<strong>4.1.1 第一步：配好「基础设置」与「代理信息」</strong>
+#### 4.1.1 第一步：配好「基础设置」与「代理信息」
 
 <strong>名称：</strong>填「Claude 账号」（多号可标序号 Claude-1、Claude-2）。
 
@@ -302,7 +309,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 <strong>代理信息（按你手头的情况二选一）：</strong>
 
-<strong>4.1.2 第二步：往下滑到「指纹配置」上半区，锁死 WebRTC、时区、地理位置与语言</strong>
+#### 4.1.2 第二步：往下滑到「指纹配置」上半区，锁死 WebRTC、时区、地理位置与语言
 
 <strong>WebRTC：</strong>如果上一步单独绑了海外 Socks5 代理，这里选「代理 UDP」或「禁用」均可；如果上一步选了 <strong>noproxy</strong> 走本机分流规则，这里<strong>务必选「禁用」</strong>，彻底阻断网页通过国内 STUN 节点探测本地宽带 IP。
 
@@ -310,9 +317,9 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 <strong>分辨率与字体：</strong>分辨率选「预定义 -&gt; 基于 User-Agent」，字体保持「默认」。
 
-![](./08-HW7DF5DaIAAyRub.jpg)
+![在 AdsPower 指纹浏览器里配出 100% 真实度环境：原文配图 08](./08-HW7DF5DaIAAyRub.jpg)
 
-<strong>4.1.3 第三步（最关键！）：滑到「指纹配置」下半区，关掉画布/音频假噪音、开启真实硬件参数</strong>
+#### 4.1.3 第三步（最关键！）：滑到「指纹配置」下半区，关掉画布/音频假噪音、开启真实硬件参数
 
 <strong>很多人用了指纹浏览器还是疯狂弹 Cloudflare 验证码甚至被秒封，就是因为误把所有硬件噪音全打开了。</strong>
 
@@ -326,7 +333,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 配合上面关掉假噪音，待会儿跑 BrowserScan 检测就能拿到 <strong>100% 浏览器指纹真实度</strong>。
 
-<strong>4.1.4 第四步：滑到底部「高级设置」，开启端口扫描保护并锁死固定指纹</strong>
+#### 4.1.4 第四步：滑到底部「高级设置」，开启端口扫描保护并锁死固定指纹
 
 <strong>端口扫描保护：</strong>选「启用」，防止网页通过本地端口探测你电脑上开着的其他代理软件或开发服务。
 
@@ -334,7 +341,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 <strong>随机指纹：</strong>底部「随机指纹」开关务必保持<strong>「关闭」</strong>（灰色状态）！一旦打开每次启动都会换一套新指纹，等于每次登录都在换新电脑；关掉之后点最底下的蓝色「确定」按钮保存环境。
 
-![](./09-HW7DIOhakAAKkrp.jpg)
+![在 AdsPower 指纹浏览器里配出 100% 真实度环境：原文配图 09](./09-HW7DIOhakAAKkrp.jpg)
 
 为了方便你在新建 AdsPower 环境时逐项核对不出错，我把上面全部配置项整理成了下面这张完整对照表，照着勾选就行：
 
@@ -357,7 +364,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 | 数据同步 / 浏览器设置（高级设置） | 全部选 跟随全局设置 | 自动保存账号 Cookie 与登录态 |
 | 随机指纹（高级设置） | 保持「关闭」 | 锁死固定设备环境，防止每次重开窗口变成新电脑 |
 
-<strong>4.1.5 第五步：点击「启动」打开环境，先核对 AdsPower 启动检测页</strong>
+#### 4.1.5 第五步：点击「启动」打开环境，先核对 AdsPower 启动检测页
 
 点列表右侧的「启动」按钮打开环境窗口，AdsPower 会自动打开蓝白配色的环境自检页。
 
@@ -369,13 +376,13 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 <strong>底下「指纹信息」</strong>里的操作系统（<strong>Mac OS</strong> / <strong>Windows</strong>）和语言（<strong>en-US</strong>）是不是完全对齐。
 
-<strong>4.1.6 第六步：点开 BrowserScan 做 30 秒终极验身，确认「指纹真实度 100%」</strong>
+#### 4.1.6 第六步：点开 BrowserScan 做 30 秒终极验身，确认「指纹真实度 100%」
 
 在启动页中间直接点一下 <strong>BrowserScan</strong> 图标（或新开标签页访问 [https://www.browserscan.net](https://www.browserscan.net/) ），等它扫描几秒钟。
 
 只要严格照着第三步关掉了画布和音频假噪音，你会看到底下进度条直接拉满显示绿色的<strong>「浏览器指纹真实度：100%」</strong>，并且 IP 时区、地理位置、语言全部对齐，代理服务器与机器人检测全部显示「否」，也没有任何 DNS 泄露：
 
-![](./10-HW7DKvxa8AI-9lH.jpg)
+![在 AdsPower 指纹浏览器里配出 100% 真实度环境：原文配图 10](./10-HW7DKvxa8AI-9lH.jpg)
 
 看到「浏览器指纹真实度：100%」，这个满分安全屋就正式搭好了！
 
@@ -403,7 +410,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 而且 Anthropic 在验证邮件里放了会在打开瞬间读取 IP 的邮件跟踪器（[<strong>Sendgrid.com</strong>](https://Sendgrid.com)、[<strong>mail.anthropic.com</strong>](https://mail.anthropic.com)），Proton 会自动把它拦掉（见下图顶部提示「已屏蔽 1 个跟踪器」），配合 AdsPower 全程走代理就是双重保险：
 
-![](./11-HW7DRlHawAAx6f5.jpg)
+![准备海外邮箱：优先用现成的 Gmail / Outlook，没有就注册 Proton：原文配图 11](./11-HW7DRlHawAAx6f5.jpg)
 
 <a id="section-13" />
 
@@ -427,7 +434,7 @@ sudo sh "/Library/Application Support/clash-guard/off.sh"
 
 正常人不会注册完第一分钟就掏一两百美金（这完全不符合正常用户行为），所以进首页后先别急着点 Upgrade，<strong>直接在免费版里随便聊几轮</strong>：
 
-![](./12-HW7DUjWbwAAxLMg.jpg)
+![手填邮箱注册 Claude 与遇到 KYC 实名认证怎么处理：原文配图 12](./12-HW7DUjWbwAAxLMg.jpg)
 
 <strong>聊完这几轮，顺带把大家常遇到的「KYC 实名认证问题」交代清楚：</strong>
 
@@ -439,7 +446,7 @@ Anthropic 的 KYC 防的是虚假机器号，我群里好几位朋友升完 Max 
 
 万一真没过，再走第九章申诉与苹果退款。
 
-![](./13-HW7DWv7bMAAodoh.jpg)
+![手填邮箱注册 Claude 与遇到 KYC 实名认证怎么处理：原文配图 13](./13-HW7DWv7bMAAodoh.jpg)
 
 <a id="section-14" />
 
@@ -459,7 +466,9 @@ Anthropic 的 KYC 防的是虚假机器号，我群里好几位朋友升完 Max 
 
 <strong>方案二（没有苹果设备的一劳永逸解法）：花 650 元左右淘一台二手 iPhone Xs 当专用订阅机。</strong>
 
-如果你平时主力用安卓、手头没有 iPhone 或 iPad，有个一劳永逸的办法：直接去二手平台（如转转）花 650 元左右淘一台成色普通的二手 <strong>iPhone Xs</strong> 专门用来搞海外 AI 订阅。Claude iOS 端最低要求 iOS 18 系统，而能升 iOS 18 最便宜的机型就是 iPhone Xs，比找人代充安全划算太多：
+如果你平时主力用安卓、手头没有 iPhone 或 iPad，有个一劳永逸的办法：直接去二手平台（如转转）花 650 元左右淘一台成色普通的二手 <strong>iPhone Xs</strong> 专门用来搞海外 AI 订阅。
+
+Claude iOS 端最低要求 iOS 18 系统，而能升 iOS 18 最便宜的机型就是 iPhone Xs，比找人代充安全划算太多：
 
 <strong>方案三（如果还是用安卓手机，怎么安全走 Google Play 订阅？）：拔掉国内 SIM 卡 + 只用来订阅、日常绝不在安卓端使用。</strong>
 
@@ -477,7 +486,7 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 
 虽然高阶档位走手机应用商店内购要多交一点渠道抽成，但它能换来三大实打实的好处：<strong>免去网页直刷海外卡弹 KYC 的高风险、苹果/谷歌收银台隔离绝不向 Anthropic 暴露真实账单地址、且万一被封还能走应用商店申请退回当月订阅费：</strong>
 
-![](./14-HW7DaHbbUAA0Dma.jpg)
+![为什么不建议网页绑卡，更推荐走手机应用商店内购？：原文配图 14](./14-HW7DaHbbUAA0Dma.jpg)
 
 安卓 Google Play 按上面 4 条要求操作即可；下面 5.2～5.4 重点把大家用得最多、连国内双币信用卡都不用绑的「美区 App Store + 支付宝买礼品卡」全流程一步步拆解清楚。
 
@@ -491,11 +500,15 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 
 <strong>第一，手机选不出「无（None）」时先在网页端注册：</strong>如果手机上付款方式怎么都选不出「无（None）」，直接用电脑的 AdsPower 指纹浏览器打开 [https://account.apple.com](https://account.apple.com/) 注册，再去手机 App Store 随便点下载一个免费软件，弹出补全账单信息时就能选 None 免绑卡过了。
 
-<strong>第二，账单地址务必填「美国免税州」（如俄勒冈 Oregon、阿拉斯加 Alaska、特拉华 Delaware）！</strong>如果你随便填了加州或纽约地址，苹果内购时会额外加收 8%～10% 的州税，充一张 20 美元礼品卡订 20 刀的 Pro 实际要扣 21 块多，余额直接不够用！（苹果账单地址在哪个州，跟你的代理 IP 在哪个州甚至哪个国家毫无关系，完全不用对齐。）
+<strong>第二，账单地址务必填「美国免税州」（如俄勒冈 Oregon、阿拉斯加 Alaska、特拉华 Delaware）！</strong>如果你随便填了加州或纽约地址，苹果内购时会额外加收 8%～10% 的州税，充一张 20 美元礼品卡订 20 刀的 Pro 实际要扣 21 块多，余额直接不够用！
+
+（苹果账单地址在哪个州，跟你的代理 IP 在哪个州甚至哪个国家毫无关系，完全不用对齐。）
 
 直接把下面这段话复制发给 AI，让它当场给你生成一套免税州账单信息：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="账单信息提示词"
 请帮我随机生成一套真实格式的美国俄勒冈州（Oregon，免税州）住宅账单地址，用于填写美区 Apple ID 付款资料，包含以下字段（英文填写，不要使用已被滥用的转运仓地址）：
 1. Street Address（街道门牌号，普通住宅街道格式）
 2. City（城市，如 Portland / Eugene / Salem / Beaverton）
@@ -503,6 +516,8 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 4. ZIP Code（与所选城市严格对应的 5 位邮编，如 97201 等）
 5. Phone Number（对应俄勒冈州区号 503 或 971 的 10 位美国电话号码格式）
 ```
+
+</div>
 
 如果你是买现成的美区 Apple ID，建议买贵一点的，<strong>到手第一时间把认证手机号、密码和安全问题全改成你自己的。</strong>
 
@@ -512,7 +527,7 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 
 如果你以前某个 Claude 号被封了，当时付款用的那个美区 Apple ID 绝对不能再拿去订新的 Claude 号。付款时要么直接报错提示已关联旧号，要么新号很快被连坐秒封，开新号必须连美区 Apple ID 一起换新！
 
-![](./15-HW7Dd8rbEAA3eTp.jpg)
+![准备免税州美区 Apple ID 与防连坐铁律：原文配图 15](./15-HW7Dd8rbEAA3eTp.jpg)
 
 <a id="section-17" />
 
@@ -532,7 +547,7 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 1. 支付宝偶尔缺货时去 SEAGM（ [https://www.seagm.com](https://www.seagm.com/) ）买「iTunes 礼品卡 (美国)」或「Apple 礼品卡 (美国)」，看清选美国区（别买成土耳其区）：
 2. 选好面额后直接用支付宝人民币付款，取卡密时输的是你的 SEAGM 登录密码：
 
-![](./16-HW7Df9cbMAAvF5I.jpg)
+![正规渠道买美区礼品卡（支付宝 Pockyshop / SEAGM）：原文配图 16](./16-HW7Df9cbMAAvF5I.jpg)
 
 <strong>买卡小贴士：</strong>这两个正规渠道买的人多，有时候刚好 20 美元那一档会显示灰色的「售罄」。
 
@@ -554,7 +569,9 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 
 直接把下面这段话发给 Codex：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="给 Codex 的 Shadowrocket 配置提示词"
 帮我写一份 iPhone 小火箭（Shadowrocket）的配置文件，逻辑就一句话：国内走国内，剩下的必须走国外。
 
 1. 国内域名和国内 IP 直连，名单用 https://github.com/Loyalsoldier/surge-rules 的 direct.txt 和 cncidr.txt。
@@ -565,15 +582,17 @@ Claude 三个订阅档位的官网价与手机应用商店内购价：
 6. 写完告诉我怎么导进小火箭，再告诉我怎么自己验三件事：百度是不是直连、 https://ipinfo.io 显示的是不是我的出口、把节点停掉之后 https://claude.ai 是不是直接打不开。
 ```
 
+</div>
+
 Codex 会给你一个配置文件和导入办法。导进小火箭、点「使用配置」之后，按下面三步走完首次订阅：
 
-<strong>5.4.1 第一步：开小火箭验一下手机出口 IP</strong>
+#### 5.4.1 第一步：开小火箭验一下手机出口 IP
 
 首页的「全局路由」保持默认的「配置」别动，打开连接开关。
 
 连上之后先验两下：手机浏览器打开百度，秒开说明国内直连没问题；再打开 [https://ipinfo.io](https://ipinfo.io/) 看一眼，确认显示的 IP 跟你在电脑 AdsPower 指纹浏览器里注册时是同一个出口：
 
-<strong>5.4.2 第二步：下载 Claude App 并用 6 位验证码登录</strong>
+#### 5.4.2 第二步：下载 Claude App 并用 6 位验证码登录
 
 确认手机 IP 没问题后，在 iPhone 的 App Store 退出国内号，登录美区 Apple ID 下载 Claude App，填邮箱点登录。
 
@@ -581,7 +600,7 @@ Codex 会给你一个配置文件和导入办法。导进小火箭、点「使�
 
 <strong>千万注意：验证码下面那行小字 Sign in here instead 绝对不要点！</strong>一点就变成在电脑上登录了，手机那边就登不上了：
 
-<strong>5.4.3 第三步：先充 20 刀礼品卡，首订月付 Pro</strong>
+#### 5.4.3 第三步：先充 20 刀礼品卡，首订月付 Pro
 
 记住苹果路线最关键的防风控规矩：<strong>新号到手当天，千万别直接充一两百刀礼品卡马上订 Max 或 Ultra！</strong>
 
@@ -609,7 +628,7 @@ Codex 会给你一个配置文件和导入办法。导进小火箭、点「使�
 
 余额充够后，去 App Store 的「管理订阅 -&gt; 查看所有方案」里点升级，看清选月付 125 美元的 Max 或 249.99 美元的 Ultra，同样别点成年付的 214.99 美元。
 
-![](./17-HW7DjEDaoAIS34r.jpg)
+![什么时候从 Pro 升顶配？怎么避开扣款未到账卡单？：原文配图 17](./17-HW7DjEDaoAIS34r.jpg)
 
 <strong>常见小状况：苹果弹窗提示扣款成功，但回到 Claude App 一看怎么还是 Pro？</strong>
 
@@ -627,7 +646,7 @@ Codex 会给你一个配置文件和导入办法。导进小火箭、点「使�
 
 现在有两套办法可以解开，你看自己手头美区苹果号的情况来选：
 
-<strong>6.2.1 方案一：手机系统 iCloud 切美区号直接提交审核（限自用可控号）</strong>
+#### 6.2.1 方案一：手机系统 iCloud 切美区号直接提交审核（限自用可控号）
 
 很多人不知道：你点风控弹窗上的「继续」交上去的审核，苹果认的是这台手机<strong>系统设置里登着的 iCloud 账号</strong>，不是 App Store 里登的那个美区号。
 
@@ -639,19 +658,23 @@ Codex 会给你一个配置文件和导入办法。导进小火箭、点「使�
 
 <strong>第二步，回 App 点购买并在弹窗上点「继续」→「开始」：</strong>登好 iCloud 后回 Claude App 重新点升级购买，等风控弹窗出来后，依次点「继续」→「开始」进入申诉页：
 
-![](./18-HW7DlHkbkAAGmTl.jpg)
+![遇到「无法完成购买」风控拦截怎么办：原文配图 18](./18-HW7DlHkbkAAGmTl.jpg)
 
 <strong>第三步，粘贴英文申诉说明提交：</strong>在输入框里直接把下面这段英文复制填进去提交就行：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="提交给苹果的英文申诉说明"
 I tried to purchase Claude membership but got restricted by system risk control. This is my personal long-term used account, all operations and payments are made by myself, no account sharing, fraud or abuse. I believe this may be an automated error.
 ```
+
+</div>
 
 因为这时候系统认到的是登着本机 <strong>iCloud</strong>、绑了真实安全手机的号主本人在申请，解除风控反而比直接找网页客服更好过。
 
 但我必须把风险说清楚！！！ 敢往 <strong>iCloud</strong> 里登，前提是这个美区账号是你自己一手注册、或者所有安全资料（绑定手机号、安全问题、邮箱）已经 100% 改成你自己的，完全干净可控！如果是刚买来、底子不清楚的号，<strong>千万别往系统 iCloud 里登</strong>，以免遇到锁机风险。
 
-<strong>6.2.2 方案二：在 AdsPower 找苹果网页在线客服人工解封</strong>
+#### 6.2.2 方案二：在 AdsPower 找苹果网页在线客服人工解封
 
 如果你不想在手机 iCloud 登美区号，那就走最稳妥的电脑网页客服路线（注意此时手机弹窗上的「继续」千万别点，否则审核的是你手机日常号的 iCloud）。
 
@@ -660,11 +683,13 @@ I tried to purchase Claude membership but got restricted by system risk control.
 1. 依次点 <strong>App Store -&gt; 左上角 Subscriptions &amp; Purchases（别点成右边的礼品卡） -&gt; Unable to purchase -&gt; 左下角 Get more help -&gt; Live Chat</strong> 进入在线客服文字聊天。
 2. 打开 [https://account.apple.com](https://account.apple.com/) 登录你的美区 Apple ID，<strong>滑到最底下点 Support PIN 生成一个临时验证码发给客服。</strong>
 
-![](./19-HW7DpIEacAARfxs.png)
+![遇到「无法完成购买」风控拦截怎么办：原文配图 19](./19-HW7DpIEacAARfxs.png)
 
 我把电脑网页端找苹果在线客服的操作路径、第一句破冰话术，以及最后最关键的一句「逼单确认话术」整合成了下面这个复制框，连上客服直接复制发送就行：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="苹果在线客服沟通步骤与话术"
 【电脑网页找苹果在线客服破 72 小时风控：路径 + 两步沟通英文话术】
 
 第一步（路径）：
@@ -678,6 +703,8 @@ Hi! I've been a loyal Apple user for many years and always watch every Apple Eve
 第三步（当客服回复已提交审查、让你等 72 小时后，先别关窗口，复制追问这一句逼他给肯定答复）：
 Thank you so much for your help! Just to confirm: so I understand that after waiting 72 hours (without trying to click purchase in between), I will definitely be able to complete this subscription purchase, right?
 ```
+
+</div>
 
 <strong>逼客服给你一个肯定答复，多磨这一下成功率会高很多。</strong>
 
@@ -721,7 +748,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 至于大家常问的「桌面客户端和 VS Code 插件能不能用？」，只要把本机残留清干净、加上前面第三章已经配好的虚拟网卡防漏，<strong>桌面客户端、VS Code 插件和 CLI 命令行的安全性完全一样</strong>，习惯用哪个就用哪个。
 
-![](./20-HW7DtIrbcAASIY4.jpg)
+![为什么换了新号还会被连坐？：原文配图 20](./20-HW7DtIrbcAASIY4.jpg)
 
 <a id="section-25" />
 
@@ -731,7 +758,9 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 把下面这段话复制发给你的 Agent ：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="给 Agent 的电脑清理提示词"
 请读取 https://github.com/suyuan2022/suyuan-skill/blob/main/claude-cleanup/SKILL.md ，严格按里面的步骤帮我清理这台电脑的 Claude 环境：
 1. 先做只读审计，列出将要处理的目录与文件，并把 ~/.claude 和 ~/.claude.json 完整备份到带时间戳的备份目录。
 2. 帮我把系统时区改为台北（Asia/Taipei）或新加坡（Asia/Singapore）；如果我是 Windows 系统，请提醒并协助我关掉系统设置里的「自动设置时区」。
@@ -739,6 +768,8 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 4. 顺带帮我检查开局上下文是否有冗余占用。
 5. 准备好后先列出操作清单，等我输入 CONFIRM 再正式执行。
 ```
+
+</div>
 
 它会自动帮你把三件事办妥：
 
@@ -752,7 +783,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 动手前先把 ~/.claude 和 ~/.claude.json 完整备份，你的会话记录、Skills、Hooks、设置全在保护名单里不动；可再生的缓存日志自动清，轮换本地设备 ID、退出 CLI 登录、重置桌面端只挪进带时间戳的废纸篓目录，<strong>最后列出完整清单，等你在终端亲手输入 CONFIRM 才开始动：</strong>
 
-![](./21-HW7DvlMaoAAD9jL.jpg)
+![用 Claude-cleanup 全自动清理与改时区：原文配图 21](./21-HW7DvlMaoAAD9jL.jpg)
 
 做清理这一步，务必用 Codex 或未登录的普通终端去跑，<strong>绝对不要让正在登录运行的 Claude Code 清理它自己！</strong>
 
@@ -776,11 +807,11 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 现在 Fable 5.2 额度消耗快，而且有些人为了求稳不敢直接冲百刀以上的高阶订阅，干脆手里开两三个 20 刀的 Pro 号轮换着用。
 
-<strong>千万别自己去搭什么反代号池！</strong>在同一台电脑上切多个号，最安全、官方原生支持的做法就是<strong>改用 claude setup-token 拿长效 Token 来切换登录。</strong>
+<strong>千万别自己去搭什么反代号池！</strong>在同一台电脑上切多个号，最安全、官方原生支持的做法就是<strong>改用 `claude setup-token` 拿长效 Token 来切换登录。</strong>
 
-<strong>8.2.1 第一步：在各账号对应的 AdsPower 窗口领出 setup-token</strong>
+#### 8.2.1 第一步：在各账号对应的 AdsPower 窗口领出 setup-token
 
-<strong>1. 在终端运行命令获取授权链接：</strong>打开终端运行 <strong>claude setup-token</strong>，终端会弹出一串专属的网页授权链接：
+<strong>1. 在终端运行命令获取授权链接：</strong>打开终端运行 <strong>`claude setup-token`</strong>，终端会弹出一串专属的网页授权链接：
 
 <strong>2. 复制到对应账号的 AdsPower 窗口点授权：</strong>把这串授权链接复制到对应那个 Claude 账号的 AdsPower 环境窗口里打开，点击 <strong>Authorize</strong> 授权：
 
@@ -788,15 +819,15 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 你手头有几个号，就分别去各自对应的 AdsPower 环境窗口里领出几串 <strong>sk-ant-oat01-</strong> 存好：
 
-![](./22-HW7D7YbakAAXIi_.jpg)
+![问题一：单机多号怎么安全切换与查额度？：原文配图 22](./22-HW7D7YbakAAXIi_.jpg)
 
-<strong>8.2.2 第二步：把 Token 写进 ~/.claude/settings.json 并用 CC Switch 切换</strong>
+#### 8.2.2 第二步：把 Token 写进 `~/.claude/settings.json` 并用 CC Switch 切换
 
 这里有一个我自己踩出来的关键细节：因为 setup-token 只有调模型的纯推理权限，没有读取账号资料的权限，如果你只填一个 Token，在终端里切 1m 长上下文模型时，客户端会因为读不到你的订阅档位，直接本地拦截报错 Opus with 1M context is not available for your account。
 
-所以在 ~/.claude/settings.json 的 env 里填 Token 时，<strong>记得顺手把订阅档位的两行标识也一起补上</strong>（如果你是 Pro 号就把 max 改成 pro）：
+所以在 `~/.claude/settings.json` 的 env 里填 Token 时，<strong>记得顺手把订阅档位的两行标识也一起补上</strong>（如果你是 Pro 号就把 max 改成 pro）：
 
-```text
+```json title="settings.json 配置示例"
 {
   "_ACCOUNT_1": "sk-ant-oat01-第一个号的Token...",
   "_ACCOUNT_2": "sk-ant-oat01-第二个号的Token...",
@@ -810,7 +841,9 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 嫌麻烦的话，直接把下面这段话连同你的 Token 发给 Codex，让它帮你安全写好：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="给 Codex 的账号切换配置提示词"
 请帮我修改 ~/.claude/settings.json（修改前先备份原文件，保留我原有的其他配置项）：
 1. 在 JSON 最外层（注意必须在 env 对象外面，防止被导出为子进程环境变量）添加我的多个账号 Token 备忘字段："_ACCOUNT_1"、"_ACCOUNT_2"。
 2. 在 "env" 对象内写入当前生效的 "CLAUDE_CODE_OAUTH_TOKEN"（设为第 1 个号的 Token），并补齐订阅档位标识：
@@ -819,31 +852,33 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 3. 写完后校验 JSON 语法是否正确，并提醒我重开终端窗口生效。
 ```
 
+</div>
+
 平时一个号额度用完了，怎么切另一个号最省事？看你习惯选一种就行，两种都是纯直连官方，不叫反代：
 
-<strong>办法一：直接改 settings.json（最原生）。</strong>像上面那样把备用 Token 放在最外层 <strong>\_ACCOUNT\_1</strong>、<strong>\_ACCOUNT\_2</strong> 当备忘（<strong>切记放在 env 外面，防止备用号被导出成子进程环境变量</strong>），平时哪个号额度跑满了，直接把它的 <strong>sk-ant-oat01-</strong> 复制替换到 <strong>CLAUDE\_CODE\_OAUTH\_TOKEN</strong> 上就行。
+<strong>办法一：直接改 `settings.json`（最原生）。</strong>像上面那样把备用 Token 放在最外层 <strong>`_ACCOUNT_1`</strong>、<strong>`_ACCOUNT_2`</strong> 当备忘（<strong>切记放在 env 外面，防止备用号被导出成子进程环境变量</strong>），平时哪个号额度跑满了，直接把它的 <strong>sk-ant-oat01-</strong> 复制替换到 <strong>`CLAUDE_CODE_OAUTH_TOKEN`</strong> 上就行。
 
 <strong>办法二：用开源可视化工具 CC Switch 点一下切（最省事）。</strong>如果你觉得手动复制粘贴麻烦，可以装一个 CC Switch（ [https://github.com/farion1231/cc-switch](https://github.com/farion1231/cc-switch) ）：
 
-在里面建几个 Claude Official 官方配置档，每个档填不同账号的 setup-token，哪个号用完了点一下旁边的「启用」，本质上就是帮你改写本地的 settings.json，同样是纯直连官方、不改任何请求：
+在里面建几个 Claude Official 官方配置档，每个档填不同账号的 setup-token，哪个号用完了点一下旁边的「启用」，本质上就是帮你改写本地的 `settings.json`，同样是纯直连官方、不改任何请求：
 
 切号时只注意两个小细节：
 
 <strong>细节一：改完配置必须重开终端。</strong>已经开着的旧会话只在启动那一刻读一次配置，改完后必须关掉当前终端、重开一个 Claude Code 会话才会走新 Token。
 
-<strong>细节二：/status 里显示的老邮箱不用管。</strong>切完后敲 /status 显示的可能还是之前缓存的老邮箱，不用理会，实际发请求已经走新 Token 了。
+<strong>细节二：`/status` 里显示的老邮箱不用管。</strong>切完后敲 `/status` 显示的可能还是之前缓存的老邮箱，不用理会，实际发请求已经走新 Token 了。
 
 但千万记住：<strong>绝对不要用 CPA（CLIProxyAPI）或者 EasyCLIProxyAPI 这类工具来切号！</strong>
 
 我扒过它的源码，它本质上是在你本地起了一个反代服务，把请求拦截下来重新伪造请求头、补签名和模仿 TLS 握手，只要客户端一升级、伪装特征对不上，很可能触发风控封号。
 
-<strong>8.2.3 第三步：在 AdsPower 网页端秒查实时额度与免费重置</strong>
+#### 8.2.3 第三步：在 AdsPower 网页端秒查实时额度与免费重置
 
-因为 setup-token 只有调模型的推理权限，没有读取账号信息的权限（user:profile），所以用它登录时，不管你在终端里敲 /usage，还是去装市面上那些调官方接口的菜单栏额度小工具（如 claude-meter、Quotum 或 CC Switch 自带查额度），全都会报错 403 查不到。
+因为 setup-token 只有调模型的推理权限，没有读取账号信息的权限（`user:profile`），所以用它登录时，不管你在终端里敲 `/usage`，还是去装市面上那些调官方接口的菜单栏额度小工具（如 claude-meter、Quotum 或 CC Switch 自带查额度），全都会报错 403 查不到。
 
-<strong>最稳、最准的查额度办法就在手边：</strong>因为 setup-token 和网页端实时共用同一个账号的额度池，而你那几个号的 AdsPower 环境窗口平时本来就一直挂着登录状态，想看哪个号还剩多少额度，<strong>直接切到对应的 AdsPower 窗口看一眼 </strong>[<strong>https://claude.ai/settings/usage</strong>](https://claude.ai/settings/usage)<strong> 就行</strong>，一秒看清，还不会发任何多余的探测请求。
+<strong>最稳、最准的查额度办法就在手边：</strong>因为 setup-token 和网页端实时共用同一个账号的额度池，而你那几个号的 AdsPower 环境窗口平时本来就一直挂着登录状态，想看哪个号还剩多少额度，<strong>直接切到对应的 AdsPower 窗口看一眼 </strong>[<strong>https://claude.ai/settings`/usage`</strong>](https://claude.ai/settings/usage)<strong> 就行</strong>，一秒看清，还不会发任何多余的探测请求。
 
-![](./23-HW7D_HkaQAAsIvB.jpg)
+![问题一：单机多号怎么安全切换与查额度？：原文配图 23](./23-HW7D_HkaQAAsIvB.jpg)
 
 <a id="section-28" />
 
@@ -869,7 +904,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 当时放了个 Pro 号上去测了一周居然没事，我还兴冲冲发帖说自建中转站成了；结果等我把那个号一升上顶配，哪怕只是几个人小范围用，没过两天直接就被 Anthropic 封死了，连绑定的那个美区 Apple ID 都一起折了进去。
 
-![](./24-HW7EBgnbIAA80_b.png)
+![问题三：个人订阅号能不能接第三方工具或共享给团队？：原文配图 24](./24-HW7EBgnbIAA80_b.png)
 
 为什么把请求格式伪装得一模一样还是必死？
 
@@ -901,7 +936,7 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 记住，这两步的顺序不要搞反了：<strong>必须先去 Anthropic 申诉，彻底救不回来了，最后再去苹果/谷歌退钱！</strong>
 
-![](./25-HW7EESSaQAAp85k.jpg)
+![九、申诉退款：被封后成功解封退款的实操方案：原文配图 25](./25-HW7EESSaQAAp85k.jpg)
 
 <a id="section-32" />
 
@@ -927,7 +962,9 @@ Thank you so much for your help! Just to confirm: so I understand that after wai
 
 我把去除了 AI 公文味、已经帮好几位读者申诉成功的英文模板放在下面，你在AdsPower 指纹浏览器里填申诉表时，把括号里的细节改成自己的情况再微调两句就能直接用：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="向 Anthropic 申诉的英文模板"
 【向 Anthropic 官方申诉解封英文模板（在对应账号的AdsPower 环境窗口内提交）】
 
 Hi Anthropic Support Team,
@@ -941,6 +978,8 @@ This account is strictly used by myself for regular software development and per
 It is really heartbreaking to get locked out right after paying for my subscription and moving my daily workflow over to Claude. Could a human reviewer please take a look at my account logs and help reinstate my account? Thank you so much for your time!
 ```
 
+</div>
+
 <a id="section-33" />
 
 ### 9.2 第二步：申诉无望后，找苹果申请退回当月订阅费
@@ -951,7 +990,7 @@ It is really heartbreaking to get locked out right after paying for my subscript
 
 如果等了几天 Anthropic 明确拒了申诉，咱们走苹果内购的优势就体现出来了（网页绑卡被封现在是一分不退的）：
 
-<strong>9.2.1 第一阶段：先在网页端自助申请退款（reportaproblem.apple.com）</strong>
+#### 9.2.1 第一阶段：先在网页端自助申请退款（reportaproblem.apple.com）
 
 苹果美区服务条款里虽然写着「所有交易均为最终交易」，但专门留了自助退款入口。<strong>虽然苹果审核没法保证 100% 必退，但全新美区 Apple ID 第一次申请退款，机器审核通过率其实很高，有很大概率能直接把当月的 20 刀、125 刀或 250 刀订阅费原路退回礼品卡余额。</strong>
 
@@ -963,7 +1002,7 @@ It is really heartbreaking to get locked out right after paying for my subscript
 
 <strong>第三步，勾选当月刚扣款的 Claude 订阅提交：</strong>在下面的订单列表里勾上当月刚扣款的 Claude 订阅（20 / 125 / 249.99 美元），点击提交。提交后等 24 到 48 小时看审核结果，通过后钱会自动退回你的苹果礼品卡余额。
 
-<strong>9.2.2 第二阶段：若网页机器审核被拒，找苹果人工客服二次复议</strong>
+#### 9.2.2 第二阶段：若网页机器审核被拒，找苹果人工客服二次复议
 
 万一你在 [https://reportaproblem.apple.com](https://reportaproblem.apple.com/) 网页上提交后被系统机器自动审核拒了（显示 Not eligible for a refund），也别轻易放弃！
 
@@ -975,11 +1014,13 @@ It is really heartbreaking to get locked out right after paying for my subscript
 
 <strong>第三步，发送英文复议话术请客服人工升级处理：</strong>接通人工客服后，把下面的英文复议话术连同你的 Support PIN 一起发过去。
 
-![](./26-HW7EHcgacAAb5Fz.jpg)
+![第二步：申诉无望后，找苹果申请退回当月订阅费：原文配图 26](./26-HW7EHcgacAAb5Fz.jpg)
 
 把向苹果申请退款的自助步骤和人工客服复议英文话术也整理在下面，万一走到这一步，直接复制去申请：
 
-```text
+<div className="claude-account-prompt">
+
+```text title="向苹果申请退款的步骤与话术"
 【被封且官方申诉被拒后：找苹果申请退回当月订阅费完整步骤 & 话术】
 
 第一步（网页自助申请退款，新号首次申请通过率较高）：
@@ -995,6 +1036,8 @@ It is really heartbreaking to get locked out right after paying for my subscript
 Hi Apple Support, I recently subscribed to the Claude app ($[填入20 / 125 / 249.99]) through the App Store, but right after the payment went through, the app locked my account due to an automated false flag on their side and I haven't been able to use the service I paid for at all. I submitted an automated refund request on https://reportaproblem.apple.com, but it was auto-declined by the system. Since I paid a large amount and couldn't even use the subscription normally, could you please help me escalate this for a manual refund back to my Apple Account balance? My Support PIN is: [填入PIN码]. Thank you so much!
 ```
 
+</div>
+
 要是退完款之后，你这个美区 Apple ID 没被封，里面还剩下一两百刀没用完的礼品卡余额，也完全不会浪费，你可以直接拿这个余额去 App Store 里订 ChatGPT Plus/Pro、Grok 或者 X 会员。
 
 <a id="section-34" />
@@ -1005,7 +1048,7 @@ Hi Apple Support, I recently subscribed to the Claude app ($[填入20 / 125 / 24
 
 答案是：<strong>被封后重开，本质上就是把自己当成一个「从未用过 Claude 的新用户」重走一遍流程，除了原本干净的静态 IP 可以不换，其余跟旧号绑定的身份痕迹必须全部换新：</strong>
 
-<strong>第一，电脑残留与设备 ID 必须清：</strong>让 Codex 跑一遍第七章的 claude-cleanup 重置本机设备 ID、清掉旧登录态；而且新号登上去后<strong>绝对不要敲 claude --resume 恢复旧会话</strong>，直接开全新会话接着干。
+<strong>第一，电脑残留与设备 ID 必须清：</strong>让 Codex 跑一遍第七章的 claude-cleanup 重置本机设备 ID、清掉旧登录态；而且新号登上去后<strong>绝对不要敲 `claude --resume` 恢复旧会话</strong>，直接开全新会话接着干。
 
 <strong>第二，AdsPower 环境窗口与邮箱必须换新：</strong>在 AdsPower 指纹浏览器里删掉旧窗口，重新建一个全新的指纹窗口，换一个全新的 Proton 邮箱去注册。
 
@@ -1025,19 +1068,17 @@ Hi Apple Support, I recently subscribed to the Claude app ($[填入20 / 125 / 24
 
 洗电脑残留和改台北时区？让 Agent 自己去读我开源的 claude-cleanup Skill，自动备份、自动清理。
 
-甚至连改 settings.json 切号、给苹果和 Anthropic 写英文申诉信，全都可以让 AI 替你干的。
+甚至连改 `settings.json` 切号、给苹果和 Anthropic 写英文申诉信，全都可以让 AI 替你干的。
 
 <strong>防封这件事，值得你花半个小时照着这篇把环境、防漏墙和苹果内购闭环彻底焊死一次，但绝对不值得你以后每天都为它提心吊胆。</strong>
 
 很多人之所以一听到封号就焦虑，甚至号一没心态就崩了，往往不是因为心疼那点订阅费，毕竟走了美区 App Store 内购，真出意外大概率还能找苹果退回来。
 
-把账号焦虑彻底翻篇，把省下来的心力留给真正有复利的事：<strong>去打磨你的 CLAUDE.md，去写你自己的 Skill，去把手里的 Fable 5.2 和 Claude Code 真正变成替你干活的超级 Agent 团队。</strong>
+把账号焦虑彻底翻篇，把省下来的心力留给真正有复利的事：<strong>去打磨你的 `CLAUDE.md`，去写你自己的 Skill，去把手里的 Fable 5.2 和 Claude Code 真正变成替你干活的超级 Agent 团队。</strong>
 
 我是夙愿学长，我不喜欢跟风，只分享亲自实操过、真正对生活和工作有帮助的 AI 实战经验，欢迎关注～
 
 ➡️[https://x.com/suyuan1711](https://x.com/suyuan1711)
-
-
 
 ---
 

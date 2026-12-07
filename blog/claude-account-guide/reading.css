@@ -1,0 +1,12 @@
+.claude-account-prompt {
+  margin-block: 2rem;
+}
+
+.claude-account-prompt .theme-code-block {
+  margin: 0;
+}
+
+.claude-account-prompt .prism-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
