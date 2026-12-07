@@ -24,10 +24,13 @@ function convert(source, { file = path.join(ROOT, 'docs/demo/page.mdx'), ...rest
 const body = (md) => md.slice(md.indexOf('---\n') + 4).trim();
 
 test('章节导航卡片导出标题和全部跳转链接，不暴露组件标签', async () => {
-  const links = '- [准备环境](#准备环境)\n- [开始使用](#开始使用)';
+  const items = JSON.stringify([
+    {title: '准备环境', href: '#准备环境', description: '先检查网络与设备。'},
+    {title: '开始使用', href: '#开始使用'},
+  ]);
   for (const [props, title] of [['', '章节导航'], [' title="目录速查"', '目录速查']]) {
-    const md = body(await convert(`<ChapterNav${props}>\n\n${links}\n\n</ChapterNav>`));
-    assert.equal(md, `**${title}**\n\n- [准备环境](${SITE}/docs/demo/page#准备环境)\n- [开始使用](${SITE}/docs/demo/page#开始使用)`);
+    const md = body(await convert(`<ChapterNav${props} items={${items}} />`));
+    assert.equal(md, `**${title}**\n\n- [准备环境](${SITE}/docs/demo/page#准备环境)：先检查网络与设备。\n- [开始使用](${SITE}/docs/demo/page#开始使用)`);
   }
 });
 

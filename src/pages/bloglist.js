@@ -9,7 +9,7 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
-    title: '封了30多个号换来的Claude防封保姆级教程终极版（2026年11月最新）',
+    title: '从零稳定使用claude',
     date: '2026-11-12',
     slug: 'claude-account-guide',
     category: '教程',
