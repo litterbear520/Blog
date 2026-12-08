@@ -52,7 +52,7 @@ argument-hint: "[文章 slug]"
 5. **登记。** `src/pages/bloglist.js` 的 POSTS 对应条目加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`；`tools/covers/README.md` 封面清单加一行（slug、底色、文件、配方）。重做封面时这两处已有登记，底色没换就不用动。
    完成标准：`npm run test:covers` 通过（它核对 SVG 是不是配方渲出来的那张、尺寸规则、三处登记是否一致）；新文章的 `git status` 恰好出现配方、SVG、bloglist.js、README 四处改动（加了母题则多一处 `lib/motifs.js`，这时要 `npm run cover -- --all` 重渲，测试会指出哪几张变了），重做封面只有配方和 SVG。
 
-最后向用户报告：隐喻一句话、用的构图、底色。预览图在这台机器上用户打不开：把 `<slug>-card.png` 和 `sheet.png` 用 `scp` 放到 Windows 桌面（`ssh windows`，`C:/Users/Administrator/Desktop`），报告里写文件名。
+最后向用户报告：隐喻一句话、用的构图、底色。预览图在这台机器上用户打不开：把 `<slug>-card.png` 和 `sheet.png` 用 `scp` 放到 Windows 文档里的 html 文件夹（`ssh windows`，`C:/Users/Administrator/Documents/html`），报告里写文件名。
 
 ## 环境提示
 
