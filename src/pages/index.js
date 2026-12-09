@@ -5,6 +5,10 @@ import wallpaper from '@site/static/img/city.webp';
 import wallpaper1280 from '@site/static/img/city-1280.webp';
 import wallpaper1920 from '@site/static/img/city-1920.webp';
 import portraitWallpaper from '@site/static/img/city-portrait.webp';
+import wallpaperAvif from '@site/static/img/city.avif';
+import wallpaper1280Avif from '@site/static/img/city-1280.avif';
+import wallpaper1920Avif from '@site/static/img/city-1920.avif';
+import portraitWallpaperAvif from '@site/static/img/city-portrait.avif';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -158,8 +162,18 @@ function HomepageHeader() {
       <picture>
         <source
           media="(max-width: 600px) and (max-aspect-ratio: 2/3)"
+          srcSet={portraitWallpaperAvif}
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 600px) and (max-aspect-ratio: 2/3)"
           srcSet={portraitWallpaper}
           type="image/webp"
+        />
+        <source
+          srcSet={`${wallpaper1280Avif} 1280w, ${wallpaper1920Avif} 1920w, ${wallpaperAvif} 2560w`}
+          sizes="max(100vw, 177.7vh)"
+          type="image/avif"
         />
         <img
           className={styles.wallpaper}
