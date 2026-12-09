@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '语音代理架构：级联、延迟与流水线',
+    date: '2026-12-09',
+    slug: 'voice-agents-primer',
+    category: 'AI',
+    swatch: 'heather',
+    cover: '/img/blog/cover-voice-agents-primer.svg',
+  },
+  {
     title: '从零稳定使用claude',
     date: '2026-11-12',
     slug: 'claude-account-guide',

@@ -79,6 +79,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 
 | 文章 slug | 底色 | 封面文件 | 配方 |
 | ---- | ---- | ---- | ---- |
+| voice-agents-primer | heather | cover-voice-agents-primer.svg | recipes/voice-agents-primer.js |
 | claude-account-guide | sky | cover-claude-account-guide.svg | recipes/claude-account-guide.js |
 | openai-hiring-tips | coral | cover-openai-hiring-tips.svg | recipes/openai-hiring-tips.js |
 | multi-agent-orchestrator-2 | mineral | cover-multi-agent-orchestrator-2.svg，头图 hero-multi-agent-orchestrator-2.jpg | recipes/multi-agent-orchestrator-2.js |
