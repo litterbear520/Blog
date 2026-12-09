@@ -57,6 +57,13 @@ jobs:
       - name: Write revision marker
         run: printf '{"revision":"%s"}' "$GITHUB_SHA" > build/walkthrough-revision.json
 
+      # Pages 的 ETag 由文件修改时间和大小组成，每次构建修改时间都变，回访的人连没变的字体和脚本也要重下。
+      # 文件名带内容哈希的文件，名字相同内容就相同，修改时间固定下来，ETag 就跨部署不变
+      - name: Pin modification time of content-hashed files
+        run: |
+          find build/assets -type f -exec touch -d @1767225600 {} +
+          find build/fonts -type f -name '*-????????????????.woff2' -exec touch -d @1767225600 {} +
+
       - name: Verify real walkthrough pages on desktop and mobile
         if: steps.scope.outputs.browser != 'false'
         run: |
