@@ -1,4 +1,4 @@
-window.SPEC = { src: 'src/voice-agents-primer/fig01.png', items: [
+window.SPEC = { src: 'src/voice-agents-primer/fig01-clean.png', items: [
   { r: [12, 22, 185, 178], t: '实时\n语音代理\n流水线', size: 40, weight: 900, lh: 1.25 },
   { r: [12, 198, 135, 260], t: '一个边听、边想、\n边说的流式循环，\n一气呵成。', size: 12.5, lh: 1.45 },
   { r: [560, 36, 665, 55], t: '[ 用户音频 ]', size: 13, weight: 600 },

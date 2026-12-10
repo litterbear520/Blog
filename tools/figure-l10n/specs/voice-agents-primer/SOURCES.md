@@ -10,8 +10,9 @@
 ## 出图
 
 ```bash
+uv run --with pillow --with numpy python specs/voice-agents-primer/clean.py   # 生成 src/voice-agents-primer/figNN-clean.png
 ./rmac voice-agents-primer/fig01
 ./rmac voice-agents-primer/fig02
 ```
 
-成品转成 WebP（质量 90）。图里的日文竖排短句、印章和“凡例”是装饰，保留原像素。
+成品转成 WebP（质量 90）。原图里的红日、日文竖排短句（连同 fig01 里它下面的印章）和 fig01 左下角的浮世绘海浪由 `clean.py` 换成纸纹，规格的 `src` 指向清理后的 `-clean.png`。其余印章和“凡例”保留原像素。

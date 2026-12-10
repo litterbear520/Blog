@@ -1,4 +1,4 @@
-window.SPEC = { src: 'src/voice-agents-primer/fig02.png', items: [
+window.SPEC = { src: 'src/voice-agents-primer/fig02-clean.png', items: [
   { r: [30, 35, 760, 135], t: '语音代理流水线', size: 100, weight: 900 },
   { r: [34, 145, 365, 208], t: '从你说完话，\n到听见回应的第一个声音。', size: 22, lh: 1.35 },
   { r: [750, 234, 935, 258], t: '循环继续', size: 18, weight: 600, anchor: 'middle' },
