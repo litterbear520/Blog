@@ -14,15 +14,15 @@ import trailerPoster from './trailer-poster.jpg';
 
 ![我如何用 Claude Code 构建应用：陶土色底上写着标题，右边是一座雪山，一条虚线小路从山脚通到山顶](/img/blog/hero-claude-code-build-apps.jpg)
 
-**TL;DR：要有雄心。挑一个你觉得对 Claude 来说太大的任务，把整件事都交给它。接着给 Claude 一种自己验证工作的方式，比如让它把应用跑起来亲自试一遍。当 Claude 卡住时，问清楚它缺了什么、把缺口补上，这样下一次没有你介入，它也能走得更远。**
+**要点：要有雄心。挑一件你觉得 Claude 做不下来的大活，整件交给它。再让 Claude 有办法自己检验成果，比如让它把应用跑起来亲自试玩。Claude 卡住时，问问它缺了什么，把缺的补上，下次不用你插手，它也能走得更远。**
 
-我刚用 Claude Code 做了一款圣诞单板滑雪游戏，叫 [Shred The Halls](https://claude.ai/artifact/ACwVjAUcdEe4EzqNKdE4YD)。我想借这个机会，带你完整走一遍我用 Claude 构建应用的一种做法，希望能给你一些启发。
+我刚用 Claude Code 做了一款圣诞单板滑雪游戏，叫 [Shred The Halls](https://claude.ai/artifact/ACwVjAUcdEe4EzqNKdE4YD)。想借这个机会，带你看看我用 Claude 做应用的一种方式，希望其中有些建议对你有用。
 
 {/* truncate */}
 
 <VideoFigure src={trailer} poster={trailerPoster} width={1280} height={544} label="Shred The Halls 的预告片：戴圣诞帽的 Clawd 踩着单板从雪山顶滑下，飞跃火车、穿过冰洞、甩开雪崩，最后滑进极光下的村庄。" />
 
-在游戏里，你会扮演 Claude Code 的吉祥物 Clawd，从阳光明媚的山顶一路滑下，飞跃行驶中的火车，沿着滑杆滑过冰洞，最后降落在极光笼罩的村庄里——这一切都在一个浏览器标签页里完成。
+在游戏里，你会扮演 Claude Code 的吉祥物 Clawd，从阳光明媚的山顶一路滑下，飞跃行驶中的火车，沿着滑杆滑过冰洞，最后落进极光下的村庄——这一切都在一个浏览器标签页里完成。
 
 ![Claude Code 桌面应用的截图：左边是做游戏的提示词和 Claude 的进度回复，右边的 Browser 面板里正在运行游戏，Clawd 正穿过一个圣诞花环](./clawdcopter.webp)
 
@@ -30,17 +30,17 @@ import trailerPoster from './trailer-poster.jpg';
 
 对我来说，这款游戏最酷的地方在于，Claude 自己给自己加上了玩游戏的能力。这是我[验证](/blog/claude-code-verification)闭环的一部分。
 
-为了写这篇文章，它从山顶滑下来 36 次，总共只花了大约 10 秒，结果发现四个滑手里有两个只要一直按住上方向键就能赢下比赛。平时这种问题得我自己玩出来，然后再专门发一条消息让它修。
+为了这篇文章，它从山上滑了 36 趟，一共只花了大约 10 秒，还发现四个滑手里有两个只要一直按住上方向键就能赢下比赛。平时这种问题得我自己玩出来，然后再给 Claude 发第二条消息。
 
-如果一个 <Term tip="会话：一次对话从开始到结束的整段记录">session</Term> 每五分钟就要你发一条提示词，你同时只能跑两三个；如果一天只需要管两三次，你就能同时跑几十个。所以每当我不得不亲自介入时，我都会问自己：“Claude 当时缺了什么？”然后尽量在下一次提前补给它。
+如果一个 <Term tip="会话：一次对话从开始到结束的整段记录">session</Term> 每五分钟就要你发一条提示词，你同时只能跑两三个；如果一天只需要管两三次，你就能同时跑几十个。所以每当我不得不亲自介入时，我都会问自己：“Claude 当时缺了什么？”然后尽量在下一次把它补上。
 
-下面是我总结的 10 条建议，涵盖终端和桌面应用，也涵盖本地和云端。我会用这个业余项目做例子，因为里面的所有细节我都可以公开分享。我们团队里每个人的工作流都略有不同，有用的部分尽管拿去。
+下面是我总结的 10 条建议，涵盖终端和桌面应用，也涵盖本地和云端。我会用这个业余项目做例子，因为里面的所有细节我都可以公开分享。我们团队里每个人的做法都略有不同，觉得有用的尽管拿去。
 
-## 1. 要有雄心，直接要求把整个应用做出来
+## 1. 要有雄心，把整个应用一次交给它
 
-大多数人向 Claude 提出的要求，只用到了它实际能力的一小部分。
+大多数人向 Claude 要的，只是它实际能做到的一小部分。
 
-我之前写过一篇文章，讲用 Agent 时应该[更有雄心](/blog/ambition-agent-bottleneck)。以前模型还比较弱的时候，我们摸索出把活拆成小块的做法，这个习惯一直留到了现在。Shred The Halls 有四个滑手、三种模式和三公里雪道，但与其为了做出这些来来回回聊 50 次，我一开始就会直接发这样一段话：
+我之前写过一篇文章，讲用 Agent 时应该[更有雄心](/blog/ambition-agent-bottleneck)。模型还弱的时候，我们学会了把活拆成小块，这个习惯一直没改过来。Shred The Halls 有四个滑手、三种模式和三公里雪道，但我不会为此来回聊上 50 次，而是一开始就发这样一段话：
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -55,7 +55,7 @@ Keep in mind that I need this to have an incredibly high bar for detail and qual
 <TabItem value="zh" label="中文">
 
 ```text
-帮我做一款 3D 圣诞单板滑雪游戏，让我扮演 Clawd 滑雪。从阳光明媚的山顶出发，终点是极光下的村庄。刻滑要有速度感，大跳台要让人感觉飞得很高很远。游戏必须能在手机上玩。你自己试玩一下，再帮我剪一段预告片。
+帮我做一款 3D 圣诞单板滑雪游戏，让我扮演 Clawd 滑雪。从阳光明媚的山顶出发，终点是极光下的村庄。刻滑要有速度感，大跳要感觉跳得特别高。游戏必须能在手机上玩。你自己试玩一下，再帮我剪一段预告片。
 
 注意，我对这款游戏的细节和品质要求极高。我希望音效和配乐都非常出彩。
 ```
@@ -65,7 +65,7 @@ Keep in mind that I need this to have an incredibly high bar for detail and qual
 
 注意，里面一个字都没提框架或物理引擎。
 
-这段提示词只描述了玩起来的体感，而体感是由许许多多小决定拼出来的。当你从最大的跳台飞出去时，游戏速度会放慢到大约一半，镜头拉远，音乐也会变闷。只要你把最看重的方向告诉 Claude，它自己就能做出这类决定。在有 10 年历史的代码库里，这套办法同样管用：
+这段提示词只描述了玩起来是什么感觉，而感觉是由许许多多小决定堆出来的。比如从最大的跳台飞出去时，游戏会放慢到大约一半的速度，镜头拉远，音乐也变闷。只要你告诉 Claude 你最在意什么，这类决定它自己就能做。在有 10 年历史的代码库里，这套办法同样管用：
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -84,11 +84,11 @@ Checkout feels slow on cheap Android phones. Find out why and get it under two s
 </TabItem>
 </Tabs>
 
-我很喜欢在提示词里要一段录屏，因为这样会倒逼 Claude 亲自把应用用起来，才能录到画面。
+我喜欢在提示词里要一段录屏：要录屏，Claude 就得亲自把应用用起来。
 
 比如 Shred The Halls 的预告片，用的就是游戏真正的物理引擎和渲染器。所以不真的飞跃一次火车，就拍不出飞跃火车的镜头。
 
-另外，不妨把要求提得比你以为能做到的再高一点。做 Shred The Halls 的时候，我告诉 Claude，等它做完之后，我希望它把游戏再提升 5–10 倍。面对那些你觉得已经不错、但还能做到极佳的东西，都可以这样试试：
+另外，不妨把要求提得比你以为能做到的再高一点。做 Shred The Halls 的时候，我告诉 Claude，等它做完之后，我希望它把游戏再做得好上 5 到 10 倍。拿一个你觉得已经不错、但还能更好的东西试试：
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -107,19 +107,19 @@ this page is fast, but I think there's a 10x speedup we've missed. Go find it. D
 </TabItem>
 </Tabs>
 
-开头那段话还写不出来？那就让 Claude 围绕这个想法采访你，再把你的回答整理下来。那些你一时答不上来的问题，恰恰最值得在它动手写代码之前先想清楚。
+开头那段话还写不出来？那就让 Claude 围绕你想做的东西采访你，再把你的回答整理下来。那些你一时答不上来的问题，恰恰最值得在它动手之前先想清楚。
 
-*注：真正出色的游戏离不开用心的设计——包括角色、世界观和关卡设计，如果你想让玩家愿意反复玩，更是如此。本文的思路和这一点并不冲突，具体取决于你愿意在前期投入多少时间来打磨最终效果。*
+*注：真正好玩的游戏需要用心打磨角色、世界观和关卡，想让人玩了还想再玩，更是如此。本文的做法和这一点并不冲突，区别只在于你愿意在前期花多少时间，换来更好的结果。*
 
-## 2. 只跟一个 Claude 对话，让它去调度其他 Claude
+## 2. 只和一个 Claude 对话，让它指挥其他 Claude
 
-要做更复杂的项目时，可以把它放进一个 [Claude project](https://code.claude.com/docs/en/claude-projects) 里。<Term tip="项目：Claude 的 Projects 功能，你和一个协调者长期对话，由它把活分派给多个 thread">project</Term> 本质上就是你和一位协调者的长期对话。协调者会把具体任务分派给不同的 <Term tip="线程：project 里由协调者派出的独立工作线，每条都是完整的 Claude Code session">thread</Term>，每条 thread 都是一个完整的 Claude Code session，默认运行在独立的云端机器上。协调者会阅读它们的汇报，同时随时待命回应你。
+要做更复杂的项目时，可以把它放进一个 [Claude project](https://code.claude.com/docs/en/claude-projects) 里。<Term tip="项目：Claude 的 Projects 功能，你和一个协调者长期对话，由它把活分派给多个 thread">project</Term> 本质上就是你和一位协调者的长期对话。协调者会把具体任务分派给不同的 <Term tip="线程：project 里由协调者派出的独立工作线，每条都是完整的 Claude Code session">thread</Term>，每条 thread 都是一个完整的 Claude Code session，默认运行在独立的云端机器上。协调者读它们交回的汇报，同时随时可以回应你。
 
-这样一来，你的工作方式可以稍微随意一点。举个例子，你可以先玩几把游戏，记下发现的问题（比如雪崩卡顿、极光太暗），再想好要怎么改（比如要不要加一个<Term tip="ghost：赛车、滑雪这类游戏里重放你自己某一趟成绩的影子，可以和它同场比赛">幽灵滑手</Term>，让你和自己赛跑），全塞进一条提示词里发出去。过一会儿你又发现烟花掉帧，协调者自己会判断该把这条消息转给哪条 thread。
+这样一来，你就可以随性一点。举个例子，你可以先玩几把游戏，记下发现的问题（比如雪崩卡顿、极光太暗），再想好要怎么改（比如要不要加一个<Term tip="ghost：赛车、滑雪这类游戏里重放你自己某一趟成绩的影子，可以和它同场比赛">幽灵滑手</Term>，让你和自己赛跑），全塞进一条提示词里发出去。过一会儿你又发现烟花掉帧，协调者自己会判断该把这条消息转给哪条 thread。
 
-![Claude 桌面应用里名为 Shred The Halls 的 project：中间是一条消息被拆成四个 thread，右边的 Threads 面板按待审查、等你回复、进行中列出它们](./project-threads.webp)
+![Claude 桌面应用里名为 Shred The Halls 的 project：中间是一条消息被拆成四条 thread，右边的 Threads 面板按待审查、等你回复、进行中列出它们](./project-threads.webp)
 
-<FigCaption>一条消息拆成了四个 thread，后续补充的反馈也自动发给了保留着对应上下文的那条 thread。</FigCaption>
+<FigCaption>一条消息变成了四条 thread，后来补的那句话交给了已经有相关上下文的那条 thread。</FigCaption>
 
 通过 project 的指令，你可以明确规定 Claude 什么时候才需要打断你：
 
@@ -162,9 +162,9 @@ If you want to change the save format, or merge, ask me first and say what you'd
 
 你的应用可能需要预置了数据的数据库、测试账号，以及能直接跳转到各种冷门状态的链接。在开发下一个功能之前，先让 Claude 把这些基础设施搭好，以后所有 session 都能受益。在桌面端，Claude 可以在 Browser 面板里验证自己的改动；在终端里，试试 `/verify`。
 
-要把启动应用的方法固定下来，可以[创建一个叫 verify 的 skill](/blog/claude-code-verification)，把它放进 `.claude/skills/` 目录。拿这款游戏来说，里面写的就是怎样启动游戏、选一个滑手，然后直接跳到 Santa's Leap。Claude 知道在提交改动前先调用这个 verify <Term tip="技能：写好的一套操作说明和脚本，Claude 需要时会按它执行">skill</Term>。
+要把启动应用的方法固定下来，可以创建一个叫 [verify](/blog/claude-code-verification) 的 <Term tip="技能：写好的一套操作说明和脚本，Claude 需要时会按它执行">skill</Term>，把它放进 `.claude/skills/` 目录。拿这款游戏来说，里面写的就是怎样启动游戏、选一个滑手，然后直接跳到 Santa's Leap。Claude 知道提交改动前要先跑一遍这个 verify skill。
 
-一旦 Claude 能够量化测量某件事，你就可以直接给它定一个目标：
+一旦 Claude 能衡量某件事，你就可以给它定目标：
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -191,9 +191,9 @@ If you want to change the save format, or merge, ask me first and say what you'd
 
 ## 4. 在 artifact 里做决定
 
-一份计划书不会告诉我，相机应该跟在 Clawd 身后 3.4 米还是七米。但我踩上雪板滑五秒钟就能知道答案。
+光看计划，我判断不了相机该跟在 Clawd 身后 3.4 米还是 7 米；上板滑五秒钟就知道了。
 
-所以每当遇到关乎品味的选择，就让 Claude 做一个 [artifact](https://code.claude.com/docs/en/artifacts)——也就是 Claude 从终端或桌面端发布到私有链接上的可交互页面。
+所以每当碰到品味上的取舍，就让 Claude 做一个 [artifact](https://code.claude.com/docs/en/artifacts)——也就是 Claude 从终端或桌面端发布到私有链接上的可交互页面。
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -212,13 +212,13 @@ Make an artifact with three cameras for Aurora Woods. Add sliders for anything y
 </TabItem>
 </Tabs>
 
-有些 artifact 可以长期保留，让你在开发过程中由 Claude 自动更新；另一些则是一次性的，专门用来快速拍板，用完即弃。
+有的 artifact 可以长期留着，边开发边让 Claude 自动更新；有的只是临时做一下，帮你快速拍板，用完就扔。
 
 ![一个名为 Camera options 的 artifact：标题问 Which camera feels right?，并排是 Chase、Wide、Close 三种相机视角，下面是距离、高度、视场角三个滑块和 Copy as prompt 按钮](./camera-artifact.webp)
 
-<FigCaption>为了做单一决定而造的一次性工具。画面里是游戏的三台相机在同一趟滑行同一瞬间的视角。</FigCaption>
+<FigCaption>只为一个决定做的一次性工具。图里是游戏的三台相机，拍的是同一趟滑行的同一瞬间。</FigCaption>
 
-我的同事 Felix Rieseberg [改版自己网站](https://felixrieseberg.com/made-by-mechanical-means/)的时候，一共试了大约 25 个原型，挑出喜欢的又让它各做了五个变体。整个项目用了约 60 个 thread，而且大部分工作都是他在手机上完成的。
+我的同事 Felix Rieseberg [改版自己网站](https://felixrieseberg.com/made-by-mechanical-means/)的时候，一共试了大约 25 个原型，又照着喜欢的那几个多要了五个变体。整个项目用了约 60 条 thread，而且大部分工作都是他在手机上完成的。
 
 不过你还是得亲自玩。Claude 能告诉你按住一个键就能跑赢雪崩，但到底算太简单，还是对圣诞节早上五岁的孩子来说刚刚好，只能由你来判断。
 
@@ -228,11 +228,11 @@ Make an artifact with three cameras for Aurora Woods. Add sliders for anything y
 
 我不需要给 Agent 画一张组织架构图。Claude 自己就能拆解任务，很多时候单个 Agent 就足够把活干完。这篇文章的全部试玩，都是在一个没开任何 subagent 的 session 里跑完的。当你确实想动用多个 Agent 时，重点是想清楚该给每个 Agent 多少信息：
 
-- **如果是个支线任务，就给它完整上下文**。在终端里，`/subtask` 会启动一个了解你当前对话全部内容的 subagent，做完后把结果带回来。或者，如果你想试着做一个更陡的 U 形池，可以用 `/fork` 把当前对话克隆到一个新的 session 里。
+- **如果是个支线任务，就给它完整上下文**。在终端里，`/subtask` 会启动一个 subagent，它知道你这段对话的全部内容，做完后把结果交回来。或者，如果你想试着做一个更陡的 U 形池，可以用 `/fork` 把当前对话克隆到一个新的 session 里。
 
-- **如果是做评审，就几乎什么都别告诉它**。一个全新的 subagent 完全不知道你的代码“本来应该怎么工作”，所以直接把应用丢给它，让它想办法挑毛病。一个从未见过我开发过程对话的 Claude 就发现：按 V 切到 Wide 模式后，暂停菜单里显示的依然是“Chase camera”。`/code-review` 会帮你对代码改动做同样的事。只是别让它没完没了地跑下去——我们自己有一个 PR，一夜之间经历了[五十多轮](https://claude.dev/blog/solving-code-review-at-anthropic/)评审和修改，直到作者亲手叫停。如果跑了三轮还在不断挑出新问题，就退一步，重新审视一下整体方案。
+- **如果是做评审，就几乎什么都别告诉它**。一个全新的 subagent 不知道你凭什么认为这段代码没问题，所以直接把应用交给它，让它想办法弄坏。有一个 Claude 从没看过我做游戏时的对话，它发现：按 V 切到 Wide 视角后，暂停菜单里显示的还是“Chase camera”。`/code-review` 会帮你对代码改动做同样的事。只是别让它没完没了地跑下去——我们自己有一个 PR，一夜之间经历了[五十多轮](https://claude.dev/blog/solving-code-review-at-anthropic/)评审和修改，直到作者亲手叫停。如果跑了三轮还在不断挑出新问题，就退一步，重新审视一下整体方案。
 
-- **如果是大范围排查，就给每个 Agent 只分一块**。说一句“用 <Term tip="工作流：由 Claude 编写并运行的编排脚本，用来统一调度多个 Agent 分片执行任务">workflow</Term>”，Claude 就会[写一段脚本](https://code.claude.com/docs/en/workflows)来驱动这些 Agent，确保山脚的村庄和山顶得到同样多的关注。（Pro 用户可以在 `/config` 里打开 Dynamic workflows。）
+- **如果是大范围排查，就给每个 Agent 只分一块**。说一句“用 <Term tip="工作流：由 Claude 编写并运行的编排脚本，用来统一调度多个 Agent 分片执行任务">workflow</Term>”，Claude 就会[写一段脚本](https://code.claude.com/docs/en/workflows)来驱动这些 Agent，确保山脚的村庄和山顶得到同样多的关注。（Pro 计划要先在 `/config` 里打开 Dynamic workflows。）
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -245,7 +245,7 @@ Use a workflow to stress test all nine zones of the mountain: land upside down, 
 <TabItem value="zh" label="中文">
 
 ```text
-用 workflow 对雪山的全部九个区域做压力测试：倒着落地、侧着冲上滑杆、在半空中暂停。把找到的每个问题都派给一个新的 Agent，让它设法证伪。只输出能够复现的问题。
+用 workflow 对雪山的全部九个区域做压力测试：头朝下落地、侧着冲上滑杆、在半空中暂停。把找到的每个问题都派给一个新的 Agent，让它设法证伪。只输出能够复现的问题。
 ```
 
 </TabItem>
@@ -257,7 +257,7 @@ Use a workflow to stress test all nine zones of the mountain: land upside down, 
 
 ## 6. 用 TLA+ 检查你的状态机
 
-有些 bug 只会在没人试过的特定事件顺序下才会冒出来。
+有些 bug 只在某种没人试过的事件顺序下才冒出来。
 
 用 TLA+ 时，你只需要定义系统的各个状态，模型检查器就会替你穷举所有可能的执行顺序。我们很多人没时间专门去学 TLA+，但现在你可以直接让 Claude 帮你写。
 
@@ -267,11 +267,11 @@ Claude Code 的作者 Boris Cherny 也用证明语言 Lean 对 Claude Agent SDK 
 
 ![Claude Code 终端截图：Claude 写出 TLA+ 模型，模型检查器报告不变式 FinishedRunsCount 被违反，列出四步反例；在浏览器里复现后改了 pause()，再检查就不再报错](./tla-terminal.webp)
 
-玩家冲过终点后，会有三秒庆祝动画，之后才会保存分数。如果你在这三秒内按下暂停并点重新开始，分数就没了。Claude 在浏览器里复现了这个问题：它拿了 496,682 分赢下比赛，最后个人最佳成绩却显示为零。
+玩家冲过终点后，会有三秒庆祝动画，之后才会保存分数。如果你在这三秒内按下暂停并点重新开始，分数就没了。Claude 在浏览器里复现了这个问题：它拿了 496,682 分赢下比赛，最高分却还是 0。
 
 ![时间线对比：预想中冲过终点、三秒庆祝结束后保存 496,682 分；Claude 发现在庆祝期间暂停再重开，保存永远不会执行，最高分是 0](./lost-score.webp)
 
-这个 bug 只需要一行修复。它在之前那 36 次测试滑行里一次都没出现过，因为自动驾驶永远不会不耐烦。如果你正在写自动保存、重试或同步这类逻辑，可以试试这样问：
+修这个 bug 只要改一行。它在之前那 36 次测试滑行里一次都没出现过，因为自动驾驶永远不会不耐烦。如果你正在写自动保存、重试或同步这类逻辑，可以试试这样问：
 
 <Tabs groupId="prompt-lang">
 <TabItem value="en" label="English">
@@ -294,19 +294,19 @@ Reproduce each counterexample in the actual implementation, and only then fix it
 
 顺序相关的问题用 TLA+，要证明对所有输入都成立的性质（比如连击倍率绝不超过 10，或者退款金额绝不超过扣款金额）则用 Lean。不管用哪一种，你测试的都是代码的抽象模型，模型本身可能写错。所以一定要亲自读一遍里面的规则，并要求 Claude 在真实代码里把反例复现出来。
 
-如果你觉得上 TLA+ 太重，[属性测试](/blog/claude-code-verification)也是防止 Agent 蒙混过关的好办法。写下一条你认为不可能出错的断言（“只要滑完了，成绩就一定算数”），再用 fast-check 或 Hypothesis 这样的库自动生成成千上万组输入，想方设法把它推翻——中途暂停、重新开始全都算在内。
+如果你觉得上 TLA+ 太重，[属性测试](/blog/claude-code-verification)也是防止 Agent 蒙混过关的好办法。写下一条你认为不可能出错的断言（“只要滑完了，成绩就一定算数”），再用 fast-check 或 Hypothesis 这样的库自动生成成千上万组输入，想方设法把它推翻，生成的操作里也要包括中途暂停和重新开始。
 
 ## 7. 合上笔记本电脑
 
-Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是逐一渲染出来的。没人有必要守在屏幕前干等。这篇文章里的全部试玩，都是在云端跑完的。
+Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是逐一渲染出来的。这活不需要有人守着看。这篇文章里的全部试玩，都是在云端跑完的。
 
-[云端 session](https://claude.dev/blog/claude-code-in-the-cloud/) 的好处在于，就算你合上笔记本电脑，它也会继续跑，而且你随时随地都能回复它。我很喜欢出门在外时，还能在手机上继续推进游戏开发。当你还在边看成品边给反馈的时候，先自己留在旁边盯着；一旦明确了“做完”长什么样，就可以放手交出去。
+[云端 session](https://claude.dev/blog/claude-code-in-the-cloud/) 的好处在于，就算你合上笔记本电脑，它也会继续跑，而且你随时随地都能回复它。我很喜欢出门在外时，还能在手机上继续推进游戏开发。如果你还在一边看做出来的东西一边提意见，就接着和它一来一回地做；等你清楚“做完”是什么样子，再整个交给它。
 
 ![桌面应用截图：session 的 ··· 菜单展开到 More，选中 Continue in cloud；右边 Browser 面板里是夜晚村庄的滑雪画面](./continue-in-cloud.webp)
 
 <FigCaption>把刻滑手感调顺，再把预告片渲染丢给云端去跑。</FigCaption>
 
-只要让电脑保持唤醒，哪怕是本地开发，你也可以放心离开屏幕。
+本地跑的任务也一样，只要电脑不休眠，你照样可以走开。
 
 | 想做什么 | 终端 | 桌面端 |
 | ---- | ---- | ---- |
@@ -320,7 +320,7 @@ Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是
 
 离开电脑之前，务必先给主分支加上保护，并配置好 <Term tip="自动模式：由分类器自动评估操作风险，安全操作直接放行、高风险操作自动拦截的权限模式">auto mode</Term>。云端 project 的 thread 不会加载你仓库里的 <Term tip="钩子：在 Claude Code 特定时机自动运行的一段脚本或命令">hook</Term> 或权限规则，所以一定要把必需的检查写进 CI，同时尽量减少共享给云端的密钥数量。如果不知道从哪配起，可以先看 Claude Code 的[最佳实践](https://code.claude.com/docs/en/best-practices)。
 
-对于本地 session，你还可以更进一步，给任何无法挽回的操作（比如丢弃尚未提交的改动）加上 [deny 规则](https://code.claude.com/docs/en/permissions)。甚至在 auto mode 介入判断之前，Claude Code 就会先检查这些规则。
+对于本地 session，你还可以更进一步，给任何无法挽回的操作（比如丢弃尚未提交的改动）加上 [deny 规则](https://code.claude.com/docs/en/permissions)。Claude Code 会先查这些规则，还轮不到 auto mode 来判断。
 
 ## 8. 像处理收件箱一样管理本地 session
 
@@ -330,7 +330,7 @@ Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是
 
 ![终端里 claude agents 的列表：按 Ready for review、Needs input、Working、Completed 分组列出 aurora、ghost rider、avalanche stutter 等后台 session](./agent-view.webp)
 
-在[桌面应用](https://code.claude.com/docs/en/desktop)里，Claude 可以读取并给其他本地桌面 session 发消息，所以你可以直接问其中一个：“我哪些 session 现在需要我？Ghost rider 和 Rival pace 这两边的改动会不会冲突？”接着按住 Option 点击某个 session（Windows 和 Linux 上是 Alt），就能在分屏视图里把它打开。
+在[桌面应用](https://code.claude.com/docs/en/desktop)里，Claude 能读取你其他本地桌面 session 的内容，也能给它们发消息，所以你可以直接问其中一个：“我的哪些 session 在等我处理？Ghost rider 和 Rival pace 这两边的改动会不会冲突？”接着按住 Option 点击某个 session（Windows 和 Linux 上是 Alt），就能在分屏视图里把它打开。
 
 ![桌面应用分屏：左边的 Aurora session 回答了哪些 session 需要你、两项改动会不会冲突；右边打开的 iOS touch session 正等你回答它的问题](./split-sessions.webp)
 
@@ -338,7 +338,7 @@ Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是
 
 有几招能让本地开发体验更顺手：
 
-- 把开发环境的 `.env` 文件写进 `.worktreeinclude`，这样[新建 worktree](https://code.claude.com/docs/en/worktrees) 时一创建就会自带这份配置。
+- 把开发环境的 `.env` 文件写进 `.worktreeinclude`，这样[新建的 worktree](https://code.claude.com/docs/en/worktrees) 一创建出来就带着这份配置。
 
 - 让 Claude 给每个 worktree 分配独立的端口和数据库，免得一个 session 兴冲冲地跑去验证另一个 session 里的雪崩。
 
@@ -346,13 +346,13 @@ Shred The Halls 的预告片一共有 17 个镜头、1,400 帧，每一帧都是
 
 - 如果是在你信任的代码仓库里，前台终端 session 收尾时可以直接运行 `/ship`。Claude 会帮你[提一个 PR](https://code.claude.com/docs/en/ship-command)、自己做评审，并一路搞定 CI 报错和评审意见，直到可以交给你合并。
 
-不过，凡是有风险的改动，以及会被其他代码效仿的模式，我依然希望[由人来阅读](https://claude.dev/blog/solving-code-review-at-anthropic/)，或者借助 Claude 提供的证据亲自核验一遍。
+不过，凡是有风险的改动，以及以后别的代码会照着学的写法，我依然希望[由人来阅读](https://claude.dev/blog/solving-code-review-at-anthropic/)，或者借助 Claude 提供的证据亲自核验一遍。
 
 ![三行示例：菜单错别字、新的刻滑手感、新的存档格式都要过测试、/verify 和 /code-review；合并前分别是不用人看、你亲自滑一遍、你亲自读代码](./who-reviews.webp)
 
 ## 9. 放手让它压缩
 
-对话变长后，Claude 会把前面的内容替换成一份摘要，然后继续干活。在当前的 1M token 模型上，默认会在[约 400k token](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) 时触发这种<Term tip="compaction：对话变长时，Claude 把前面的对话总结成摘要，腾出上下文继续工作">压缩</Term>，我建议保留这个默认设置别动它。
+对话变长后，Claude 会把前面的内容替换成一份摘要，然后继续干活。在当前的 1M token 模型上，默认会在[约 400k token](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) 时触发这种<Term tip="compaction：对话变长时，Claude 把前面的对话总结成摘要，腾出上下文继续工作">压缩</Term>，我建议别去动它。
 
 摘要的问题在于会丢掉一部分细节——不过大多数时候其实没什么大碍。真正该问自己的是：单靠磁盘上现有的文件，一个新的 session 能不能接着干下去？我歪打正着测过一次。负责试玩 Shred The Halls 的那个 session 手里只有游戏文件，完全没有我们之前的对话记录，结果几分钟之内它就滑起来了。
 
@@ -377,15 +377,15 @@ Don't rename the clawdmus save key. Existing saves depend on it.
 </TabItem>
 </Tabs>
 
-当你把任务切到云端，或者周一回到工位接着干的时候，这份笔记同样派得上用场。如果想从一开始就不把上下文搞乱，顺带问个旁枝问题时用 `/btw`，走偏了就用 `/rewind` 直接回退，别跟它来回争论。手动压缩时，你也可以告诉 Claude 接下来打算做什么：“`/compact` 保留刻滑和相机的决定，下一步做预告片。”
+当你把任务切到云端，或者周一回到工位接着干的时候，这份笔记同样派得上用场。如果想从一开始就不把上下文搞乱，顺口问个题外话时用 `/btw`，走偏了就用 `/rewind` 直接回退，别跟它来回争论。手动压缩时，你也可以告诉 Claude 接下来打算做什么：“`/compact` 保留刻滑和相机的决定，下一步做预告片。”
 
-有时候弯路走得太远，已经没法撤回了。这时候我就会干脆把这版扔掉，让 Claude 把学到的东西写下来，然后换一段更好的开场白，重开一个新的 session。
+有时候弯路走得太远，已经没法撤回了。这时我会干脆把这版扔掉，让 Claude 把学到的东西写下来，再用一段写得更好的开头，开一个新的 session。
 
-## 10. 让 Claude 自己搭建你的工作环境
+## 10. 让 Claude 帮你搭好工作环境
 
 当你觉得“要是 Claude Code 还能多干这件事就好了”时，把想法描述出来，[让它做一个 mod](/blog/claude-code-mods-guide)。<Term tip="模组：给 Claude Code 扩展界面或功能的轻量自定义插件">mod</Term> 在终端和桌面端都能用。
 
-举个例子，我让 Claude 做了 Blast Radius，遇到危险命令时会先暂停，把即将改动的范围展示给你看；还做了 Token Weather，给我的上下文窗口做天气预报。（没错，我知道我刚说过放手让它压缩。我只是习惯上雪道前先看一眼天气预报。）
+举个例子，我让 Claude 做了两个 mod：Blast Radius 会在危险命令执行前先暂停，告诉你它会改动什么；Token Weather 给我的上下文窗口做天气预报。（没错，我知道我刚说过放手让它压缩。我只是习惯上雪道前先看一眼天气预报。）
 
 ![终端截图：三个 subagent 试着搞坏雪崩模式，复现出一个问题；输入框上方是 Token Weather 显示的上下文天气预报](./token-weather.webp)
 
@@ -410,13 +410,13 @@ Don't rename the clawdmus save key. Existing saves depend on it.
 </TabItem>
 </Tabs>
 
-Claude 不可能每次都修对。如果早上醒来看到一个你不敢合并的 PR，就把 Claude 当时漏掉的信息补进上面那条提示词里，让它明晚记住。另外，每当新模型发布，跑一遍 `/doctor prompt-audit`，就能找出配置里那些已经可以删掉的旧指令。
+Claude 不可能每次都修对。如果早上醒来看到一个你不会合并的 PR，就把 Claude 当时缺的东西补进上面那条提示词里，这样它第二天晚上就知道了。另外，每当新模型发布，跑一遍 `/doctor prompt-audit`，就能找出配置里那些已经可以删掉的旧指令。
 
 ## 今晚就试试
 
 要有雄心！挑那个你一直拖着没做的大家伙。
 
-给 Claude 写一段说明，再要一段演示视频，然后安心去睡。等到早上醒来，想想你准备发的第二条消息是什么，再问问 Claude：当初要补给它什么，它就能自己走到这一步。
+给 Claude 写一段说明，再要一段演示视频，然后安心去睡。等到早上醒来，想想你准备发的第二条消息是什么，再问问 Claude：要自己走到这一步，它当初还缺什么？
 
 ![Pangram 对英文原文的检测结果：Human-Written，AI 3%，AI-assisted 0%，Human 97%](./pangram.png)
 
