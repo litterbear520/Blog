@@ -1,4 +1,5 @@
 export default {
+  'claude-code-build-apps': '译文',
   'voice-agents-primer': '译文',
   'claude-account-guide': '转载',
   'openai-hiring-tips': '译文',

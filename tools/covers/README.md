@@ -79,6 +79,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 
 | 文章 slug | 底色 | 封面文件 | 配方 |
 | ---- | ---- | ---- | ---- |
+| claude-code-build-apps | olive | cover-claude-code-build-apps.svg，头图 hero-claude-code-build-apps.jpg | recipes/claude-code-build-apps.js |
 | voice-agents-primer | heather | cover-voice-agents-primer.svg | recipes/voice-agents-primer.js |
 | claude-account-guide | sky | cover-claude-account-guide.svg | recipes/claude-account-guide.js |
 | openai-hiring-tips | coral | cover-openai-hiring-tips.svg | recipes/openai-hiring-tips.js |

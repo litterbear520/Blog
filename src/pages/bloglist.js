@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '我如何用 Claude Code 构建应用',
+    date: '2026-12-15',
+    slug: 'claude-code-build-apps',
+    category: 'AI',
+    swatch: 'olive',
+    cover: '/img/blog/cover-claude-code-build-apps.svg',
+  },
+  {
     title: '语音代理架构：级联、延迟与流水线',
     date: '2026-12-09',
     slug: 'voice-agents-primer',

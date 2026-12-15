@@ -1,0 +1,16 @@
+window.SPEC = { src: 'src/claude-code-build-apps/fig10.jpg', items: [
+  { r: [60, 50, 1355, 112], t: '庆祝时重开，分数就永远存不下来', size: 45, weight: 600 },
+  { r: [60, 190, 440, 240], t: '我们预想的', size: 40, weight: 600 },
+  { r: [60, 525, 445, 578], t: 'Claude 发现的', size: 40, weight: 600 },
+  { r: [770, 185, 970, 232], t: '终点线', size: 40, anchor: 'middle' },
+  { r: [1645, 185, 1750, 232], t: '保存', size: 40, anchor: 'middle' },
+  { r: [475, 352, 585, 400], t: '起点', size: 40, anchor: 'middle' },
+  { r: [1040, 275, 1530, 328], t: '三秒庆祝', size: 40, anchor: 'middle' },
+  { r: [1875, 275, 2160, 328], t: '496,682 分', size: 40, anchor: 'middle' },
+  { r: [770, 522, 970, 568], t: '终点线', size: 40, anchor: 'middle' },
+  { r: [1145, 522, 1422, 568], t: '暂停、重开', size: 40, anchor: 'middle' },
+  { r: [1370, 612, 1595, 664], t: '永远不会执行', size: 40, anchor: 'middle' },
+  { r: [1890, 612, 2145, 664], t: '最高分：0', size: 40, anchor: 'middle' },
+  { r: [600, 812, 1210, 865], t: '保存之前，新的一局已经开始', size: 40, anchor: 'middle' },
+  { r: [60, 912, 1110, 965], t: 'TLA+ 找到的丢分问题，在浏览器里复现了出来', size: 40 },
+]};
