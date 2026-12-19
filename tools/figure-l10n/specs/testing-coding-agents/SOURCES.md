@@ -9,7 +9,7 @@
 | hero | 头图 | https://pbs.twimg.com/media/HZy7mYNbUAA7Emz.jpg | static/img/blog/hero-testing-coding-agents.jpg |
 | fig01 | 开头，测试金字塔 | https://pbs.twimg.com/media/HZy7aCla0AAO6QM.jpg | test-pyramid.webp |
 | fig02 | Agent 需要什么样的检查 | https://pbs.twimg.com/media/HZy9zwwbQAAi6dy.jpg | types-lint-build.webp |
-| fig03 | 单元测试和集成测试 | https://pbs.twimg.com/media/HZy8vH0a0AAnAnz.jpg | unit-tests.webp |
+| fig03 | 单元测试 | https://pbs.twimg.com/media/HZy8vH0a0AAnAnz.jpg | unit-tests.webp |
 | fig04 | 集成测试 | https://pbs.twimg.com/media/HZy9BKIb0AA1ZEP.jpg | integration-tests.webp |
 | fig05 | 端到端测试 | https://pbs.twimg.com/media/HZy9PPjaQAAw-21.jpg | end-to-end-tests.webp |
 | fig06 | 基于属性的测试 | https://pbs.twimg.com/media/HZy9byha4AExteV.jpg | property-based.webp |
