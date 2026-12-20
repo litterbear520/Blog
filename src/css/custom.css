@@ -619,6 +619,27 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   font-weight: 500;
 }
 
+/* 博文右侧目录每条只占一行：目录栏按最长的标题定宽，正文栏让出这点宽度；窄屏放不下时末尾显示省略号 */
+@media (min-width: 997px) {
+  .blog-post-page main.col {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .blog-post-page main.col + .col {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 30%;
+  }
+
+  .blog-post-page .table-of-contents__link {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
 .footer--dark {
   --ifm-footer-background-color: var(--th-page);
   --ifm-footer-color: var(--th-text-3);
