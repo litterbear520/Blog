@@ -40,6 +40,8 @@
 }
 
 .visuallyHidden {
+  /* 看不见的标题用系统字体，免得为它下载衬线中文字体分片 */
+  font-family: sans-serif;
   position: absolute;
   width: 1px;
   height: 1px;

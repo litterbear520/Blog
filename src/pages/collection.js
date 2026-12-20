@@ -163,11 +163,17 @@ export default function CollectionPage() {
             >
               <h2 id={`${a.id}-h`} className={styles.author}>{a.name}</h2>
               <div className={styles.cards}>
-                {a.posts.map((p) => (
+                {a.posts.map((p, pi) => (
                   <Link key={p.slug} to={`/blog/${p.slug}`} className={styles.card}>
                     <span className={styles.cover} style={{ background: SWATCHES[p.swatch] }}>
                       {p.cover && (
-                        <img src={withBaseUrl(p.cover)} alt="" loading={ai < 3 ? 'eager' : 'lazy'} decoding="async" />
+                        <img
+                          src={withBaseUrl(p.cover)}
+                          alt=""
+                          loading={ai === 0 && pi < 4 ? 'eager' : 'lazy'}
+                          fetchPriority={ai === 0 && pi === 0 ? 'high' : undefined}
+                          decoding="async"
+                        />
                       )}
                     </span>
                     <span className={styles.body}>

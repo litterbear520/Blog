@@ -116,6 +116,17 @@ test('第一张图在第四个正文块之后就不算开头图', () => {
   assert.equal(attr(img, 'loading'), undefined);
 });
 
+test('开头先是视频时，后面的图不改优先级', () => {
+  const img = jsxImg('a.gif');
+  const tree = { type: 'root', children: [
+    { type: 'mdxJsxFlowElement', name: 'VideoFigure', attributes: [{ type: 'mdxJsxAttribute', name: 'eager', value: null }] },
+    p(img),
+  ] };
+  remarkEagerLeadImage()(tree);
+  assert.equal(attr(img, 'loading'), undefined);
+  assert.equal(attr(img, 'fetchPriority'), undefined);
+});
+
 test('外链图片（image 节点）同样处理', () => {
   const img = { type: 'image', url: 'https://example.com/a.png' };
   const tree = { type: 'root', children: [p(img)] };

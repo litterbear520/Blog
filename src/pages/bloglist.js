@@ -72,7 +72,7 @@ export default function BlogListPage() {
                 style={{ background: SWATCHES[post.swatch] }}
               >
                 {post.cover && (
-                  <CoverImage src={withBaseUrl(post.cover)} eager={i < 3} />
+                  <CoverImage src={withBaseUrl(post.cover)} eager={i < 3} lead={i === 0} />
                 )}
               </div>
               <div className={styles.cardContent}>
@@ -98,7 +98,7 @@ export default function BlogListPage() {
   );
 }
 
-function CoverImage({ src, eager }) {
+function CoverImage({ src, eager, lead }) {
   const [error, setError] = React.useState(false);
 
   if (error) return null;
@@ -109,6 +109,8 @@ function CoverImage({ src, eager }) {
       src={src}
       alt=""
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={lead ? 'high' : undefined}
+      decoding="async"
       onError={() => setError(true)}
     />
   );

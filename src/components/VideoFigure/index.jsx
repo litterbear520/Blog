@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Head from '@docusaurus/Head';
 import { Pause, Play } from 'lucide-react';
 import { attachLazyVideo } from './lazy.mjs';
 import styles from './styles.module.css';
@@ -40,6 +41,11 @@ export default function VideoFigure({
 
   return (
     <figure className={styles.figure}>
+      {eager && poster && (
+        <Head>
+          <link rel="preload" as="image" href={poster} fetchpriority="high" />
+        </Head>
+      )}
       <div className={styles.frame}>
         <video
           ref={videoRef}

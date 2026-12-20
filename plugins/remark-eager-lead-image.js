@@ -11,14 +11,16 @@ const isSkipped = (node) =>
   node.type === 'yaml' ||
   (node.type === 'heading' && node.depth === 1);
 
-const isImage = (node) =>
-  node.type === 'image' ||
-  ((node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') && node.name === 'img');
+const isJsx = (node, name) =>
+  (node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') && node.name === name;
 
-function findImage(node) {
-  if (isImage(node)) return node;
+const isImage = (node) => node.type === 'image' || isJsx(node, 'img');
+
+// 开头先出现的是视频（VideoFigure），首屏主角就是它，后面的图不再抢优先级
+function findLeadMedia(node) {
+  if (isImage(node) || isJsx(node, 'VideoFigure')) return node;
   for (const child of node.children || []) {
-    const found = findImage(child);
+    const found = findLeadMedia(child);
     if (found) return found;
   }
   return null;
@@ -45,9 +47,9 @@ export default function remarkEagerLeadImage() {
       if (isSkipped(node)) continue;
       blocks += 1;
       if (blocks > LEAD_BLOCKS) return;
-      const image = findImage(node);
-      if (image) {
-        markEager(image);
+      const media = findLeadMedia(node);
+      if (media) {
+        if (isImage(media)) markEager(media);
         return;
       }
     }

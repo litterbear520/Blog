@@ -36,6 +36,25 @@ const config = {
 
   plugins: [
     './plugins/copy-markdown-source',
+    // 字体样式表有 221 个 @font-face（gzip 后约 65KB），同步加载会挡住每页的首次绘制。
+    // 这里改成先预加载、到了再生效：字体本来就是 font-display: swap，首屏先用系统字体，到了再换。
+    () => ({
+      name: 'async-font-stylesheet',
+      injectHtmlTags: () => ({
+        headTags: [
+          {
+            tagName: 'link',
+            attributes: {
+              rel: 'preload',
+              href: '/fonts/google-fonts.css',
+              as: 'style',
+              onload: "this.onload=null;this.rel='stylesheet'",
+            },
+          },
+          { tagName: 'noscript', innerHTML: '<link rel="stylesheet" href="/fonts/google-fonts.css">' },
+        ],
+      }),
+    }),
   ],
 
   presets: [
@@ -78,7 +97,6 @@ const config = {
   ],
 
   stylesheets: [
-    '/fonts/google-fonts.css',
     {
       href: '/katex/katex.min.css',
       integrity:
@@ -112,6 +130,8 @@ const config = {
         logo: {
           alt: '小熊的博客',
           src: 'img/icon.png',
+          width: 50,
+          height: 50,
         },
         items: [
           {
