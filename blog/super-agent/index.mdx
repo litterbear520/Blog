@@ -14,6 +14,18 @@ import eventDrivenClip from './event-driven.mp4';
 import eventDrivenPoster from './event-driven-poster.jpg';
 import storageComputeClip from './storage-compute.mp4';
 import storageComputePoster from './storage-compute-poster.jpg';
+import parallelSerialClip from './parallel-serial.mp4';
+import parallelSerialPoster from './parallel-serial-poster.jpg';
+import mainAgentVsRouterClip from './main-agent-vs-router.mp4';
+import mainAgentVsRouterPoster from './main-agent-vs-router-poster.jpg';
+import subscribeClip from './subscribe.mp4';
+import subscribePoster from './subscribe-poster.jpg';
+import asyncDispatchClip from './async-dispatch.mp4';
+import asyncDispatchPoster from './async-dispatch-poster.jpg';
+import machineBoundClip from './machine-bound.mp4';
+import machineBoundPoster from './machine-bound-poster.jpg';
+import watchdogClip from './watchdog.mp4';
+import watchdogPoster from './watchdog-poster.jpg';
 
 <VideoFigure
   src={superAgentVideo}
@@ -27,7 +39,7 @@ DeepSeek Super-agent 是什么？跟普通 agent 有什么区别？
 
 这两年模型越来越能打，单个 agent 就能独立完成一些复杂任务，很少要你插手。于是，你一次开好几个，让它们同时干活，效率确实上去了。可你自己却得在几个窗口间来回切，挨个推进它们的工作。它们并行，你串行。时间长了，你就会发现，同时开三五个 agent 已经是极限，你的注意力成了整个流程里的瓶颈。
 
-![几个 agent 的进度条同时往前走，你只能一格一格轮流推进；开到五个时，消息全压到你一个人身上，你的注意力成了瓶颈](./parallel-serial.gif)
+<VideoFigure loop src={parallelSerialClip} poster={parallelSerialPoster} width={960} height={422} label="几个 agent 的进度条同时往前走，你只能一格一格轮流推进；开到五个时，消息全压到你一个人身上，你的注意力成了瓶颈" />
 
 为了解决这个问题，DeepSeek 最近开源了下一代 agent 方案，[Super-agent](https://github.com/deepseek-ai/dsh-superagent-prototype)。今天我们就来看一下，它到底是什么。
 
@@ -45,7 +57,7 @@ DeepSeek Super-agent 是什么？跟普通 agent 有什么区别？
 
 那么问题就来了，这跟常见的[主 agent 加几个 subagent](/blog/fold-subagents) 有什么区别？最大的区别在于，主 agent 得吃透整个任务的逻辑，自己参与执行任务，并将其中几个步骤拆给 subagent 执行。主 agent 要不停协调并汇总结果。而 Router 则主要是分发任务，每个任务都交给一个 Worker 从头跟到尾。它只负责把 Worker 的结论转告给你。至于 Worker 内部要拆任务步骤，它自己也可以再开 subagent。
 
-![主 agent 自己干活，还要拆步骤、来回协调；Router 不动手，每个 Worker 各领一个任务独立推进](./main-agent-vs-router.gif)
+<VideoFigure loop src={mainAgentVsRouterClip} poster={mainAgentVsRouterPoster} width={960} height={412} label="主 agent 自己干活，还要拆步骤、来回协调；Router 不动手，每个 Worker 各领一个任务独立推进" />
 
 ## 事件驱动
 
@@ -65,7 +77,7 @@ DeepSeek Super-agent 是什么？跟普通 agent 有什么区别？
 
 之后这一串再有新的 Trigger，程序直接送到这个 Worker 手里，不再经过 Router。这个让 Worker 认领一串 Trigger，后续直接送达的机制，就是所谓的订阅和直通。实测下来，它可以让 Router 少做 30% 的判断，也就省下 30% 的 token。
 
-![PR、群里的话题、邮件各算一串；Worker 订阅之后，串里新来的消息绕过 Router 直接送到它手里](./subscribe.gif)
+<VideoFigure loop src={subscribeClip} poster={subscribePoster} width={960} height={450} label="PR、群里的话题、邮件各算一串；Worker 订阅之后，串里新来的消息绕过 Router 直接送到它手里" />
 
 后续消息分走了，可新消息该派给谁，还得 Router 来判断。群里一下冒出几十条，它判断得过来吗？Router 的做法是：正忙的时候，新来的先攒着，等手上这批判断完，再把攒下的合进一次判断里，这就是批处理。
 
@@ -77,7 +89,7 @@ DeepSeek Super-agent 是什么？跟普通 agent 有什么区别？
 
 Router 把活派给 Worker，Worker 跑一整套测试，要十几分钟。要是 Router 派完就停在那等结果，这十几分钟里，你再跟它说什么，它都收不到。解法是把派活、跑命令这类耗时的操作，改成异步的。Router 把活派出去，马上收到一句“已经开始了”，接着就能听你说下一句。Worker 干完，结果作为一条新消息，送回 Router。
 
-![Router 派出活就收到“已经开始了”，照样能回应你；Worker 干完，结果作为新消息回到 Router](./async-dispatch.gif)
+<VideoFigure loop src={asyncDispatchClip} poster={asyncDispatchPoster} width={960} height={422} label="Router 派出活就收到“已经开始了”，照样能回应你；Worker 干完，结果作为新消息回到 Router" />
 
 Worker 自己跑长命令也一样。测试在后台跑，这期间，PR 下面有人留言，它照样能收到。后台跑着任务，前台还能正常对话，两头同时进行，就是全双工。
 
@@ -89,7 +101,7 @@ Worker 自己跑长命令也一样。测试在后台跑，这期间，PR 下面�
 
 agent 跑在你这台机器上，推着它一步步思考的循环、它的会话记录、它干活用的环境，全绑在这一台机器上。所以机器一停，它也就停了。前面提到的根据群里的消息触发 agent 任务的行为，也就停掉。本质原因是因为，它只能运行在一台机器上。
 
-![思考循环、会话记录和环境都锁在同一台电脑上，电脑一睡 agent 就停，群里的消息也进不来](./machine-bound.gif)
+<VideoFigure loop src={machineBoundClip} poster={machineBoundPoster} width={960} height={448} label="思考循环、会话记录和环境都锁在同一台电脑上，电脑一睡 agent 就停，群里的消息也进不来" />
 
 为了解决这个问题，我们可以把思考的循环搬上云，会话记录存进数据库。这样不管你的机器开没开，它都一直在线。
 
@@ -103,7 +115,7 @@ agent 跑在你这台机器上，推着它一步步思考的循环、它的会�
 
 Worker 一直在云上跑，时间一长难免出问题，比如 Worker 陷进死循环，或者越干越偏。所以在整套系统外面再挂一个独立的 agent，定时叫醒它做一轮检查。它可以用模型检测每个 Worker 有没有实质进展，方向有没有跑偏，发现问题就及时介入修复。这个在外面盯着的 agent，就是 Watchdog。
 
-![系统框外的 agent 定时醒来，轮流检查每个 Worker，发现死循环的就上去修复](./watchdog.gif)
+<VideoFigure loop src={watchdogClip} poster={watchdogPoster} width={960} height={472} label="系统框外的 agent 定时醒来，轮流检查每个 Worker，发现死循环的就上去修复" />
 
 普通 agent 卡住或跑偏，只能靠你自己发现，自己拉回来。有了 Watchdog，这件事也不需要你操心了。
 

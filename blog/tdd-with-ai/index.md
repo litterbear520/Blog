@@ -8,6 +8,8 @@ description: 用测试驱动开发管住 AI：先写需求文档，让 AI 把需
 
 import requirementGapsClip from './requirement-gaps.mp4';
 import requirementGapsPoster from './requirement-gaps-poster.jpg';
+import testLoopClip from './test-loop.mp4';
+import testLoopPoster from './test-loop-poster.jpg';
 
 前阵子 AI 用我不熟的技术栈写了个功能。最后的结果不能说不能用，但总和我的需求差那么一点点。我想自己调整，可面对几千行陌生框架的代码，根本修不了。
 
@@ -47,7 +49,7 @@ TDD 其实是有些年头的概念了，全称是测试驱动开发。它强调�
 
 实现完了，就运行之前写的测试，看能不能通过测试，不能通过就让 AI 再改代码，直到测试能够通过。
 
-![实现需求后运行测试，不通过就回去再改的循环](./test-loop.gif)
+<VideoFigure loop src={testLoopClip} poster={testLoopPoster} width={960} height={576} label="实现需求后运行测试，不通过就回去再改的循环" />
 
 到这一步，你得到的不只是能跑的代码，而是有测试保障的，可维护的代码。
 

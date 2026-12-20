@@ -5,6 +5,8 @@ description: Hysteria 2（HY2）节点为什么快、哪些网络不适合：Bru
 
 import overtakingClip from './image/Hysteria2节点原理与搭建/overtaking.mp4';
 import overtakingPoster from './image/Hysteria2节点原理与搭建/overtaking-poster.jpg';
+import tcpVsBrutalClip from './image/Hysteria2节点原理与搭建/tcp-vs-brutal.mp4';
+import tcpVsBrutalPoster from './image/Hysteria2节点原理与搭建/tcp-vs-brutal-poster.jpg';
 
 # Hysteria 2 节点原理与搭建
 
@@ -77,7 +79,7 @@ HY2 节点之所以快，其最核心的优势，就是内置独家 Brutal 拥�
 
 而 HY2 的 Brutal 拥塞控制完全不同。如果发生拥堵，会尝试发送更多的数据包，积极抢占网络资源，追求极致速度。
 
-![网络拥堵时，TCP 拉大发包间隔、让出空位，Brutal 丢包后反而加大发送、持续补偿](image/Hysteria2节点原理与搭建/tcp-vs-brutal.gif)
+<VideoFigure loop src={tcpVsBrutalClip} poster={tcpVsBrutalPoster} width={1080} height={258} label="网络拥堵时，TCP 拉大发包间隔、让出空位，Brutal 丢包后反而加大发送、持续补偿" />
 
 就像两台车同时遇到堵车，Reality 会放慢速度排队，保证车辆平稳行驶。而 HY2 则想办法疯狂超车、变道，尽量往前挤。
 
