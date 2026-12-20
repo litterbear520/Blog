@@ -55,7 +55,7 @@ export default function CollectionPage() {
   const { withBaseUrl } = useBaseUrlUtils();
   const [current, setCurrent] = useState(FIRST);
   const jumpRef = useRef(null);
-  // 点了作者以后，滚动途中和到达之后都保持这位作者，直到读者自己滚动
+  // 点了作者以后，滚动途中和到达之后都保持这位作者；这次滚动停下就松开，之后不管用滚轮、键盘还是拖滚动条都照常跟随
   const pinned = useRef(false);
 
   useEffect(() => {
@@ -69,14 +69,24 @@ export default function CollectionPage() {
       setCurrent((prev) => sectionAt(prev));
     }
     let frame = 0;
+    let settle = 0;
+    const unpin = () => { pinned.current = false; };
+    // 不支持 scrollend 的浏览器，滚动停 150 毫秒算停下
+    const hasScrollEnd = 'onscrollend' in window;
     const onScroll = () => {
-      if (pinned.current || frame) return;
+      if (pinned.current) {
+        if (!hasScrollEnd) {
+          clearTimeout(settle);
+          settle = setTimeout(unpin, 150);
+        }
+        return;
+      }
+      if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         setCurrent((prev) => sectionAt(prev));
       });
     };
-    const unpin = () => { pinned.current = false; };
     // 同一页里只改锚点（地址栏、站内链接）时，跟到那位作者
     const onHash = () => {
       const id = hashId();
@@ -90,6 +100,7 @@ export default function CollectionPage() {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) unpin();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    if (hasScrollEnd) window.addEventListener('scrollend', unpin);
     window.addEventListener('wheel', unpin, { passive: true });
     window.addEventListener('touchstart', unpin, { passive: true });
     window.addEventListener('keydown', onKey);
@@ -97,10 +108,12 @@ export default function CollectionPage() {
     return () => {
       window.removeEventListener('hashchange', onHash);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scrollend', unpin);
       window.removeEventListener('wheel', unpin);
       window.removeEventListener('touchstart', unpin);
       window.removeEventListener('keydown', onKey);
       cancelAnimationFrame(frame);
+      clearTimeout(settle);
     };
   }, []);
 
