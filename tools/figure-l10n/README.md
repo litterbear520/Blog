@@ -44,6 +44,17 @@ GIF 动图用 `gif.py` 逐帧处理：每帧按同一份规格盖住英文、写
 
 `rgif` 把本目录同步到 Mac，用 `uv` 带上 Pillow 和 numpy 跑 `gif.py`，再取回 `out/`。原图 `src/<slug>/figNN.gif` 和静态图放在一起。抽查时至少看三种帧：文字最清楚的、正在渐显或换色的、动的东西（圆点、填色）经过文字旁边的。
 
+## 视频
+
+MP4 动画用 `video.py` 逐帧处理，输出同帧率的 H.264 MP4（`-movflags +faststart`）。动画里的字会移动、换位置、淡入淡出，所以每一项先在参考帧里取出英文的样子当模板，每一帧用模板匹配（OpenCV `TM_CCOEFF_NORMED`，对整体变亮变暗不敏感）找它在哪，找到了才盖、才写，中文颜色取这一帧原文字迹的颜色。规格是一段 Python（`specs/<slug>/figNN.py`），字段写在 `video.py` 顶部：`group` 让同一位置换句的字幕只留当前那句，`inv` 认按钮高亮时的反色字，`search` 限定查找范围（短词会被长词里的同一段误认时用）。例子见 `specs/rethinking-claude-code-best-practices/`。
+
+```bash
+./rvideo <slug>/figNN --frames 0,60,120 --debug   # 只出这几帧，画洋红框和匹配分数，并打印每项的中文字号
+./rvideo <slug>/figNN --poster                    # 整段输出 out/<slug>/figNN.mp4，另把 src/<slug>/figNN.png（原封面图）处理成 figNN-poster.png
+```
+
+`rvideo` 在 Mac 上用 `uv` 带上 Pillow、numpy 和 opencv 跑。原片 `src/<slug>/figNN.mp4`。
+
 ## 字体和特殊底色
 
 规格顶层可写 `font`（中文字体文件）和 `latinFont`（只用于字母、数字、半角标点的英文字体），不写就用思源黑体。原图是手写风时换成配套的手写体，例子是 `specs/all-code-is-slop/`：中文用小赖（`curl -sL -o fonts/Xiaolai-Regular.ttf https://github.com/lxgw/kose-font/releases/latest/download/Xiaolai-Regular.ttf`），英文用 Excalidraw 仓库 `packages/excalidraw/fonts/Excalifont/` 里覆盖 U+20–7E 的那个 woff2。分段着色 `segs` 的某段写 `ul: true` 会画同色下划线。
