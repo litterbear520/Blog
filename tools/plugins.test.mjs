@@ -47,7 +47,7 @@ test('全站每个 run 围栏后面都紧跟 output 围栏，没有落单的 out
       else if (/\.mdx?$/.test(entry.name)) files.push(full);
     }
   };
-  ['docs', 'blog', 'roadmap'].forEach((dir) => walk(path.join(ROOT, dir)));
+  ['docs', 'blog'].forEach((dir) => walk(path.join(ROOT, dir)));
 
   const problems = [];
   for (const file of files) {

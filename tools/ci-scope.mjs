@@ -4,7 +4,6 @@ import { pathToFileURL } from 'node:url';
 const CONTENT_PATHS = [
   /^blog\//,
   /^docs\//,
-  /^roadmap\//,
   /^static\/img\//,
   /^tools\/covers\//,
   /^src\/data\/(posts|collection)\.js$/,

@@ -108,15 +108,15 @@ test('hover, keyboard, touch, reduced motion, and small-screen recovery are reta
 });
 
 const repo = new URL('../../../', import.meta.url);
-const completeCheckout = existsSync(new URL('docs/', repo)) && existsSync(new URL('roadmap/', repo));
+const completeCheckout = existsSync(new URL('docs/', repo)) && existsSync(new URL('blog/', repo));
 const ci = process.env.CI === 'true';
-test('docs and roadmap entrypoints all use the supported adapters', { skip: !completeCheckout && !ci }, () => {
+test('docs and blog entrypoints all use the supported adapters', { skip: !completeCheckout && !ci }, () => {
   assert.ok(completeCheckout, 'A full checkout is required in CI');
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, dir);
     return entry.isDirectory() ? walk(path) : /\.mdx?$/.test(entry.name) ? [path] : [];
   });
-  const pages = ['docs/', 'roadmap/', 'blog/'].flatMap((dir) => walk(new URL(dir, repo)));
+  const pages = ['docs/', 'blog/'].flatMap((dir) => walk(new URL(dir, repo)));
   const supported = {
     CodeWalkthrough: ['unittest', 'codeObject', 'frame', 'iterator', 'iteratorLoop', 'generator', 'generatorNode', 'timerClass', 'addStr', 'decoratorInClass', 'pythonExit', 'classDef', 'classDis', 'lessFor', 'tryFinally', 'atexitModule', 'descriptor'],
     McpWalkthrough: ['sampling', 'notifications', 'roots'],

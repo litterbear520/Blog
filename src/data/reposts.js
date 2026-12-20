@@ -23,4 +23,8 @@ export default {
   'claude-code-mods-guide': '译文',
   'opus-5-5-guide': '译文',
   'html-effectiveness': '译文',
+  'building-effective-agents': '译文',
+  'writing-tools-for-agents': '译文',
+  'commerce-agents-anatomy': '译文',
+  'super-agent': '转载',
 };

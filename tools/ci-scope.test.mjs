@@ -8,7 +8,6 @@ test('只改文章、图片、封面和说明文档时不需要浏览器', () =>
   assert.equal(needsBrowser(ahead(
     'blog/evaluating-voice-agents/index.md',
     'docs/服务器/image/a.png',
-    'roadmap/前言/index.md',
     'static/img/blog/cover-evaluating-voice-agents.svg',
     'tools/covers/recipes/evaluating-voice-agents.js',
     'tools/covers/README.md',

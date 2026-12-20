@@ -63,7 +63,7 @@ CHROMIUM_BIN=/usr/bin/chromium node --test tools/code-viewer-layout.test.mjs
 ```
 
 状态测试覆盖文件切换、关闭、步骤同步、删除、空文件、聚焦范围与 diff。
-接入测试检查两个教学层不能重新引入自有查看器，并检查 docs/roadmap 的引用。
+接入测试检查两个教学层不能重新引入自有查看器，并检查 docs 和 blog 的引用。
 图标测试核验所有上游 SVG 的 Git blob；图标许可证与来源在 SymbolsIcon 中。
 浏览器测试使用实际共用 CSS 的 DOM 夹具，覆盖深浅主题、尺寸、滚动和全局 pre 冲突。
 它不是完整 Docusaurus 端到端测试；完整站点仍需 `npm run build` 与页面交互检查。

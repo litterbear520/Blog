@@ -18,7 +18,7 @@
 | 并排的几项：能做什么 / 在哪里失效、有 / 没有 | `CardGrid` + `Card` | `import { CardGrid, Card } from '@site/src/components/InfoCards'`；`<CardGrid columns={2}>`，`tone="accent"` 至多给一张。 |
 | 课程首页的难度与课数 | `CourseHero` | 见 [课程结构](course.md)。 |
 
-对照和清单优先写成粗体标签列表或成对小节；表格和 `run` 输出面板不放进课文（Academy 课文里没有表格；不放 `run` 是本技能自己的规定，AGENTS.md 允许 docs / roadmap 用它）。
+对照和清单优先写成粗体标签列表或成对小节；表格和 `run` 输出面板不放进课文（Academy 课文里没有表格；不放 `run` 是本技能自己的规定，AGENTS.md 允许 docs 用它）。
 
 ## 缺组件时
 

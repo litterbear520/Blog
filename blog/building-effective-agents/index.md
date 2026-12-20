@@ -1,10 +1,10 @@
 ---
-sidebar_position: 2
+slug: building-effective-agents
 title: 构建高效的智能体
+date: 2026-09-18
+toc_max_heading_level: 2
 description: Anthropic 关于构建 LLM 智能体的实践总结：什么是智能体、何时该用、五种工作流模式，以及为工具做提示词工程。
 ---
-
-# 构建高效的智能体
 
 :::note
 自 2024 年 12 月以来，本文介绍的工具生态已有很大变化。想了解 Anthropic 现在的做法，请参阅 [Claude Managed Agents 是怎样构建的](https://www.anthropic.com/engineering/managed-agents)和 [Managed Agents 文档](https://platform.claude.com/docs/en/managed-agents/overview)。
@@ -13,6 +13,8 @@ description: Anthropic 关于构建 LLM 智能体的实践总结：什么是智�
 过去一年，Anthropic 与各行各业的数十个团队合作构建大语言模型（LLM）智能体。一个反复出现的规律是：最成功的实现并没有依赖复杂的框架或专门的库，而是用简单、可组合的模式搭建起来的。
 
 本文分享 Anthropic 在与客户合作、自己构建智能体的过程中总结出的经验，并就如何构建高效的智能体，给开发者一些实用建议。
+
+{/* truncate */}
 
 ## 什么是智能体？
 

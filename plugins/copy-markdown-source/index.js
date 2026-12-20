@@ -45,7 +45,7 @@ function pagesOf(plugin, siteDir) {
   return [];
 }
 
-const SECTIONS = { blog: '博客', default: '笔记', roadmap: '路线' };
+const SECTIONS = { blog: '博客', default: '笔记' };
 
 module.exports = function copyMarkdownSourcePlugin(context) {
   const { siteDir, siteConfig } = context;

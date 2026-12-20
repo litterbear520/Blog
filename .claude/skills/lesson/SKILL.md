@@ -1,7 +1,7 @@
 ---
 name: lesson
 description: 把一个主题或一段代码的设计写成博客里的一门课，读起来像 academy.claude.com 的课文。
-argument-hint: "[位置/主题，如 roadmap/<项目>/<专题>]"
+argument-hint: "[位置/主题，如 docs/<分类>/<课程名>]"
 disable-model-invocation: true
 ---
 
@@ -9,17 +9,17 @@ disable-model-invocation: true
 
 把用户的一个想法写成博客里的一门**课**，读起来要像在 academy.claude.com 上课。每一课按内容从 Academy 的整套讲法里挑一种（见 [讲法目录](references/skeletons.md)）；读感是共同的：每课只讲一个概念，几分钟读完，段落短，图和课内检查把机制摆到眼前，代码放在紧随其后的演练页里，整门课最后一篇概念评估。读者是用户自己。
 
-目标位置在 AGENTS.md 里的硬约束照守。引号一律用 “”。AGENTS.md「路线页面」另有一条写法规则，在 `/lesson` 里由本技能代替：结尾照 [讲法目录](references/skeletons.md) 的“收尾”选，不固定写成“一段话带到下一课”。课文里不放 `run` 输出面板（见 [组件怎么选](references/components.md)）。
+目标位置在 AGENTS.md 里的硬约束照守。引号一律用 “”。课文里不放 `run` 输出面板（见 [组件怎么选](references/components.md)）。
 
 ## 输入
 
 ```text
-/lesson roadmap/<项目>/<专题>
+/lesson docs/<分类>/<课程名>
 想法：想讲清什么、为什么想学
 代码：<源仓库路径>（讲代码设计时给）
 ```
 
-- **位置**：`docs/<分类>/<课程名>` 或 `roadmap/<项目>/<专题>`。路线里 `roadmap/<项目>/index.mdx` 是课程索引页，`<专题>` 是它下面的一个分组（见 [课程结构](references/course.md)）；推断不出来时停下来问。
+- **位置**：`docs/<分类>/<课程名>`；推断不出来时停下来问。
 - **规模**：三个概念及以上做成课程（索引页 + 概念课 + 演练页 + 概念评估）；一两个概念写成单篇概念课加演练页，不加测验。
 
 ## 步骤
@@ -41,7 +41,7 @@ disable-model-invocation: true
    完成标准：`python3 .claude/skills/lesson/scripts/lesson_lint.py <课文>` 没有 FAIL；每个 WARN 要么改掉，要么能说出保留的理由。
 6. **写演练页。** 页面照 [讲法目录](references/skeletons.md) 的“演练页”，步骤数据照 [组件怎么选](references/components.md) 的 `McpWalkthrough` 一行：每步一两句话，只框住这一步讲的那几行。
    完成标准：对演练页跑同一个 lint 没有 FAIL。
-7. **补测试。** 新演练的数据放 `src/data/mcpWalkthroughs/<variant>.js`（一个 variant 一个文件，在同目录 `index.js` 里 import 并加进 `WALKTHROUGHS`），再加进 `tools/walkthrough-browser.mjs` 的 `lessons`，CI 用它在真实页面上逐步点一遍。现有三项由 `.map(...)` 生成，路径固定在“核心 MCP 功能”下；别处的演练在数组里另写一项：`{ name: '<variant>', path: '/roadmap/<项目>/<专题>/<slug>-walkthrough/', data: (await importDataModule(join(repo, 'src/data/mcpWalkthroughs/<variant>.js'))).default, roadmap: true }`。`roadmap: true` 只给路线里的演练，会多查页面里没有 academy.claude.com / platform.claude.com 的链接、点“下一步”时文章不跳动。`importDataModule` 只处理数据文件开头那几行 import（`focusRange`、第 4 步的快照文件，不带扩展名也行）。新 variant 加进 `src/components/ProjectCodeViewer/actions.test.mjs` 的 `supported` 白名单。这台 KVM 只跑纯 Node 的测试，构建和浏览器测试交给 CI：`npm run test:diagrams && npm run test:message-flow && npm run test:focus-range && npm run test:quick-check && node --test src/components/ProjectCodeViewer/actions.test.mjs`。
+7. **补测试。** 新演练的数据放 `src/data/mcpWalkthroughs/<variant>.js`（一个 variant 一个文件，在同目录 `index.js` 里 import 并加进 `WALKTHROUGHS`），再加进 `tools/walkthrough-browser.mjs` 的 `lessons`，CI 用它在真实页面上逐步点一遍。现有三项由 `.map(...)` 生成，路径固定在“核心 MCP 功能”下；别处的演练在数组里另写一项：`{ name: '<variant>', path: '/docs/<分类>/<课程名>/<slug>-walkthrough/', data: (await importDataModule(join(repo, 'src/data/mcpWalkthroughs/<variant>.js'))).default }`。`importDataModule` 只处理数据文件开头那几行 import（`focusRange`、第 4 步的快照文件，不带扩展名也行）。新 variant 加进 `src/components/ProjectCodeViewer/actions.test.mjs` 的 `supported` 白名单。这台 KVM 只跑纯 Node 的测试，构建和浏览器测试交给 CI：`npm run test:diagrams && npm run test:message-flow && npm run test:focus-range && npm run test:quick-check && node --test src/components/ProjectCodeViewer/actions.test.mjs`。
    完成标准：这条命令全过；`WALKTHROUGHS`、`supported`、`lessons` 三处都有新 variant。
 8. **通读对照。** 先跑 `python3 .claude/skills/lesson/scripts/lesson_lint.py --stats <自己的课> <第 1 步挑的 Academy 抓取稿 .txt>`，把字数、段落、图和密度并排看；再重读那几篇原文，从头读自己的课：段落的长短、图和检查出现的频率、读到哪里需要停下来查别处，都和原文比一比。哪一段读着比原文吃力，就把那段拆短，或者把细节挪进演练、收进“阅读更多”。
    完成标准：`--stats` 里每项偏离范文的数字，要么改掉，要么说得出保留的理由；读着吃力的段落都处理过。

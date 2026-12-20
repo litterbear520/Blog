@@ -1,10 +1,10 @@
 ---
-sidebar_position: 3
+slug: writing-tools-for-agents
 title: 为 Agent 编写高效工具
+date: 2026-09-18
+toc_max_heading_level: 2
 description: Anthropic 关于给智能体写工具的实践总结：搭原型、跑评测、让 Claude Code 帮你优化工具，以及五条写好工具的原则。
 ---
-
-# 为 Agent 编写高效工具
 
 [Model Context Protocol（MCP）](https://modelcontextprotocol.io/docs/getting-started/intro)可以让 LLM 智能体用上多达数百个工具，去解决现实世界中的任务。但怎样才能让这些工具发挥出最大的效用？
 
@@ -27,6 +27,8 @@ description: Anthropic 关于给智能体写工具的实践总结：搭原型、
 ![](./eval-with-claude-code.png)
 
 *搭好评测后，你就能系统地衡量工具的表现，还可以让 Claude Code 对照这份评测自动优化工具。*
+
+{/* truncate */}
 
 ## 什么是工具？
 

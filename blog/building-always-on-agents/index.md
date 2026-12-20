@@ -14,7 +14,7 @@ import howItFitsPoster from './how-it-fits-poster.jpg';
 
 过去几个月，始终在线的 Agent 又重新流行起来。
 
-始终在线的 Agent 有状态，而且会主动做事：它们跨 <Term tip="会话：一串消息和工具调用的记录，Agent 下次可以接着这份记录继续干">session</Term> 管理上下文，也会在没人直接盯着的时候自己采取行动。在底层，它们和其他 Agent 跑的是同一个[核心循环](/roadmap/前言/构建高效的智能体)。区别在外围的架构上。这套架构由几个构件搭成，它们决定 Agent 什么时候醒来、哪些东西会带到下一次 <Term tip="运行：Agent 被一个事件叫醒、干完一段活、存好结果再回去休眠的这一整段">run</Term>，以及 Agent 的工作成果怎样送到用户手里。
+始终在线的 Agent 有状态，而且会主动做事：它们跨 <Term tip="会话：一串消息和工具调用的记录，Agent 下次可以接着这份记录继续干">session</Term> 管理上下文，也会在没人直接盯着的时候自己采取行动。在底层，它们和其他 Agent 跑的是同一个[核心循环](/blog/building-effective-agents)。区别在外围的架构上。这套架构由几个构件搭成，它们决定 Agent 什么时候醒来、哪些东西会带到下一次 <Term tip="运行：Agent 被一个事件叫醒、干完一段活、存好结果再回去休眠的这一整段">run</Term>，以及 Agent 的工作成果怎样送到用户手里。
 
 {/* truncate */}
 

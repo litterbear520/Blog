@@ -1,6 +1,8 @@
 ---
-sidebar_position: 1
+slug: commerce-agents-anatomy
 title: 高效商务 Agent 架构指南
+date: 2026-09-18
+toc_max_heading_level: 2
 description: 让线上买卖更顺畅的 Agent：架构、延迟与成本技巧、评测实践。
 ---
 
@@ -12,9 +14,9 @@ import eagerDispatchPoster from './eager-dispatch-poster.jpg';
 import perceivedLatencyClip from './perceived-latency.mp4';
 import perceivedLatencyPoster from './perceived-latency-poster.jpg';
 
-# 高效商务 Agent 架构指南
-
 让线上买卖更顺畅的 Agent：架构、延迟与成本技巧、评测实践。
+
+{/* truncate */}
 
 ## 01 架构
 一个模型跑在标准的 Agent 循环里，用技能覆盖长尾需求，用工具调用你已有的系统。这套架构只需要定一次。
@@ -26,7 +28,7 @@ import perceivedLatencyPoster from './perceived-latency-poster.jpg';
 
 ![](./commerce-agent-overview.png)
 
-核心架构是一个运行在[标准 Agent 循环](../构建高效的智能体/index.md)中的模型：围绕目标推理，探索上下文，通过工具采取行动，通过技能学习流程，提出澄清问题，并观察结果，直到目标达成。
+核心架构是一个运行在[标准 Agent 循环](/blog/building-effective-agents)中的模型：围绕目标推理，探索上下文，通过工具采取行动，通过技能学习流程，提出澄清问题，并观察结果，直到目标达成。
 
 它前面没有先把对话按意图分流的路由器，后面也没有一组按领域划分的专用 Agent。
 
@@ -100,7 +102,7 @@ import perceivedLatencyPoster from './perceived-latency-poster.jpg';
 </CardGrid>
 
 ### 工程化 Agent 工具
-我们在[为 Agent 编写高效工具](../为Agent编写高效工具/index.md)一文中讨论了工具设计的一般原则。在商务场景下，最重要的有两点：
+我们在[为 Agent 编写高效工具](/blog/writing-tools-for-agents)一文中讨论了工具设计的一般原则。在商务场景下，最重要的有两点：
 
 **把 Agent 工具建在你的核心系统和逻辑之上。**
 

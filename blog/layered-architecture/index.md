@@ -1,6 +1,8 @@
 ---
-sidebar_position: 4
+slug: layered-architecture
 title: 5分钟学会写架构设计
+date: 2026-11-02
+toc_max_heading_level: 2
 description: 通过重构一个课程报名的用例，把代码拆成 domain、service、api、db 四层，学会依赖倒置和依赖注入。
 ---
 
@@ -10,8 +12,6 @@ import layerDependencyClip from './layer-dependency.mp4';
 import layerDependencyPoster from './layer-dependency-poster.jpg';
 import serverPostgresClip from './server-postgres.mp4';
 import serverPostgresPoster from './server-postgres-poster.jpg';
-
-# 5分钟学会写架构设计
 
 AI 在编程上的设计能力基本为零。举个例子，我让 AI 帮我实现一个课程报名的用例，它有可能实现成这样。先从数据库里取数据，然后写几个 `if` 判断，根据判断的结果抛出 `HTTPException`，又或者是把结果存储到数据库里面。
 
@@ -26,6 +26,8 @@ AI 在编程上的设计能力基本为零。举个例子，我让 AI 帮我实�
 三是难以修改，想把数据库从 SQLite 换成 Postgres，需要修改大量的 SQL 语句。
 
 因为 AI 的设计能力是如此之差，所以现在许多公司在面试的时候，都不再考传统的 LeetCode，而是更加侧重于设计能力。这篇文章将用 5 分钟来教会你架构设计。通过重构这个用例，你将学会如何设计一个好理解、好测试、好修改的架构。
+
+{/* truncate */}
 
 ## 四层的职责与依赖方向
 

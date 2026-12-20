@@ -36,19 +36,6 @@ const config = {
 
   plugins: [
     './plugins/copy-markdown-source',
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'roadmap',
-        path: './roadmap',
-        routeBasePath: 'roadmap',
-        sidebarPath: './sidebarsRoadmap.js',
-        showLastUpdateTime: true,
-        admonitions: { keywords: ['important'], extendDefaults: true },
-        remarkPlugins: [remarkMath, remarkRunOutput, remarkEagerLeadImage],
-        rehypePlugins: [rehypeKatex],
-      },
-    ],
   ],
 
   presets: [
@@ -134,7 +121,6 @@ const config = {
           },
           { to: '/bloglist', label: '博文', position: 'left' },
           { to: '/collection', label: '收藏', position: 'left' },
-          { to: '/roadmap', label: '路线', position: 'left' },
           { to: '/skills', label: 'Skills', position: 'left' },
           {
             href: 'https://github.com/litterbear520/Blog',

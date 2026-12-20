@@ -16,7 +16,7 @@ function checkMarkdown(pathname) {
 export default function Root({ children }) {
   useEffect(() => {
     function isContentPage() {
-      return /^\/(docs|roadmap|blog)(\/|$)/.test(window.location.pathname);
+      return /^\/(docs|blog)(\/|$)/.test(window.location.pathname);
     }
 
     async function injectButton() {

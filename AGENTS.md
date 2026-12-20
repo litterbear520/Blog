@@ -24,7 +24,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 ## 框架注意事项
 
 - 站点运行在 Docusaurus v4 模式，部分 API 与 v3 不同：涉及框架 API、配置、插件用法时，先用 context7 查 Docusaurus 最新文档，再动手。
-- 三个内容插件：docs、roadmap（第二个 docs 实例，`/roadmap` 路由）、blog（列表页是自定义的 `/bloglist`）。提示块关键字、`remark-run-output` 和 `remark-eager-lead-image` 在三个插件里各配一遍，改动时三处一起改。
+- 两个内容插件：docs、blog（列表页是自定义的 `/bloglist`）。提示块关键字、`remark-run-output` 和 `remark-eager-lead-image` 在两个插件里各配一遍，改动时两处一起改。
 - 新增文档分类：在 `docs/` 下建目录并加 `index.md`。
 
 ## 目录
@@ -33,7 +33,6 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 | ---- | ---- |
 | `blog/<slug>/index.md(x)` | 一篇文章一个文件夹，正文图片放同目录 |
 | `docs/<分类>/` | 笔记；MCP 课程在 `docs/MCP/<课程名>/` |
-| `roadmap/前言/` | `index.md` 是 `/roadmap` 首页（`slug: /`），子目录是三篇 Anthropic 文章的中译和三篇视频转成的文章，图放同目录 |
 | `src/components/` | 组件，清单见其中的 `README.md` |
 | `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页按作者列的文章）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
 | `src/theme/` | swizzle 覆盖，见下文“主题覆盖” |
@@ -52,7 +51,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 - `--th-dg-*`：图表角色色 neutral / process / done / external，加 body、stroke、loop，深浅两套，画图的组件都用它。
 - `--th-admonition-*`：提示块配色。
 
-正文版式笔记、博文、路线三处统一照 Academy 课文，数值写在 `custom.css` 里 `.theme-doc-markdown`（docs / roadmap）和 `.blog-post-page .markdown`（博文）的规则上。标题字体、字重和配色是站点自己的风格，不跟参考站改。
+正文版式笔记、博文两处统一照 Academy 课文，数值写在 `custom.css` 里 `.theme-doc-markdown`（docs）和 `.blog-post-page .markdown`（博文）的规则上。标题字体、字重和配色是站点自己的风格，不跟参考站改。
 
 ## 组件
 
@@ -99,12 +98,6 @@ sidebar_position: 1
 - 一个主题写成一门课用 `/lesson`：课程索引页（`CourseHero` + 学习目标 + `DocCardList`）→ 课文（一课一个概念，课内一到两道快速检查，放法见 lesson 技能的 `references/skeletons.md`）和单独成页的演练 → 整门课最后一篇概念评估（`McpQuiz` + `explain` 解析），每课不单独出题。配图用哪个技能（diagram-design 或 academy-diagram-design）听用户当次的说法，没说就先问；消息往返用 `MessageFlow`。
 - MCP 课程：`docs/MCP/<课程名>/index.mdx` 是课程索引页，课文按官方分组放子目录，文件名用 `01-xxx.md` 数字前缀排序；演练页只放 `<McpWalkthrough>`，测验页只放 `<McpQuiz>`。原站的 `CodeCommand` 写成 bash 代码块，`GenericPrompt`（用户提示卡）写成 `:::info[用户提示]`。
 
-### 路线页面
-
-`roadmap/` 下新开一条学习线时：docs 形态（非 blog），目录布局和文风都照 `docs/MCP` 课程章节。`roadmap/<项目>/index.mdx` 是课程索引页（`CourseHero` + 学习目标 + 前提条件 + `DocCardList`），分组用不带编号的中文目录（`index.md` 写 `sidebar_position`、`description`、H1、一句话、`DocCardList`），一课一页 `NN-english-slug.mdx`（frontmatter 只写 `description`，H1 是中文课名不带编号）。**不需要**封面、posts.js 元数据和 truncate 分隔符。
-
-文风是课程讲解口吻，用“我们”“您”，句子完整不省主语，每段先给结论再举具体例子，段落之间有过渡句；动画每帧、演练每步的说明同样口吻。小标题照 MCP 课文写成这一课内容的短语（“只会聊天还不够”“一次搜索怎样完成”），不用“起点 / 方案”这类通用标签；结尾不加收尾标题，直接一段话带到下一课。页面单独看就要能懂：不提自己学习计划里的步骤编号和私有仓库的文件路径，引用位置一律用课名或分组名。
-
 ### Academy 课件风配图
 
 用 `academy-diagram-design` 技能画图时，画法照技能，下面是它留给项目定的部分：
@@ -117,7 +110,7 @@ sidebar_position: 1
 
 ### 代码运行输出
 
-代码围栏加 `run`，紧接一个 `output` 围栏（两段之间空一行），构建时由 `plugins/remark-run-output.js` 合并成带 ▷ 按钮的代码块。`output` 的 meta 写进程状态：`exit=0`（默认）、`exit=1`、`hang`（不退出，需 Ctrl+C）、`empty`（无输出）；再加 `{3,7-9}` 可高亮输出里的第 3、7、8、9 行（1 起数），标出读者该看的位置。输出要先在本地实跑一遍再如实录入。只给完整、能独立运行的示例加 `run`；示意片段（如单独一段 `while` 循环、故意写错的反例）不加。围栏 meta 还可以写 `id=xxx` 给代码块加锚点，正文用 `[文字](#xxx)` 跳转；`run`、`id=`、高亮范围 `{1-3}` 可以同时写。docs / roadmap / blog 通用。
+代码围栏加 `run`，紧接一个 `output` 围栏（两段之间空一行），构建时由 `plugins/remark-run-output.js` 合并成带 ▷ 按钮的代码块。`output` 的 meta 写进程状态：`exit=0`（默认）、`exit=1`、`hang`（不退出，需 Ctrl+C）、`empty`（无输出）；再加 `{3,7-9}` 可高亮输出里的第 3、7、8、9 行（1 起数），标出读者该看的位置。输出要先在本地实跑一遍再如实录入。只给完整、能独立运行的示例加 `run`；示意片段（如单独一段 `while` 循环、故意写错的反例）不加。围栏 meta 还可以写 `id=xxx` 给代码块加锚点，正文用 `[文字](#xxx)` 跳转；`run`、`id=`、高亮范围 `{1-3}` 可以同时写。docs / blog 通用。
 
 ````markdown
 ```python run
@@ -133,7 +126,7 @@ hi
 
 - **提示块**：`:::note / info / tip / important / warning / danger`，标题写成 `:::warning[标题]`（v4 语法，必须用 `[]`）；不写标题时显示中文默认标签。标题写“提示”就用 `:::tip`，写“注意”就用 `:::warning`，别用 `:::info[提示]`。
 - **表格**：竖线不对齐（避免 markdownlint MD060），分隔行写 `| ---- | ---- |`。单元格里有多条并列内容时写 `<ul><li>一</li><li>二</li></ul>`，不用 `<br />` 分行，否则折行和下一条分不清；这种表格自动三列等宽、行距放松。
-- **数学公式**：KaTeX，只在 docs / roadmap 生效，博客没配。
+- **数学公式**：KaTeX，只在 docs 生效，博客没配。
 - **加粗**：`**` 内侧紧挨全角标点、外侧紧挨汉字时不会生效（如 `**连接（Connect）**按钮`），能把标点挪到外面就挪，挪不了改用 `<strong>`。
 - **代码高亮语言**：要用的语言没有高亮时，加进 `docusaurus.config.js` 的 `prism.additionalLanguages`。
 - **SkillHub**：数据在 `src/data/skills.js`。描述是 GitHub 仓库简介（About）的中文意译，原文是中文就照搬；合集仓库的简介不讲单个技能，改用该技能 SKILL.md 的 description，只取“做什么”，不搬触发条件。

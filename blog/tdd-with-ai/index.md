@@ -1,13 +1,13 @@
 ---
-sidebar_position: 5
+slug: tdd-with-ai
 title: AI毁了我的代码，直到我开始TDD
+date: 2026-11-02
+toc_max_heading_level: 2
 description: 用测试驱动开发管住 AI：先写需求文档，让 AI 把需求翻译成测试，再按测试实现功能。
 ---
 
 import requirementGapsClip from './requirement-gaps.mp4';
 import requirementGapsPoster from './requirement-gaps-poster.jpg';
-
-# AI毁了我的代码，直到我开始TDD
 
 前阵子 AI 用我不熟的技术栈写了个功能。最后的结果不能说不能用，但总和我的需求差那么一点点。我想自己调整，可面对几千行陌生框架的代码，根本修不了。
 
@@ -18,6 +18,8 @@ TDD 其实是有些年头的概念了，全称是测试驱动开发。它强调�
 但 AI 时代它的缺点完全不成问题，反正都是 AI 写代码，而优点却愈发突出，因为 AI 经常搞不懂需求是什么。
 
 这篇文章将说明如何使用 TDD，对 AI 生成的代码手拿把掐。
+
+{/* truncate */}
 
 ## 用 Given、When、Then 写需求文档
 

@@ -1,6 +1,6 @@
 # 组件
 
-正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption`、`ChapterNav` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / roadmap / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
+正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption`、`ChapterNav` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
 
 | 组件 | 写法与约定 | 数据 |
 | ---- | ---- | ---- |

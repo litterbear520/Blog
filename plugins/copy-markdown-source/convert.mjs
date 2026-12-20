@@ -347,7 +347,7 @@ function linkUrl(href, ctx) {
   const [p, hash] = href.split('#');
   const anchor = hash ? `#${hash}` : '';
   if (href.startsWith('/')) {
-    if (/^\/(docs|blog|roadmap)(\/|$)/.test(p) && !path.extname(p)) return `${ctx.siteUrl}${p.replace(/\/$/, '')}.md${anchor}`;
+    if (/^\/(docs|blog)(\/|$)/.test(p) && !path.extname(p)) return `${ctx.siteUrl}${p.replace(/\/$/, '')}.md${anchor}`;
     return ctx.siteUrl + href;
   }
   const abs = path.resolve(path.dirname(ctx.file), decodeURIComponent(p));

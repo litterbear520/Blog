@@ -226,7 +226,7 @@ test('docs、博客、路线的每一页都能转换干净', async () => {
       else if (/\.mdx?$/.test(e.name)) files.push(p);
     }
   };
-  ['docs', 'blog', 'roadmap'].forEach((d) => walk(path.join(ROOT, d)));
+  ['docs', 'blog'].forEach((d) => walk(path.join(ROOT, d)));
   const problems = [];
   for (const file of files) {
     const rel = path.relative(ROOT, file);

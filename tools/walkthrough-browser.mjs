@@ -199,7 +199,7 @@ function inspectStep(expected, index) {
   const nav = root.querySelector('[data-walkthrough-nav]').children;
   check(nav[0].disabled === (index === 0), 'previous boundary');
   check(nav[1].disabled === (index === rows.length - 1), 'next boundary');
-  return { failures, checks, viewerHeight: viewer.getBoundingClientRect().height, pageY: scrollY };
+  return { failures, checks, viewerHeight: viewer.getBoundingClientRect().height };
 }
 
 let server, chrome;
@@ -302,19 +302,15 @@ try {
       assert.ok(await evaluate(String.raw`/^# .+\n/.test(window.__copied) && window.__copied.includes('- 原文：') && !window.__copied.includes('<McpWalkthrough')`), `${label}: copied Markdown`);
       await waitFor("[...document.querySelectorAll('[data-copy-md-btn] button:first-child span span')].some((s) => s.textContent === '已复制' && getComputedStyle(s).opacity === '1')");
       report.assertions += copyButton.checks + copyMenu.checks + 3;
-      if (lesson.roadmap) {
-        assert.equal(await evaluate("!!document.querySelector('article a[href*=\"academy.claude.com\"], article a[href*=\"platform.claude.com\"]')"), false, 'reference links removed');
-      }
       let height;
       for (const [index, step] of lesson.data.steps.entries()) {
-        const before = index ? await click('[data-walkthrough-nav] button:last-child') : null;
+        if (index) await click('[data-walkthrough-nav] button:last-child');
         await waitFor(`document.querySelector('[data-walkthrough-step="${index}"] > button').getAttribute('aria-expanded') === 'true'`);
         await sleep(80);
         const result = await evaluate(`(${inspectStep.toString()})(${JSON.stringify(step)},${index})`);
         assert.deepEqual(result.failures, [], `${label} step ${index + 1}`);
         if (height === undefined) height = result.viewerHeight;
         assert.ok(Math.abs(result.viewerHeight - height) < 1, `${label}: stable code viewport`);
-        if (before && lesson.roadmap) assert.ok(Math.abs(result.pageY - before.pageY) < 2, `${label} step ${index + 1}: navigation moved article from ${before.pageY} to ${result.pageY}`);
         report.assertions += result.checks + 1;
         if (index === 1) await capture('step-2');
       }
