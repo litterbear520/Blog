@@ -112,7 +112,7 @@ function check(svg) {
 }
 
 function listedPosts() {
-  const file = path.join(ROOT, 'src', 'pages', 'bloglist.js');
+  const file = path.join(ROOT, 'src', 'data', 'posts.js');
   if (!fs.existsSync(file)) return [];
   return [...fs.readFileSync(file, 'utf8').matchAll(/slug: '([^']+)',[^}]*?swatch: '([^']+)'/g)]
     .map(([, slug, swatch]) => ({ slug, swatch }));

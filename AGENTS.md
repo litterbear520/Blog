@@ -35,10 +35,10 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 | `docs/<分类>/` | 笔记；MCP 课程在 `docs/MCP/<课程名>/` |
 | `roadmap/前言/` | `index.md` 是 `/roadmap` 首页（`slug: /`），子目录是三篇 Anthropic 文章的中译和三篇视频转成的文章，图放同目录 |
 | `src/components/` | 组件，清单见其中的 `README.md` |
-| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
+| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页按作者列的文章）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
 | `src/theme/` | swizzle 覆盖，见下文“主题覆盖” |
 | `src/css/custom.css` | 全局样式和主题令牌 |
-| `src/pages/` | `index.js` 首页、`bloglist.js` 博客列表（`POSTS`）、`skills.js` SkillHub（`/skills`） |
+| `src/pages/` | `index.js` 首页、`bloglist.js` 博客列表（`/bloglist`）、`collection.js` 收藏（`/collection`）、`skills.js` SkillHub（`/skills`） |
 | `plugins/` | `copy-markdown-source/`（构建后给每页生成同名 `.md` 和站点根目录的 `llms.txt`；新组件要在 `convert.mjs` 的 `RENDERERS` 里登记怎么转，单测在 `tools/copy-markdown.test.mjs`）、`remark-run-output.js`（单测在 `tools/plugins.test.mjs`，还会扫全站检查每个 `run` 围栏都配了 `output`）、`remark-eager-lead-image.js`（正文前 4 个块里的第一张图当首屏头图，改成立即加载、高优先级，其余图片保持懒加载；单测同上） |
 | `tools/` | `covers/` 封面流水线；`figure-l10n/` 转载配图汉化；`*.test.mjs` 单测；`walkthrough-browser.mjs` CI 浏览器验证（用 `data-module.mjs` 在 Node 里导入 `src/data/` 的数据文件，数据文件可以引用别的文件） |
 | `.claude/skills/` | `blog-cover`、`lesson`、`note`、`verify-blog`（在线上页面里像读者一样点一遍、留证据），用法见各自 `SKILL.md`。跨项目通用的 `/explain` 和 `academy-diagram-design`（Academy 课件风配图）在全局 `~/.claude/skills/`，是公开技能仓库 littlebear-skills 里那份；在博客里用 `academy-diagram-design` 的约定见下文“Academy 课件风配图” |
@@ -80,13 +80,13 @@ sidebar_position: 1
 
 ### 博客
 
-一篇文章一个文件夹 `blog/<slug>/index.md`，正文图片放同一文件夹，用 `![](./xxx.png)` 相对引用；URL 由 frontmatter 的 `slug` 决定。同时在 `src/pages/bloglist.js` 的 `POSTS` 数组里登记：
+一篇文章一个文件夹 `blog/<slug>/index.md`，正文图片放同一文件夹，用 `![](./xxx.png)` 相对引用；URL 由 frontmatter 的 `slug` 决定。同时在 `src/data/posts.js` 的数组里登记：
 
 ```javascript
 { title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover }
 ```
 
-`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。标签显示在两处：列表卡片的分类标签旁，文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
+`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。别人写的文章（译文和转载）还要在 `src/data/collection.js` 登记到作者名下，作者名照页面上要显示的写：登记了的文章只列在收藏页（`/collection`），博客列表只留自己写的。标签显示在文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 
@@ -101,7 +101,7 @@ sidebar_position: 1
 
 ### 路线页面
 
-`roadmap/` 下新开一条学习线时：docs 形态（非 blog），目录布局和文风都照 `docs/MCP` 课程章节。`roadmap/<项目>/index.mdx` 是课程索引页（`CourseHero` + 学习目标 + 前提条件 + `DocCardList`），分组用不带编号的中文目录（`index.md` 写 `sidebar_position`、`description`、H1、一句话、`DocCardList`），一课一页 `NN-english-slug.mdx`（frontmatter 只写 `description`，H1 是中文课名不带编号）。**不需要**封面、bloglist.js 元数据和 truncate 分隔符。
+`roadmap/` 下新开一条学习线时：docs 形态（非 blog），目录布局和文风都照 `docs/MCP` 课程章节。`roadmap/<项目>/index.mdx` 是课程索引页（`CourseHero` + 学习目标 + 前提条件 + `DocCardList`），分组用不带编号的中文目录（`index.md` 写 `sidebar_position`、`description`、H1、一句话、`DocCardList`），一课一页 `NN-english-slug.mdx`（frontmatter 只写 `description`，H1 是中文课名不带编号）。**不需要**封面、posts.js 元数据和 truncate 分隔符。
 
 文风是课程讲解口吻，用“我们”“您”，句子完整不省主语，每段先给结论再举具体例子，段落之间有过渡句；动画每帧、演练每步的说明同样口吻。小标题照 MCP 课文写成这一课内容的短语（“只会聊天还不够”“一次搜索怎样完成”），不用“起点 / 方案”这类通用标签；结尾不加收尾标题，直接一段话带到下一课。页面单独看就要能懂：不提自己学习计划里的步骤编号和私有仓库的文件路径，引用位置一律用课名或分组名。
 

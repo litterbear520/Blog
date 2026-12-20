@@ -7,7 +7,7 @@ const CONTENT_PATHS = [
   /^roadmap\//,
   /^static\/img\//,
   /^tools\/covers\//,
-  /^src\/pages\/bloglist\.js$/,
+  /^src\/data\/(posts|collection)\.js$/,
   /^\.claude\//,
   /^[^/]+\.md$/,
 ];

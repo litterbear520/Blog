@@ -17,7 +17,7 @@ npm run test:covers                 # 已提交的 SVG 是不是配方渲出来�
 
 1. 复制 `recipes/example.js` 为 `recipes/<slug>.js`，改 `swatch`、`seed`、`draw`
 2. 渲染并看预览，调坐标或换 seed 直到满意
-3. `src/pages/bloglist.js` 的 POSTS 加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`
+3. `src/data/posts.js` 加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`
 4. 在下面的封面清单加一行
 
 ## 文件

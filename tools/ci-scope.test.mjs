@@ -12,7 +12,8 @@ test('只改文章、图片、封面和说明文档时不需要浏览器', () =>
     'static/img/blog/cover-evaluating-voice-agents.svg',
     'tools/covers/recipes/evaluating-voice-agents.js',
     'tools/covers/README.md',
-    'src/pages/bloglist.js',
+    'src/data/posts.js',
+    'src/data/collection.js',
     'AGENTS.md',
   )), false);
 });
@@ -23,6 +24,7 @@ test('改到代码、样式、配置、依赖或 CI 时需要浏览器', () => {
     'src/theme/MDXComponents/index.js',
     'src/components/ProjectCodeViewer/index.js',
     'src/data/mcpWalkthroughs/roots.js',
+    'src/pages/bloglist.js',
     'static/CNAME',
     'docusaurus.config.js',
     'package-lock.json',

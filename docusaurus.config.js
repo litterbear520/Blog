@@ -133,6 +133,7 @@ const config = {
             position: 'left'
           },
           { to: '/bloglist', label: '博文', position: 'left' },
+          { to: '/collection', label: '收藏', position: 'left' },
           { to: '/roadmap', label: '路线', position: 'left' },
           { to: '/skills', label: 'Skills', position: 'left' },
           {

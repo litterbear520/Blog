@@ -36,7 +36,7 @@ argument-hint: "[文章 slug]"
    一张图至多两组东西（常见是“一个大物件 + 叠在上面的墨线”；板面上画的折线算进板面那一组）。先想清楚读者在列表里扫一眼能认出什么，再想它像不像文章：认不出的隐喻再贴切也没用。
    母题库没有的物件，先在配方里用 `d.cut` / `d.brush` / `d.link` 拼；同一物件第二次用到时再提为母题加进 `lib/motifs.js`（局部坐标以 (0,0) 为中心，标称尺寸 600–750）。
    完成标准：隐喻一句话和选定的构图都写下来了。
-2. **选底色。** 文章在 `src/pages/bloglist.js` 里已经登记了 `swatch`（重做封面）就沿用它，除非用户要求换色——换色会连带改变列表里的深浅交替。新文章排在列表最前面：11 个底色（`src/data/swatches.json`）都已经用过，所以在和紧挨着那篇深浅相反的几个里，挑 `src/pages/bloglist.js` 中出现次数最少、又和相邻两篇不同色的。深色是 clay / plum / mineral / olive / fig / sky，浅色是 peach / oat / heather / cactus / coral。选得不对时，第 4 步渲染会打 ⚠。
+2. **选底色。** 文章在 `src/data/posts.js` 里已经登记了 `swatch`（重做封面）就沿用它，除非用户要求换色——换色会连带改变列表里的深浅交替。新文章排在列表最前面：11 个底色（`src/data/swatches.json`）都已经用过，所以在和紧挨着那篇深浅相反的几个里，挑 `src/data/posts.js` 中出现次数最少、又和相邻两篇不同色的。深色是 clay / plum / mineral / olive / fig / sky，浅色是 peach / oat / heather / cactus / coral。选得不对时，第 4 步渲染会打 ⚠。
    完成标准：选定了一个底色，说得出为什么是它。
 3. **写配方。** 复制 `tools/covers/recipes/example.js` 为 `tools/covers/recipes/<slug>.js`，填 `swatch`、`seed`、`draw(d, m)`。先画纸片、后画墨线（后画的压在上面）。用 `d.at({ x, y, s, rot, flip }, () => ...)` 摆位，母题可以旋转、放大、镜像；出画的部分靠位置和缩放收回来，贴边的长线可以给 `d.brush` 加 `trim`。
 4. **渲染并看图。** 运行 `npm run cover -- <slug> --preview`：终端会打印图形范围和越界点数，`tools/covers/.preview/<slug>.png` 是 1000² 画布，`<slug>-card.png` 是列表卡片里的样子。Read 画布图，再跑 `npm run cover -- --sheet` 看它和其他封面放在一起是否统一。逐项核对：
@@ -49,8 +49,8 @@ argument-hint: "[文章 slug]"
    - 纸片之间没有粘连成一块
 
    任一项不过就改坐标 / 缩放 / 换 seed，重渲再看；全部通过才进入下一步。
-5. **登记。** `src/pages/bloglist.js` 的 POSTS 对应条目加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`；`tools/covers/README.md` 封面清单加一行（slug、底色、文件、配方）。重做封面时这两处已有登记，底色没换就不用动。
-   完成标准：`npm run test:covers` 通过（它核对 SVG 是不是配方渲出来的那张、尺寸规则、三处登记是否一致）；新文章的 `git status` 恰好出现配方、SVG、bloglist.js、README 四处改动（加了母题则多一处 `lib/motifs.js`，这时要 `npm run cover -- --all` 重渲，测试会指出哪几张变了），重做封面只有配方和 SVG。
+5. **登记。** `src/data/posts.js` 对应条目加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`；`tools/covers/README.md` 封面清单加一行（slug、底色、文件、配方）。重做封面时这两处已有登记，底色没换就不用动。
+   完成标准：`npm run test:covers` 通过（它核对 SVG 是不是配方渲出来的那张、尺寸规则、三处登记是否一致）；新文章的 `git status` 恰好出现配方、SVG、posts.js、README 四处改动（加了母题则多一处 `lib/motifs.js`，这时要 `npm run cover -- --all` 重渲，测试会指出哪几张变了），重做封面只有配方和 SVG。
 
 最后向用户报告：隐喻一句话、用的构图、底色。预览图在这台机器上用户打不开：把 `<slug>-card.png` 和 `sheet.png` 用 `scp` 放到 Windows 文档里的 html 文件夹（`ssh windows`，`C:/Users/Administrator/Documents/html`），报告里写文件名。
 
