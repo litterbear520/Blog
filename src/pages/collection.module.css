@@ -1,68 +1,57 @@
-/* 配色和字体照 bloglist.module.css */
+/* 卡片配色照 bloglist.module.css；目录的位置和宽度照笔记页侧栏（300px，文字离左边 20px） */
 .page {
-  --text-1: #141413;
-  --text-3: #6b6a66;
-  --line: var(--th-line);
-  --hover: var(--th-fill);
+  --card-bg: #f0eee6;
+  --card-border: #e8e6dc;
+  --cols: 4;
+  --gap: 24px;
+  --top: calc(var(--ifm-navbar-height) + 24px);
 
-  background: var(--ifm-background-color);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1272px);
+  grid-template-areas:
+    'jump title'
+    'jump grid';
+  grid-template-rows: auto 1fr;
+  column-gap: 44px;
+  padding: 40px 48px 120px 0;
   min-height: calc(100vh - var(--ifm-navbar-height));
-  padding-bottom: 120px;
+  background: var(--ifm-background-color);
 }
 
 :global([data-theme='dark']) .page {
-  --text-1: #e8e6dc;
-  --text-3: #8f8e89;
-}
-
-.head {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 72px 32px 40px;
-}
-
-.title {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--text-1);
-  margin: 0;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.wrap {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 72px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 32px;
+  --card-bg: #262521;
+  --card-border: #3a3935;
 }
 
 .jump {
+  grid-area: jump;
   position: sticky;
-  top: calc(var(--ifm-navbar-height) + 24px);
+  top: var(--top);
   align-self: start;
-  max-height: calc(100vh - var(--ifm-navbar-height) - 48px);
+  max-height: calc(100vh - var(--top) - 24px);
   overflow-y: auto;
   scrollbar-width: none;
+  padding: 0 12px 0 20px;
+}
+
+.jump::-webkit-scrollbar {
+  display: none;
 }
 
 .jumpLink {
   display: block;
-  font-family: 'Noto Serif SC', Georgia, serif;
+  padding: 8px 0;
+  font-family: var(--ifm-heading-font-family);
   font-size: 1.0625rem;
   line-height: 1.4;
-  padding: 7px 0;
-  color: var(--text-3);
+  color: var(--th-text-3);
   white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 .jumpLink:hover,
 .jumpActive {
-  color: var(--text-1);
+  color: var(--th-text);
   text-decoration: none;
 }
 
@@ -70,118 +59,256 @@
   font-weight: 600;
 }
 
+.jumpLink:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.title {
+  grid-area: title;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--th-text);
+  margin: 0 0 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 48px var(--gap);
+}
+
 .section {
-  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  grid-column: span var(--s4);
+  scroll-margin-top: var(--top);
+  outline: none;
 }
 
 .author {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: 1.625rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.375rem;
   font-weight: 700;
-  color: var(--text-1);
-  margin: 0 0 16px;
-  letter-spacing: -0.01em;
+  color: var(--th-text);
+  margin: 0 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.item {
+.cards {
+  flex: 1;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 12px 8px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(var(--s4), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
   color: inherit;
-  transition: background-color 0.2s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.item:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.item:hover {
-  background: var(--hover);
+.card:hover {
+  color: inherit;
   text-decoration: none;
-  color: inherit;
+  box-shadow: 0 16px 40px -8px rgba(20, 20, 19, 0.12), 0 4px 12px -2px rgba(20, 20, 19, 0.06);
 }
 
-.thumb {
+:global([data-theme='dark']) .card:hover {
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.4), 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .cover img {
+    transform: scale(1.05);
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 2px;
+}
+
+.cover {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
+  display: block;
+  height: 136px;
   overflow: hidden;
 }
 
-.thumb img {
+.cover img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 5px;
+  padding: 16px 0;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.itemTitle {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-1);
-  line-height: 1.5;
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 20px;
 }
 
 .date {
-  font-size: 0.8125rem;
-  color: var(--text-3);
-  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--th-text-3);
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 860px) {
-  .head {
-    padding: 40px 16px 20px;
+.cardTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--th-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 两列：篇数多的作者每行两张 */
+@media (max-width: 1279px) {
+  .page {
+    --cols: 2;
+  }
+
+  .section {
+    grid-column: span var(--s2);
+  }
+
+  .cards {
+    grid-template-columns: repeat(var(--s2), minmax(0, 1fr));
+  }
+}
+
+/* 和顶栏一起在 996px 换成手机排法：标题、吸顶的横向作者栏、文章 */
+@media (max-width: 996px) {
+  .page {
+    --top: calc(var(--ifm-navbar-height) + 48px + 16px);
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'jump'
+      'grid';
+    grid-template-rows: auto auto 1fr;
+    padding: 32px 16px 80px;
   }
 
   .title {
     font-size: 2.25rem;
-  }
-
-  .wrap {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 0 16px;
+    margin-bottom: 16px;
   }
 
   .jump {
     top: var(--ifm-navbar-height);
     z-index: 1;
+    display: flex;
     height: 48px;
     max-height: none;
-    background: var(--ifm-background-color);
-    display: flex;
-    align-items: center;
+    margin: 0 -16px 24px;
+    padding: 0 16px;
     gap: 20px;
     overflow-x: auto;
     overflow-y: hidden;
-    border-bottom: 1px solid var(--line);
+    background: var(--ifm-background-color);
+    border-bottom: 1px solid var(--th-line);
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 24px), transparent);
   }
 
   .jumpLink {
-    font-size: 0.9375rem;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
     padding: 0;
+    font-size: 0.9375rem;
+  }
+}
+
+/* 手机：一行一篇 */
+@media (max-width: 600px) {
+  .grid,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .item {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 2px 14px;
+  .grid {
+    gap: 36px;
   }
 
-  .thumb {
-    width: 40px;
-    height: 40px;
-    grid-row: span 2;
+  .section {
+    grid-column: 1 / -1;
   }
 
-  .date {
-    grid-column: 2;
-    grid-row: 2;
+  .cards {
+    gap: 0;
+  }
+
+  .card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--th-line);
+    border-radius: 0;
+  }
+
+  .card:last-child {
+    border-bottom: 1px solid var(--th-line);
+  }
+
+  .card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .cover {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+
+  .cover img {
+    padding: 6px;
+  }
+
+  .body {
+    padding: 0;
+    gap: 2px;
+    flex-direction: column-reverse;
+  }
+
+  .cardTitle {
+    font-size: 1rem;
+    line-height: 1.5;
   }
 }
