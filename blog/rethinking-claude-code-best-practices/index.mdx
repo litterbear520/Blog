@@ -579,7 +579,7 @@ Follow it yourself in a fresh clone and fix the steps that don't work. If someth
 
 现在测试有了，运行应用的方法也有了，可前提是 Claude 在宣布完工前真去跑了才行。最省事的办法是在提示词里提要求：写明什么叫完成，并让它把真实输出贴出来——毕竟你没在旁边看着。你也可以用 `/goal` 设一个[目标](https://code.claude.com/docs/en/goal)，让模型在每轮结束后判断有没有达标。
 
-但说到底，提示词没法保证模型一定照做，长 session 经过上下文压缩后，你的要求还可能丢掉。所以对于*非跑不可*的检查，就得上 [hook](https://code.claude.com/docs/en/hooks)——它就是由 Claude Code 在指定时机自动执行的脚本。它能给你极大的掌控力：什么时候触发、检查什么，全由你说了算。比如每次 Claude 编辑文件就自动跑 linter，或者在它准备停下来时自动跑测试。
+但说到底，提示词没法保证模型一定照做，长 session 经过上下文压缩后，你的要求还可能丢掉。所以对于非跑不可的检查，就得上 [hook](https://code.claude.com/docs/en/hooks)——它就是由 Claude Code 在指定时机自动执行的脚本。它能给你极大的掌控力：什么时候触发、检查什么，全由你说了算。比如每次 Claude 编辑文件就自动跑 linter，或者在它准备停下来时自动跑测试。
 
 一旦测试没过，Claude 会看到哪里还坏着，然后自己回去接着修。
 
