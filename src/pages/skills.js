@@ -49,7 +49,7 @@ export default function SkillsPage() {
         </div>
 
         <section className={styles.grid}>
-          {filtered.map((skill, i) => (
+          {filtered.map((skill) => (
             <SkillCard
               key={skill.id}
               skill={skill}
@@ -57,7 +57,6 @@ export default function SkillsPage() {
               onToggle={() =>
                 setExpandedId(expandedId === skill.id ? null : skill.id)
               }
-              delay={Math.min(i, 5) * 100}
             />
           ))}
         </section>

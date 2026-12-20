@@ -65,7 +65,6 @@ export default function BlogListPage() {
               key={post.slug}
               to={`/blog/${post.slug}`}
               className={styles.card}
-              style={{ '--delay': `${Math.min(i, 5) * 120}ms` }}
             >
               <div
                 className={styles.cardVisual}

@@ -41,12 +41,11 @@ function CopyButton({ command }) {
   );
 }
 
-export default function SkillCard({ skill, expanded, onToggle, delay }) {
+export default function SkillCard({ skill, expanded, onToggle }) {
   const detailId = useId();
   return (
     <article
       className={clsx(styles.card, expanded && styles.cardExpanded)}
-      style={{ '--delay': `${delay}ms` }}
       onClick={onToggle}
     >
       <h2 className={styles.cardName}>
