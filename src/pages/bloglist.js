@@ -9,6 +9,14 @@ import REPOSTS from '../data/reposts';
 
 const POSTS = [
   {
+    title: '重新审视 Claude Code 最佳实践',
+    date: '2026-12-20',
+    slug: 'rethinking-claude-code-best-practices',
+    category: 'AI',
+    swatch: 'plum',
+    cover: '/img/blog/cover-rethinking-claude-code-best-practices.svg',
+  },
+  {
     title: '面向编码 Agent 的测试',
     date: '2026-12-19',
     slug: 'testing-coding-agents',

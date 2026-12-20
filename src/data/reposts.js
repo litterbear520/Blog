@@ -1,4 +1,5 @@
 export default {
+  'rethinking-claude-code-best-practices': '译文',
   'testing-coding-agents': '译文',
   'claude-code-build-apps': '译文',
   'voice-agents-primer': '译文',
