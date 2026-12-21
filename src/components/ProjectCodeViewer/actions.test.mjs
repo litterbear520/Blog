@@ -118,7 +118,7 @@ test('docs and blog entrypoints all use the supported adapters', { skip: !comple
   });
   const pages = ['docs/', 'blog/'].flatMap((dir) => walk(new URL(dir, repo)));
   const supported = {
-    CodeWalkthrough: ['unittest', 'codeObject', 'frame', 'iterator', 'iteratorLoop', 'generator', 'generatorNode', 'timerClass', 'addStr', 'decoratorInClass', 'pythonExit', 'classDef', 'classDis', 'lessFor', 'tryFinally', 'atexitModule', 'descriptor'],
+    CodeWalkthrough: ['unittest', 'codeObject', 'frame', 'iterator', 'iteratorLoop', 'generator', 'generatorNode', 'timerClass', 'addStr', 'decoratorInClass', 'pythonExit', 'classDef', 'classDis', 'lessFor', 'tryFinally', 'atexitModule', 'descriptor', 'garbageCollection'],
     McpWalkthrough: ['sampling', 'notifications', 'roots'],
   };
   const found = [];

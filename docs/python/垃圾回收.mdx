@@ -1,0 +1,264 @@
+import CodeWalkthrough from '@site/src/components/CodeWalkthrough';
+import Diagram from '@site/src/components/Diagram';
+
+# 垃圾回收
+
+这篇文章呢，我们来简单聊一下 Python 中垃圾回收，也就是 garbage collection 的机制。那这个话题呢，来自于我知识星球上一个朋友的提问啊，我把他的代码简化了一下，放到了这里。
+
+## unreachable 对象的回收疑问
+
+这个 `TreeNode` 就是一个标准二叉树的节点啊，有父节点，还有左右子节点。我们建立两个节点，然后让 `node1` 的左是 `node2`，然后 `node2` 的父是 `node1`。接下来我们把两个变量都删除掉。大家注意，在删除掉这两个变量之后，我们在 Python 里就没有办法拿到这两个节点了。那这种我们已经没有办法再获取的对象，叫做 unreachable objects。我们可以通过手动地进行 `gc.collect()`，进行垃圾回收。大家可以看到我们回收了两个 object，也就是 `node1` 和 `node2` 对应的这个 object。
+
+<CodeWalkthrough variant="garbageCollection" step={1} />
+
+那他的问题就是，明明这些 object 都已经 unreachable 了，你都拿不到它了，怎么垃圾回收机制还有能力回收它们呢？他说他还看了文档，说垃圾回收有 generation 这个概念，这个概念是什么意思呢？那这篇文章呢，我们就尽量把这几个事情讲清楚。
+
+## 引用计数的回收方式
+
+那在讲这些事之前，我们先介绍一下 Python 最基本的垃圾回收机制，也就是[引用计数](./循环引用.md#引用计数的工作原理)。在 Python 中，每当你建立了一个新的 object，Python 都会帮你数着这个 object 上面有多少个引用。比如说在运行完第 9 行之后，我新建的这个 `TreeNode` object 上面就有一个引用，就是 `node1` 这个 variable。当然大家在写 Python 的时候呢，你是不用考虑引用的事的，因为引用的增加跟减少都是 CPython 内部帮你处理好了的。
+
+那如果我们在建立这个 object 之后，直接把它 delete 掉，这个 object 上面的引用就变成 0 了，因为没有变量再指向它了。当一个对象的引用变成 0 的时候，它就会被自动回收。这个自动回收是不涉及我们后面说的那个比较复杂的垃圾回收机制的，它就是一个简单的计数：哦，到 0 了，用不着了，free 掉。
+
+<CodeWalkthrough variant="garbageCollection" step={2} />
+
+但是这个简单的引用计数，有一个实际的问题。我们看，当我们建立了 `node2`，然后让 `node2` 的 `.parent` 等于 `node1` 的时候，`node1` 的这个对象就有两个引用了。一个引用是 `node1`，还有一个引用的是 `node2.parent`。那如果仅仅如此，也是无所谓的。因为 `node2` 的这个 `TreeNode` 上面只有一个引用，是 `node2`。当我们删除 `node2` 的时候，`node2` 指向的那个对象就被回收了，因为它身上的引用是 0 了。它被回收的时候，它对 `node1` 的引用就没有了。那由于我们提前 delete 了 `node1`，所以 `node1` 那个对象引用也变成 0 了。所以这两个对象还是成功地被自动回收了。我们看，在没有第 11 行代码的情况下，unreachable objects 是 0。
+
+<CodeWalkthrough variant="garbageCollection" step={3} />
+
+## 循环引用的回收难题
+
+但是这行代码就让事情变得更加复杂了。因为这时候 `node1` 里面又包含了一个对 `node2` 的引用，所以现在 `node1` 对应的这个 object 有两个引用，一个是 `node1`，一个是 `node2.parent`。而 `node2` 这个 object 也有两个引用，一个是 `node2`，一个是 `node1.left`。这种情况我们就叫做[循环引用](./循环引用.md#循环引用的问题)。那我们现在是最简单的循环引用，这个环里面只有两个 object，在实际程序里这个环可能很大，有很多个 object。
+
+<CodeWalkthrough variant="garbageCollection" step={4} nav />
+
+那循环引用呢，就导致了下面这个问题。即便我们把 `node1` 跟 `node2` 都删掉了，这两个对象依然是身上有引用的，它们彼此引用着对方。所以尽管我们在程序里已经没有办法获取这两个对象了，但是由于这两个对象身上都有引用存在，所以它们还占着内存，它们还在那。
+
+<Diagram variant="gcReferenceCycle" />
+
+这个时候呢，就要引入一个相对更加复杂的垃圾回收机制啊，也就是我们这里写的 `gc.collect()`。那这个垃圾回收，核心就是针对这些循环引用所进行的垃圾回收。它就是去判断现在存在的对象，是不是所有的引用都是这种循环引用。如果是的话，它就可以被 free 掉了。
+
+那检测循环引用的方法相对来说是比较复杂的，我们这篇文章先不讲。我们先去回答一下知识星球这个朋友的提问：这两个对象你都拿不到了，你是怎么判断循环引用以及把它们回收的呢？
+
+## 容器与非容器的区别
+
+那在聊这件事之前呢，我们先讲一个小概念啊，叫做 container，也就是容器。所谓容器，就是可以引用其他对象的对象。比如说 list，比如说 dictionary，比如说我们这里自定义的 object，有 attribute 的 object，这些东西都叫 container。那什么东西不是 container 呢？比如说 int，对吧？比如说 string。这些对象呢，它不引用其他的对象，它就不是 container。那这些对象就不存在循环引用的问题。
+
+那如果你去读一下 CPython 的[源代码](https://github.com/python/cpython/tree/6a80664ef1200008d5beb1584e03d779ef30cc58)，你就会发现，容器和非容器在建立的时候，它是不太一样的。比如说我们这里的 long object，也就是 integer，它在建立的时候是使用的 `PyObject_Malloc` 来获取的内存。
+
+```c title="Objects/longobject.c" showLineNumbers=140 {19-20}
+PyLongObject *
+_PyLong_New(Py_ssize_t size)
+{
+    assert(size >= 0);
+    PyLongObject *result;
+    if (size > (Py_ssize_t)MAX_LONG_DIGITS) {
+        PyErr_SetString(PyExc_OverflowError,
+                        "too many digits in integer");
+        return NULL;
+    }
+    /* Fast operations for single digit integers (including zero)
+     * assume that there is always at least one digit present. */
+    Py_ssize_t ndigits = size ? size : 1;
+    /* Number of bytes needed is: offsetof(PyLongObject, ob_digit) +
+       sizeof(digit)*size.  Previous incarnations of this code used
+       sizeof() instead of the offsetof, but this risks being
+       incorrect in the presence of padding between the header
+       and the digits. */
+    result = PyObject_Malloc(offsetof(PyLongObject, long_value.ob_digit) +
+                             ndigits*sizeof(digit));
+```
+
+而容器类型的 object，比如说 list，它使用的是 `PyObject_GC_New`。这个 GC 就代表 garbage collection。也就是说，所有容器类型的 object，在建立的时候就要告诉它，你是一个容器，你要被 garbage collection 所意识到。
+
+```c title="Objects/listobject.c" showLineNumbers=179 {2}
+    {
+        op = PyObject_GC_New(PyListObject, &PyList_Type);
+        if (op == NULL) {
+            return NULL;
+        }
+    }
+```
+
+那这个 `PyObject_GC_New`，最后调用的是这个 `gc_alloc`。
+
+```c title="Modules/gcmodule.c" showLineNumbers=2314 {5}
+PyObject *
+_PyObject_GC_New(PyTypeObject *tp)
+{
+    size_t presize = _PyType_PreHeaderSize(tp);
+    PyObject *op = gc_alloc(_PyObject_SIZE(tp), presize);
+    if (op == NULL) {
+        return NULL;
+    }
+    _PyObject_Init(op, tp);
+    return op;
+}
+```
+
+而这个 `gc_alloc` 里面，最终调用的还是这个 `PyObject_Malloc`。它拿内存的方式和非容器的 object 是一样的，只不过这个 size 略有不同。我们可以看到，在这个 `gc_alloc` 里面有一个 `_PyObject_GC_Link`。
+
+```c title="Modules/gcmodule.c" showLineNumbers=2295 {9,16}
+static PyObject *
+gc_alloc(size_t basicsize, size_t presize)
+{
+    PyThreadState *tstate = _PyThreadState_GET();
+    if (basicsize > PY_SSIZE_T_MAX - presize) {
+        return _PyErr_NoMemory(tstate);
+    }
+    size_t size = presize + basicsize;
+    char *mem = PyObject_Malloc(size);
+    if (mem == NULL) {
+        return _PyErr_NoMemory(tstate);
+    }
+    ((PyObject **)mem)[0] = NULL;
+    ((PyObject **)mem)[1] = NULL;
+    PyObject *op = (PyObject *)(mem + presize);
+    _PyObject_GC_Link(op);
+    return op;
+}
+```
+
+这个函数就是用来初始化它垃圾回收相关的属性的。
+
+```c title="Modules/gcmodule.c" showLineNumbers=2265 {9-10}
+void
+_PyObject_GC_Link(PyObject *op)
+{
+    PyGC_Head *g = AS_GC(op);
+    assert(((uintptr_t)g & (sizeof(uintptr_t)-1)) == 0);  // g must be correctly aligned
+
+    PyThreadState *tstate = _PyThreadState_GET();
+    GCState *gcstate = &tstate->interp->gc;
+    g->_gc_next = 0;
+    g->_gc_prev = 0;
+```
+
+## 垃圾回收找到对象的方式
+
+我们看 list object 在拿完内存之后，要做一个 `_PyObject_GC_TRACK`。
+
+```c title="Objects/listobject.c" showLineNumbers=195 {3}
+    Py_SET_SIZE(op, size);
+    op->allocated = size;
+    _PyObject_GC_TRACK(op);
+    return (PyObject *) op;
+}
+```
+
+而这个 track，就是把这个 object 放到垃圾回收的一个双向链表里。
+
+```c title="Include/internal/pycore_object.h" showLineNumbers=212 {4-7}
+    PyInterpreterState *interp = _PyInterpreterState_GET();
+    PyGC_Head *generation0 = interp->gc.generation0;
+    PyGC_Head *last = (PyGC_Head*)(generation0->_gc_prev);
+    _PyGCHead_SET_NEXT(last, gc);
+    _PyGCHead_SET_PREV(gc, last);
+    _PyGCHead_SET_NEXT(gc, generation0);
+    generation0->_gc_prev = (uintptr_t)gc;
+}
+```
+
+也就是说，每建立一个新的容器，我就把这个容器啊，扔到了一个垃圾回收专门的链表里。这就是为什么尽管我们的 Python 程序已经找不到这个 object，垃圾回收还是能找得着。因为建立的时候就告诉了这个 garbage collection，这块有一个 object，你注意点它。那每一次触发垃圾回收的时候，垃圾回收都会从所有的这些容器里面去找，看看哪个容器只剩下循环引用了，然后把这个容器释放。这我们就回答了第一个问题啊，垃圾回收是怎么拿到这个 object 的。
+
+## generation 存在的意义
+
+那第二个问题呢，是有关 generation。他说我看 Python 的[官方文档](https://docs.python.org/3/library/gc.html#gc.collect)里面，这块有一个东西叫做 generation。什么叫 generation 呢？它存在的意义是什么？我们看在刚才 track 的代码里面，就有这个 `generation0`，对吧？我们是把这个 object 放到 generation 0 里面的。
+
+那我们先来讲为什么要有 generation。因为人们发现，在实际编程的过程中，有大量的 object 生命周期非常短，用完就可以扔了。而有少部分的变量生命周期非常长，一时半会且扔不掉呢。如果我们把所有的 container 都放到一个链表里，一直找这个链表，我们每找一次，那些生命周期很长的对象都会被检查一遍，而判断循环引用是一个比较耗时的事情。那随着程序的进展，这些生命周期很长的对象可能越来越多，就导致我们每一次垃圾回收都很慢。因为对一些我们已经检查了好几次，知道它已经存活了挺久的 object，我们还在不停地检查它。那如果只是简单地把垃圾回收的频率调低，那些大量出现的短生命周期的 object 又不能及时地得到回收。正是为了去解决这个问题，就出现了 generation。
+
+## generation 的触发条件
+
+这个 generation 的理念就是，当你新建一个容器 object 的时候，我永远把它先放到 generation 0 里面。当 generation 0 里面的对象数量超过一定阈值的时候，开启 garbage collection。
+
+```c title="Modules/gcmodule.c" showLineNumbers=2275 {2}
+    gcstate->generations[0].count++; /* number of allocated GC objects */
+    if (gcstate->generations[0].count > gcstate->generations[0].threshold &&
+        gcstate->enabled &&
+        gcstate->generations[0].threshold &&
+        !gcstate->collecting &&
+        !_PyErr_Occurred(tstate))
+    {
+        _Py_ScheduleGC(tstate->interp);
+    }
+}
+```
+
+在做 garbage collection 的时候，它会去选择做哪个 generation 的 collection。这里程序会从高到低去检测每个 generation 是不是应该做垃圾回收了，也就是先检查 generation 2，然后检查 1，最后检查 0。检查的条件就是这个 generation 的 count 是不是大于这个阈值了。
+
+```c title="Modules/gcmodule.c" showLineNumbers=1431 {9-10}
+static Py_ssize_t
+gc_collect_generations(PyThreadState *tstate)
+{
+    GCState *gcstate = &tstate->interp->gc;
+    /* Find the oldest generation (highest numbered) where the count
+     * exceeds the threshold.  Objects in the that generation and
+     * generations younger than it will be collected. */
+    Py_ssize_t n = 0;
+    for (int i = NUM_GENERATIONS-1; i >= 0; i--) {
+        if (gcstate->generations[i].count > gcstate->generations[i].threshold) {
+```
+
+这里注意一下，generation 0、1、2 的 count 意义是不一样的。我们前面介绍了，generation 0 的 count 就是有多少个新容器。也就是说，这个新容器的数量超过了阈值，就会触发垃圾回收。而 generation 1 跟 2 的 count，代表上一个 generation 运行了多少次。也就是运行一次 generation 0 的垃圾回收，generation 1 的 count 只加 1，不代表 generation 1 里面对象的数量。
+
+```c title="Modules/gcmodule.c" showLineNumbers=1222 {2-3}
+    /* update collection and allocation counters */
+    if (generation+1 < NUM_GENERATIONS)
+        gcstate->generations[generation+1].count += 1;
+    for (i = 0; i <= generation; i++)
+        gcstate->generations[i].count = 0;
+```
+
+每一次在进行垃圾回收检查的时候，都会把所有比当前 generation 年轻的 generation 里面的所有对象，给合并到当前 generation 里，然后进行一次检查。也就是说，在进行一次 generation 2 的检查之后，generation 1 跟 generation 0 里面都没有东西啦，没有被回收掉的对象，全都放到了 generation 2 里面。
+
+```c title="Modules/gcmodule.c" showLineNumbers=1228 {2-4}
+    /* merge younger generations with one we are currently collecting */
+    for (i = 0; i < generation; i++) {
+        gc_list_merge(GEN_HEAD(gcstate, i), GEN_HEAD(gcstate, generation));
+    }
+
+    /* handy references */
+    young = GEN_HEAD(gcstate, generation);
+    if (generation < NUM_GENERATIONS-1)
+        old = GEN_HEAD(gcstate, generation+1);
+    else
+        old = young;
+    validate_list(old, collecting_clear_unreachable_clear);
+```
+
+那在当前版本的 CPython 当中，generation 0、1、2 的阈值分别是 700、10 和 10。也就是每建立 700 个容器，触发一次 generation 0 的垃圾回收，每 10 次 generation 0 的垃圾回收，触发一次 generation 1 的垃圾回收，每 10 次 generation 1 的垃圾回收，触发一次 generation 2 的垃圾回收。
+
+```c title="Include/internal/pycore_runtime_init.h" showLineNumbers=100 {5-7}
+        .gc = { \
+            .enabled = 1, \
+            .generations = { \
+                /* .head is set in _PyGC_InitState(). */ \
+                { .threshold = 700, }, \
+                { .threshold = 10, }, \
+                { .threshold = 10, }, \
+            }, \
+        }, \
+```
+
+:::info[新版本的阈值和分代]
+700 是 Python 3.12 及以前的数字。从 3.13 起，generation 0 的阈值改成了 2000，generation 1 和 2 还是 10，运行 `gc.get_threshold()` 可以看到。只有 3.14.0 到 3.14.4 例外：这几版换成了只有 young 和 old 两代的增量回收，从 3.14.5 起又[改回了三代](https://docs.python.org/3.14/whatsnew/3.14.html#garbage-collection)。
+:::
+
+## generation 2 的优化机制
+
+我们注意到，如果按这个方式进行垃圾回收，在我们产生容器变量速度基本不变的情况下，每一级别的垃圾回收，它的频率基本是一致的。但是这会带来一个问题。这个问题出在我们的 final generation，也就是 generation 2 里面。我们可以想象，随着程序的运行，我们的长生命周期对象是有可能越来越多的。也就是说，generation 2 里面的对象的数量可能是越来越多的。如果我们保持对 generation 2 的垃圾回收检测的频率不变，而 generation 2 里面的对象数量又越来越多，就可能会导致我们单位时间内，做垃圾回收的时间占比越来越大。这样的结果呢，就是我们程序越跑越慢，对吧？不是很理想。
+
+那即便 generation 2 的对象没有越来越多，我们在每一次对 generation 2 进行垃圾回收的时候，也是在不停地检查我们之前已经检查过的对象。这些对象大概率是不会被垃圾回收的。这个结果依然不是很理想。
+
+所以 CPython 呢，还引入了另外一个优化机制。对于 final generation，也就是 generation 2，只有在没有检测过的对象数量占总对象数量的 25% 以上的时候，才开启这个 generation 的垃圾回收。
+
+```c title="Modules/gcmodule.c" showLineNumbers=1477 {1-2}
+            if (i == NUM_GENERATIONS - 1
+                && gcstate->long_lived_pending < gcstate->long_lived_total / 4)
+                continue;
+            n = gc_collect_with_callback(tstate, i);
+            break;
+```
+
+<Diagram variant="gcGenerations" />
+
+以上呢，就是我们对 CPython 垃圾回收机制的一个简单介绍，希望这个介绍可以解答这位同学的疑惑啊。好，那这篇文章就到这里。
