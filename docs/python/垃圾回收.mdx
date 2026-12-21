@@ -3,7 +3,7 @@ import Diagram from '@site/src/components/Diagram';
 
 # 垃圾回收
 
-这篇文章呢，我们来简单聊一下 Python 中垃圾回收，也就是 garbage collection 的机制。那这个话题呢，来自于我知识星球上一个朋友的提问啊，我把他的代码简化了一下，放到了这里。
+这篇文章呢，我们来简单聊一下 Python 中垃圾回收，也就是 garbage collection 的机制。
 
 ## unreachable 对象的回收疑问
 
@@ -11,7 +11,7 @@ import Diagram from '@site/src/components/Diagram';
 
 <CodeWalkthrough variant="garbageCollection" step={1} />
 
-那他的问题就是，明明这些 object 都已经 unreachable 了，你都拿不到它了，怎么垃圾回收机制还有能力回收它们呢？他说他还看了文档，说垃圾回收有 generation 这个概念，这个概念是什么意思呢？那这篇文章呢，我们就尽量把这几个事情讲清楚。
+那问题就是，明明这些 object 都已经 unreachable 了，你都拿不到它了，怎么垃圾回收机制还有能力回收它们呢？文档里还说，垃圾回收有 generation 这个概念，这个概念是什么意思呢？那这篇文章呢，我们就尽量把这几个事情讲清楚。
 
 ## 引用计数的回收方式
 
@@ -37,7 +37,7 @@ import Diagram from '@site/src/components/Diagram';
 
 这个时候呢，就要引入一个相对更加复杂的垃圾回收机制啊，也就是我们这里写的 `gc.collect()`。那这个垃圾回收，核心就是针对这些循环引用所进行的垃圾回收。它就是去判断现在存在的对象，是不是所有的引用都是这种循环引用。如果是的话，它就可以被 free 掉了。
 
-那检测循环引用的方法相对来说是比较复杂的，我们这篇文章先不讲。我们先去回答一下知识星球这个朋友的提问：这两个对象你都拿不到了，你是怎么判断循环引用以及把它们回收的呢？
+那检测循环引用的方法相对来说是比较复杂的，我们这篇文章先不讲。我们先去回答一下前面的问题：这两个对象你都拿不到了，你是怎么判断循环引用以及把它们回收的呢？
 
 ## 容器与非容器的区别
 
@@ -162,7 +162,7 @@ _PyObject_GC_Link(PyObject *op)
 
 ## generation 存在的意义
 
-那第二个问题呢，是有关 generation。他说我看 Python 的[官方文档](https://docs.python.org/3/library/gc.html#gc.collect)里面，这块有一个东西叫做 generation。什么叫 generation 呢？它存在的意义是什么？我们看在刚才 track 的代码里面，就有这个 `generation0`，对吧？我们是把这个 object 放到 generation 0 里面的。
+那第二个问题呢，是有关 generation。我们看 Python 的[官方文档](https://docs.python.org/3/library/gc.html#gc.collect)里面，这块有一个东西叫做 generation。什么叫 generation 呢？它存在的意义是什么？我们看在刚才 track 的代码里面，就有这个 `generation0`，对吧？我们是把这个 object 放到 generation 0 里面的。
 
 那我们先来讲为什么要有 generation。因为人们发现，在实际编程的过程中，有大量的 object 生命周期非常短，用完就可以扔了。而有少部分的变量生命周期非常长，一时半会且扔不掉呢。如果我们把所有的 container 都放到一个链表里，一直找这个链表，我们每找一次，那些生命周期很长的对象都会被检查一遍，而判断循环引用是一个比较耗时的事情。那随着程序的进展，这些生命周期很长的对象可能越来越多，就导致我们每一次垃圾回收都很慢。因为对一些我们已经检查了好几次，知道它已经存活了挺久的 object，我们还在不停地检查它。那如果只是简单地把垃圾回收的频率调低，那些大量出现的短生命周期的 object 又不能及时地得到回收。正是为了去解决这个问题，就出现了 generation。
 
@@ -261,4 +261,4 @@ gc_collect_generations(PyThreadState *tstate)
 
 <Diagram variant="gcGenerations" />
 
-以上呢，就是我们对 CPython 垃圾回收机制的一个简单介绍，希望这个介绍可以解答这位同学的疑惑啊。好，那这篇文章就到这里。
+以上呢，就是我们对 CPython 垃圾回收机制的一个简单介绍。好，那这篇文章就到这里。
