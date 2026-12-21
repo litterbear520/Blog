@@ -28,7 +28,7 @@ MCP 两门课的最后一页是单选测验。一次只显示一道题，读者�
   node -e 'import("./tools/data-module.mjs").then(async (m) => { const d = await m.importDataModule(process.cwd() + "/src/data/mcpIntroQuiz.js"); for (const q of d.default) console.log(q.options[q.answer].replaceAll("`", "")); })' > "$E/answers.txt"
   ```
 
-- “读结果”指 `agent-browser --session verify-blog eval 'document.querySelector("article [role=status]").innerText' > "$E/result-<步骤>.json"`，读之前先 `wait --fn '!!document.querySelector("article [role=status]")'`。
+- “读结果”指 `$V/ab.sh --session verify-blog eval 'document.querySelector("article [role=status]").innerText' > "$E/result-<步骤>.json"`，读之前先 `wait --fn '!!document.querySelector("article [role=status]")'`。
 
 步骤：
 
@@ -49,7 +49,7 @@ MCP 两门课的最后一页是单选测验。一次只显示一道题，读者�
 
   读结果存成 `result-pass.json`：含“您已通过”“您答对了 6 题中的 6 题”“您的得分 100%”。截图 `after-pass.png`。
 - **高级课。** 打开高级课的测验页，答案换成 `mcpAdvancedQuiz.js` 的，走一遍“全部答对”：结果是“您答对了 10 题中的 10 题”。题数以题库为准，题库改了题数，这里跟着变。
-- **收尾。** `agent-browser --session verify-blog errors > "$E/errors.txt"`，应为空。
+- **收尾。** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`，应为空。
 
 ## Gotchas
 

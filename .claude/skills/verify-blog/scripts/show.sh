@@ -21,7 +21,7 @@ esac
 
 json() { python3 -I -c 'import json, sys; print(json.dumps(sys.argv[1], ensure_ascii=False))' "$1"; }
 
-found=$(agent-browser --session verify-blog eval "(async () => {
+found=$("$(dirname "$0")/ab.sh" --session verify-blog eval "(async () => {
   const text = $(json "$text");
   const deadline = Date.now() + 10000;
   let i, el;

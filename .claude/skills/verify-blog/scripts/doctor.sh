@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 驱动之前的只读检查：线上站点值不值得驱动。不开浏览器，不写文件。
+# 驱动之前的只读检查：线上站点值不值得驱动，Mac 上的浏览器能不能用。不开浏览器，不写文件。
 #
 #   .claude/skills/verify-blog/scripts/doctor.sh                  # 开会话之前；期望线上包含本地 HEAD
 #   .claude/skills/verify-blog/scripts/doctor.sh <提交号>         # 期望线上包含这个提交
@@ -46,28 +46,18 @@ for path in / /bloglist/; do
   if [ "$code" = 200 ]; then ok "$path 返回 200"; else fail "$path 返回 ${code:-无应答}"; fi
 done
 
-if ! command -v agent-browser >/dev/null; then
-  fail "找不到 agent-browser"
+# 浏览器在 Mac 上开（ab.sh），这里经 ssh 读 Mac 上的会话
+if ! list=$("$(dirname "$0")/ab.sh" session list 2>&1); then
+  fail "Mac 上的 agent-browser 用不了：${list##*$'\n'}"
 else
-  sessions=$(agent-browser session list 2>/dev/null | sed -n 's/^  *//p')
+  sessions=$(printf '%s\n' "$list" | sed -n 's/^  *//p')
   others=$(printf '%s\n' "$sessions" | grep -cvx -e "$session" -e '')
   if printf '%s\n' "$sessions" | grep -qx "$session"; then
-    if [ $own = 1 ]; then ok "本轮的 $session 会话在"; else fail "已有名为 $session 的浏览器会话：另一轮验证可能正在用它，别驱动也别关它"; fi
+    if [ $own = 1 ]; then ok "本轮的 $session 会话在"; else fail "Mac 上已有名为 $session 的浏览器会话：另一轮验证可能正在用它，别驱动也别关它"; fi
   else
     if [ $own = 1 ]; then fail "本轮的 $session 会话不在了：照 SKILL.md 第 3 步重新开"; else ok "$session 会话空闲"; fi
   fi
-  if [ $own = 0 ] && [ "$others" -ge 2 ]; then
-    fail "已有 $others 个别的浏览器会话，kvm 的 agent-browser 包装脚本会拒绝再开（退出码 75）"
-  else
-    ok "别的浏览器会话 $others 个"
-  fi
-fi
-
-if [ -r /proc/meminfo ]; then
-  mb=$(awk '/^MemAvailable:/ {print int($2 / 1024)}' /proc/meminfo)
-  if [ "$mb" -ge 400 ]; then ok "可用内存 ${mb}MB"; else fail "可用内存只有 ${mb}MB，一个无头 Chrome 约要 250MB"; fi
-else
-  skip "可用内存：这台机器没有 /proc/meminfo"
+  ok "Mac 上别的浏览器会话 $others 个"
 fi
 
 exit $failed

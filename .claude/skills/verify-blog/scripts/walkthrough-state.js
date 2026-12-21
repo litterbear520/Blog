@@ -1,5 +1,5 @@
-// 读出本页 MCP 分步演练的状态。交给 agent-browser 执行，不单独运行：
-//   agent-browser --session verify-blog eval --stdin < .claude/skills/verify-blog/scripts/walkthrough-state.js > "$E/state-<步骤>.json"
+// 读出本页 MCP 分步演练的状态。交给 agent-browser（经 ab.sh 在 Mac 上）执行，不单独运行：
+//   .claude/skills/verify-blog/scripts/ab.sh --session verify-blog eval --stdin < .claude/skills/verify-blog/scripts/walkthrough-state.js > "$E/state-<步骤>.json"
 (() => {
   const root = document.querySelector('[data-guided-walkthrough]');
   const viewer = root.querySelector('[data-project-code-viewer]');

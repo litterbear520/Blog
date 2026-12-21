@@ -23,7 +23,7 @@
 前提：
 
 - 照 SKILL.md 第 2、3 步建好证据目录 `E=$PWD/test-results/verify-blog/<时间>-walkthrough`（里面有 `doctor.txt`），`verify-blog` 会话打开了 `https://huangsitao.fun/docs/MCP/Model Context Protocol：高级主题/核心 MCP 功能/notifications-walkthrough/?docusaurus-theme=dark`，并且 `wait --fn '!!document.querySelector("[data-walkthrough-nav]")'` 已返回；`V=.claude/skills/verify-blog/scripts`。
-- “读状态”指 `agent-browser --session verify-blog eval --stdin < $V/walkthrough-state.js > "$E/state-<步骤>.json"`。它返回 `tour`、`expanded`（展开的步，从 0 数）、`file`、`focusLines`、`prevDisabled`、`nextDisabled`、`overflowX`。
+- “读状态”指 `$V/ab.sh --session verify-blog eval --stdin < $V/walkthrough-state.js > "$E/state-<步骤>.json"`。它返回 `tour`、`expanded`（展开的步，从 0 数）、`file`、`focusLines`、`prevDisabled`、`nextDisabled`、`overflowX`。
 - 预期从数据文件取：
 
   ```bash
@@ -39,9 +39,9 @@
 - **下一步。** `$V/click.sh '[data-walkthrough-nav] button:last-child'`，等 `wait --fn 'document.querySelector("[data-walkthrough-step=\"1\"] > button").getAttribute("aria-expanded") === "true"'`。读状态存成 `state-step2.json`：`expanded` 是 `[1]`，`file` 是 `server.py`，`focusLines` 是 9 到 15。截图 `after-step2.png`。
 - **走到最后一步。** 再点两次“下一步 →”，每次等对应的步展开。读状态：`expanded` 是 `[3]`，`file` 是 `client.py`，`focusLines` 是 27 到 36，`nextDisabled` 是 `true`。
 - **上一步。** `$V/click.sh '[data-walkthrough-nav] button:first-child'`。读状态：`expanded` 是 `[2]`，`focusLines` 是 11 到 22。
-- **直接点标题。** `$V/click.sh '[data-walkthrough-step="0"] > button'`：`expanded` 变成 `[0]`。再点一次：`expanded` 是空数组。然后 `agent-browser --session verify-blog focus '[data-walkthrough-step="0"] > button'`、`agent-browser --session verify-blog press Enter`：`expanded` 回到 `[0]`。
-- **手机宽度。** `agent-browser --session verify-blog set viewport 390 844`，再点一次“下一步 →”。读状态存成 `state-phone.json`：`expanded` 是 `[1]`，`overflowX` 是 `false`。截图 `after-phone.png`，然后 `set viewport 1440 1000` 换回桌面宽度。
-- **收尾。** `agent-browser --session verify-blog errors > "$E/errors.txt"`，应为空。
+- **直接点标题。** `$V/click.sh '[data-walkthrough-step="0"] > button'`：`expanded` 变成 `[0]`。再点一次：`expanded` 是空数组。然后 `$V/ab.sh --session verify-blog focus '[data-walkthrough-step="0"] > button'`、`$V/ab.sh --session verify-blog press Enter`：`expanded` 回到 `[0]`。
+- **手机宽度。** `$V/ab.sh --session verify-blog set viewport 390 844`，再点一次“下一步 →”。读状态存成 `state-phone.json`：`expanded` 是 `[1]`，`overflowX` 是 `false`。截图 `after-phone.png`，然后 `set viewport 1440 1000` 换回桌面宽度。
+- **收尾。** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`，应为空。
 
 全量检查（三课 × 八种屏幕和主题、每步的字形是否被裁切）由 `tools/walkthrough-browser.mjs` 在 CI 里跑。改了演练相关的组件或数据时，CI 的截图和 `results.json` 在这次运行的产物里：`gh run download <run id> -p 'walkthrough-*' -D "$E/ci"`（按名字前缀取，重跑过的 run 也能取到）。上线前的全量结果在 `walkthrough-browser-*/walkthrough-local/results.json`，部署后的线上抽查在 `walkthrough-live-*/walkthrough-live/`（只改了文章、图片时 CI 会跳过浏览器步骤，没有这个产物）。
 

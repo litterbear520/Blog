@@ -24,17 +24,17 @@
 - “读弹层”指：
 
   ```bash
-  agent-browser --session verify-blog eval '(() => { const d = document.querySelector("dialog[open]"); const i = d?.querySelector("img"); return { open: !!d, label: d?.getAttribute("aria-label") ?? null, img: i ? i.currentSrc.split("/").pop() : null, natural: i?.naturalWidth ?? null, shown: i ? Math.round(i.getBoundingClientRect().width) : null }; })()' > "$E/state-<步骤>.json"
+  $V/ab.sh --session verify-blog eval '(() => { const d = document.querySelector("dialog[open]"); const i = d?.querySelector("img"); return { open: !!d, label: d?.getAttribute("aria-label") ?? null, img: i ? i.currentSrc.split("/").pop() : null, natural: i?.naturalWidth ?? null, shown: i ? Math.round(i.getBoundingClientRect().width) : null }; })()' > "$E/state-<步骤>.json"
   ```
 
 步骤：
 
 - **放大。** `$V/show.sh 'button[aria-label="放大图片"]' >/dev/null`（按钮要等图片加载完才出现，`show.sh` 最多等 10 秒），截图 `before.png`。`$V/click.sh 'button[aria-label="放大图片"]'`，等 `wait --fn '!!document.querySelector("dialog[open]")'`。读弹层存成 `state-open.json`：`open` 是 `true`，`label` 以“放大查看：”开头，后面是第一张图的 alt；`shown` 接近 `natural`，并且比正文里同一张图显示得大。截图 `after-open.png`。
-- **Esc 关闭。** `agent-browser --session verify-blog press Escape`。读弹层：`open` 是 `false`。
+- **Esc 关闭。** `$V/ab.sh --session verify-blog press Escape`。读弹层：`open` 是 `false`。
 - **“关闭”按钮。** 再放大一次，`$V/click.sh 'dialog[open] button[aria-label="关闭"]'`。读弹层：`open` 是 `false`。
-- **点空白处关闭。** 再放大一次，在视口左边缘点一下：`agent-browser --session verify-blog mouse move 8 500`、`mouse down`、`mouse up`。读弹层：`open` 是 `false`。
+- **点空白处关闭。** 再放大一次，在视口左边缘点一下：`$V/ab.sh --session verify-blog mouse move 8 500`、`mouse down`、`mouse up`。读弹层：`open` 是 `false`。
 - **Diagram 配图。** 打开 `https://huangsitao.fun/docs/AI编程/pstack 使用指南/poteto-mode?docusaurus-theme=dark`，`$V/click.sh 'button[aria-label="放大查看这张图"]'`，等弹层出现：`label` 以“放大查看”开头。截图 `after-diagram.png`，按 Esc 关闭。
-- **收尾。** `agent-browser --session verify-blog errors > "$E/errors.txt"`，应为空。
+- **收尾。** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`，应为空。
 
 ## Gotchas
 

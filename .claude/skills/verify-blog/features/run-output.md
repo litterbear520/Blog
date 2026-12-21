@@ -25,7 +25,7 @@
 - “读状态”指下面这条命令，每次存成一个新文件。它返回按钮数和每个已展开面板的 `lines`、`highlighted`、`foot`、`wrap`：
 
   ```bash
-  agent-browser --session verify-blog eval --stdin < $V/run-output-state.js > "$E/state-<步骤>.json"
+  $V/ab.sh --session verify-blog eval --stdin < $V/run-output-state.js > "$E/state-<步骤>.json"
   ```
 
 - 预期输出从源文件取，`n` 是这一页第几个 `output` 围栏（从 1 数）：
@@ -37,7 +37,7 @@
 步骤（`RB='button[aria-label="运行（显示预录输出）"]'`）：
 
 - **起点。** 读状态存成 `state-before.json`：`runButtons` 是 7，`panels` 是空数组。`$V/show.sh "$RB" >/dev/null`，截图 `before.png`。
-- **运行。** `$V/click.sh "$RB"`，然后等打完：`agent-browser --session verify-blog wait --fn '!!document.querySelector(".run-output__foot")'`。读状态存成 `state-open.json`：只有一个面板，`foot` 是“进程退出，退出码 0”，`highlighted` 是空数组，`runButtons` 变成 6。
+- **运行。** `$V/click.sh "$RB"`，然后等打完：`$V/ab.sh --session verify-blog wait --fn '!!document.querySelector(".run-output__foot")'`。读状态存成 `state-open.json`：只有一个面板，`foot` 是“进程退出，退出码 0”，`highlighted` 是空数组，`runButtons` 变成 6。
 - **核对输出。** 面板的 `lines` 要和 `expected-1.txt` 逐行相同：
 
   ```bash
@@ -48,10 +48,10 @@
 - **自动换行。** `$V/click.sh 'button[aria-label="自动换行"]'`。读状态存成 `state-wrap.json`：`wrap` 是 `"true"`。
 - **收起。** `$V/click.sh 'button[aria-label="收起输出"]'`。读状态存成 `state-collapse.json`：`panels` 是空数组，`runButtons` 回到 7。
 - **高亮行。** `$V/click.sh "$RB" 1`（第 2 块），等底栏出现，读状态存成 `state-highlight.json`：`highlighted` 是 `[3]`，第 3 行是 `{}`，`foot` 是“进程退出，退出码 0”。把面板摆到正中，截图 `after-highlight.png`。然后 `$V/click.sh 'button[aria-label="收起输出"]'`。
-- **非零退出码。** `$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-exit1.json`：`foot` 是“进程退出，退出码 1”，`highlighted` 是 `[13]`，第 13 行是 `TypeError: cannot create weak reference to 'int' object`。把面板摆到正中，截图 `after-exit1.png`。然后 `agent-browser --session verify-blog snapshot -s '[role=region][aria-label="运行输出"]' > "$E/after.aria.txt"`，`errors > "$E/errors.txt"`，`errors.txt` 应为空。
-- **不退出。** `agent-browser --session verify-blog open "https://huangsitao.fun/docs/python/queue/?docusaurus-theme=dark"`，等 `article h1`。`$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-hang.json`：`foot` 是“进程未退出，需要 Ctrl + C 终止”，`lines` 和 `docs/python/queue.md` 第 4 个 `output` 围栏逐行相同（`awk -v n=4 …` 取预期）。截图 `after-hang.png`，然后收起。
+- **非零退出码。** `$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-exit1.json`：`foot` 是“进程退出，退出码 1”，`highlighted` 是 `[13]`，第 13 行是 `TypeError: cannot create weak reference to 'int' object`。把面板摆到正中，截图 `after-exit1.png`。然后 `$V/ab.sh --session verify-blog snapshot -s '[role=region][aria-label="运行输出"]' > "$E/after.aria.txt"`，`errors > "$E/errors.txt"`，`errors.txt` 应为空。
+- **不退出。** `$V/ab.sh --session verify-blog open "https://huangsitao.fun/docs/python/queue/?docusaurus-theme=dark"`，等 `article h1`。`$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-hang.json`：`foot` 是“进程未退出，需要 Ctrl + C 终止”，`lines` 和 `docs/python/queue.md` 第 4 个 `output` 围栏逐行相同（`awk -v n=4 …` 取预期）。截图 `after-hang.png`，然后收起。
 - **没有输出。** `$V/click.sh "$RB" 5`（第 6 块），等底栏出现，读状态存成 `state-empty.json`：`lines` 是空数组，`foot` 是“没有任何输出，进程退出”。截图 `after-empty.png`。
-- **收尾。** `agent-browser --session verify-blog errors >> "$E/errors.txt"`，`errors.txt` 应仍为空。
+- **收尾。** `$V/ab.sh --session verify-blog errors >> "$E/errors.txt"`，`errors.txt` 应仍为空。
 
 ## Gotchas
 

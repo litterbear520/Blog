@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """把上线后的课文页截成 1280 宽的分段图，和 Academy 截图并排看。
 
-用法（在仓库根目录，CI 部署完成后）：
+用法（在 kvm 的仓库根目录，CI 部署完成后）：
     python3 .claude/skills/lesson/scripts/page_shots.py <页面 URL> [...] [--theme light|dark] [--out 目录]
 
+- 浏览器在 Mac 上开（`ssh mac`），不在 kvm 上开：脚本把截图程序拷到 Mac 的临时目录，用 Mac 的 Google Chrome
+  和 playwright-core 截完，把图取回 kvm 的 --out 目录，再删掉 Mac 上的临时目录。Mac 上还没有 playwright-core 时，
+  先用 npx 下载一次到 npm 缓存。
 - 每页从上到下按 1100px 一段截成 <序号>-<主题>-<段>.png，用 Read 逐张看；Academy 的同课型截图在
   ~/workspace/academy-research/shots/（cut-samp-*、cut-roots-*、api-ts-*、mcp-sampling-walk 等，也是 1280 宽）。
 - 还会把页面里每张配图（figure 和 Markdown 图片）单独截一张 fig-<序号>-<主题>-<张>.png，看图里的字和留白。
 - 截图前先从上到下逐段滚一遍，让滚到视口附近才加载的图片都加载出来。
-- 这台机器内存小：可用内存不到 400MB 时不启动浏览器。Chrome 加 --no-proxy-server，不碰代理变量。
 """
 import argparse
-import glob
 import json
 import os
 import subprocess
@@ -19,22 +20,22 @@ import sys
 import tempfile
 from pathlib import Path
 
+HOST = os.environ.get('LESSON_SHOTS_HOST', 'mac')
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+FIND_CORE = 'print -rl -- ~/.npm/_npx/*/node_modules/playwright-core(N) | tail -1'
 
-def mem_available_mb():
-    try:
-        for line in open('/proc/meminfo'):
-            if line.startswith('MemAvailable:'):
-                return int(line.split()[1]) // 1024
-    except OSError:
-        pass
-    return 0
+
+def mac(command, **kw):
+    """在 Mac 的登录 zsh 里跑一条命令：不进登录 shell 时 PATH 里没有 node 和 npx。"""
+    return subprocess.run(['ssh', '-o', 'BatchMode=yes', HOST, 'zsh -lc ' + json.dumps(command)],
+                          text=True, capture_output=True, **kw)
 
 
 SCRIPT = r"""
 const { chromium } = require(%(core)s);
 const [out, theme, urls] = [%(out)s, %(theme)s, %(urls)s];
 (async () => {
-  const browser = await chromium.launch({ executablePath: %(chrome)s, args: ['--no-proxy-server', '--disable-gpu', '--disable-dev-shm-usage'] });
+  const browser = await chromium.launch({ executablePath: %(chrome)s, args: ['--disable-gpu'] });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: theme });
   // 主题用 ?docusaurus-theme= 指定：站点开头的内联脚本先读它，再读 localStorage
   const page = await context.newPage();
@@ -72,24 +73,37 @@ def main():
     parser.add_argument('--theme', choices=('light', 'dark'), default='light')
     parser.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'lesson-pages'))
     args = parser.parse_args()
-    chrome = next((p for p in ('/opt/google/chrome/chrome', '/usr/bin/chromium', '/usr/bin/google-chrome') if os.path.exists(p)), None)
-    core = sorted(glob.glob(os.path.expanduser('~/.npm/_npx/*/node_modules/playwright-core')))
-    if not chrome or not core:
-        print('没找到 Chrome 或 playwright-core，截不了图。')
+
+    if mac(f'test -x {json.dumps(CHROME)}').returncode != 0:
+        print(f'连不上 Mac，或者 Mac 上没有 Google Chrome（{CHROME}），截不了图。')
         return 1
-    if mem_available_mb() < 400:
-        print(f'可用内存只有 {mem_available_mb()}MB，不启动浏览器；等内存够了再截。')
+    core = mac(FIND_CORE).stdout.strip()
+    if not core:
+        mac('npx -y -p playwright-core@1 true', timeout=300)
+        core = mac(FIND_CORE).stdout.strip()
+    if not core:
+        print('Mac 上找不到 playwright-core，用 npx 也没装上，截不了图。')
+        return 1
+
+    remote = mac('mktemp -d /tmp/lesson-pages.XXXXXX').stdout.strip()
+    if not remote.startswith('/tmp/lesson-pages.'):
+        print('在 Mac 上建不了临时目录，截不了图。')
         return 1
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     script = SCRIPT % {k: json.dumps(v) for k, v in
-                       {'core': core[-1], 'out': str(out), 'theme': args.theme, 'urls': args.urls, 'chrome': chrome}.items()}
-    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
-        f.write(script)
+                       {'core': core, 'out': remote, 'theme': args.theme, 'urls': args.urls, 'chrome': CHROME}.items()}
     try:
-        subprocess.run(['node', f.name], check=True, timeout=600)
+        subprocess.run(['ssh', '-o', 'BatchMode=yes', HOST, f'cat > {remote}/shots.js'],
+                       input=script, text=True, check=True)
+        run = mac(f'node {remote}/shots.js', timeout=600)
+        sys.stdout.write(run.stdout)
+        if run.returncode != 0:
+            sys.stderr.write(run.stderr)
+            return 1
+        subprocess.run(['scp', '-q', '-o', 'BatchMode=yes', f'{HOST}:{remote}/*.png', str(out)], check=True)
     finally:
-        os.unlink(f.name)
+        mac(f'rm -rf {remote}')
     print(out)
     return 0
 

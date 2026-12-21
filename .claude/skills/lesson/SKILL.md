@@ -45,7 +45,7 @@ disable-model-invocation: true
    完成标准：这条命令全过；`WALKTHROUGHS`、`supported`、`lessons` 三处都有新 variant。
 8. **通读对照。** 先跑 `python3 .claude/skills/lesson/scripts/lesson_lint.py --stats <自己的课> <第 1 步挑的 Academy 抓取稿 .txt>`，把字数、段落、图和密度并排看；再重读那几篇原文，从头读自己的课：段落的长短、图和检查出现的频率、读到哪里需要停下来查别处，都和原文比一比。哪一段读着比原文吃力，就把那段拆短，或者把细节挪进演练、收进“阅读更多”。
    完成标准：`--stats` 里每项偏离范文的数字，要么改掉，要么说得出保留的理由；读着吃力的段落都处理过。
-9. **提交、看 CI、截图对照。** 提交信息用中文，按 `feat:` / `docs:` 前缀写改了什么，只描述改动本身；直接推 `main`，`gh run watch <id> --exit-status` 等 CI。CI 通过后用 `python3 .claude/skills/lesson/scripts/page_shots.py <线上链接> ...` 截线上页面（浅色；内存够时加 `--theme dark` 再截一遍），和 `~/workspace/academy-research/shots/` 里同课型的 Academy 截图（同样 1280 宽；这一型没有整页截图时，版面用最接近的整页截图对照，图用 `fig/`、`img/` 里的原图对照）并排看：图有没有被裁、图里的字是不是太小、段落和图的节奏、标题下的标签、快速检查和演练能不能用。哪里不如原文，改了再推，再截。
+9. **提交、看 CI、截图对照。** 提交信息用中文，按 `feat:` / `docs:` 前缀写改了什么，只描述改动本身；直接推 `main`，`gh run watch <id> --exit-status` 等 CI。CI 通过后用 `python3 .claude/skills/lesson/scripts/page_shots.py <线上链接> ...` 截线上页面（浅色，再加 `--theme dark` 截一遍；脚本在 Mac 上开浏览器，图取回 kvm），和 `~/workspace/academy-research/shots/` 里同课型的 Academy 截图（同样 1280 宽；这一型没有整页截图时，版面用最接近的整页截图对照，图用 `fig/`、`img/` 里的原图对照）并排看：图有没有被裁、图里的字是不是太小、段落和图的节奏、标题下的标签、快速检查和演练能不能用。哪里不如原文，改了再推，再截。
    完成标准：截图里每一页都说得出和对应 Academy 截图的差别，剩下的差别都是有意的（比如深色模式、可放大的图）。
 10. **给链接。** 把线上链接交给用户，并附上每课照的 Academy 原文链接（`https://academy.claude.com/zh-CN/courses/<课程>/<课>`，抓取稿第一行就是），方便用户对照着读。截图只给自己核对用，不交给用户。
 

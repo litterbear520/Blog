@@ -1,5 +1,5 @@
-// 读出本页“运行输出”面板的状态。交给 agent-browser 执行，不单独运行：
-//   agent-browser --session verify-blog eval --stdin < .claude/skills/verify-blog/scripts/run-output-state.js > "$E/state-<步骤>.json"
+// 读出本页“运行输出”面板的状态。交给 agent-browser（经 ab.sh 在 Mac 上）执行，不单独运行：
+//   .claude/skills/verify-blog/scripts/ab.sh --session verify-blog eval --stdin < .claude/skills/verify-blog/scripts/run-output-state.js > "$E/state-<步骤>.json"
 ({
   runButtons: document.querySelectorAll('button[aria-label="运行（显示预录输出）"]').length,
   panels: [...document.querySelectorAll('[role=region][aria-label="运行输出"]')].map((p) => {
