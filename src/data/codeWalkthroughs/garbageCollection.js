@@ -47,14 +47,6 @@ class TreeNode:
 node1 = TreeNode()
 
 del node1
-
-# node2 = TreeNode(parent=node1)
-# node1.left = node2
-#
-# del node1
-# del node2
-#
-# print(f"Unreachable objects: {gc.collect()}")
 `,
     },
     runs: [],
