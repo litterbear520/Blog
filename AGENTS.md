@@ -85,7 +85,7 @@ sidebar_position: 1
 { title, date: 'YYYY-MM-DD', slug, category: '教程'|'AI'|'比赛', swatch, cover }
 ```
 
-`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。别人写的文章（译文和转载）还要在 `src/data/collection.js` 登记到作者名下，作者名照页面上要显示的写：登记了的文章只列在收藏页（`/collection`），博客列表只留自己写的。标签显示在文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
+`swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。别人写的文章（译文和转载）还要在 `src/data/collection.js` 登记到作者名下。作者名照原文链接里作者自己显示的名字写：X 上的用显示名（例如“夙愿学长”，账号 suyuan1711 只出现在链接里），公众号、抖音用账号名，个人网站和官方博客用文章的署名。登记了的文章只列在收藏页（`/collection`），博客列表只留自己写的。标签显示在文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 
