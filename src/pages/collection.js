@@ -25,7 +25,7 @@ const FIRST = AUTHORS[0]?.id;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 作者改过名，旧锚点照样跳到这位作者
-const RENAMED = { 'a-Lauren-Tan': 'a-poteto' };
+const RENAMED = { 'a-Lauren-Tan': 'a-poteto', 'a-Erwin-Wu': 'a-Erwin', 'a-夙愿': 'a-夙愿学长' };
 
 function hashId() {
   try {

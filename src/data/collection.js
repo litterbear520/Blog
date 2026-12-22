@@ -5,7 +5,7 @@ export default {
   'Addy Osmani': ['opus-5-6-guide', 'testing-coding-agents', 'claude-code-build-apps', 'ambition-agent-bottleneck', 'claude-code-mods-guide'],
   'Claude Code': ['rethinking-claude-code-best-practices', 'claude-code-verification', 'which-claude-model', 'opus-5-5-guide'],
   Anthropic: ['building-always-on-agents', 'components-of-agent-memory', 'demystifying-evals', 'fold-subagents', 'commerce-agents-anatomy', 'writing-tools-for-agents', 'building-effective-agents'],
-  'Erwin Wu': ['multi-agent-orchestrator', 'multi-agent-orchestrator-2'],
+  Erwin: ['multi-agent-orchestrator', 'multi-agent-orchestrator-2'],
   'Manthan Gupta': ['voice-agents-primer', 'evaluating-voice-agents'],
   'DeepSeek Harness': ['super-agent-design'],
   'Felix Rieseberg': ['ambitious-with-ai'],
@@ -13,7 +13,7 @@ export default {
   'Matt Pocock': ['home-repo-pattern'],
   Thariq: ['html-effectiveness'],
   'Wulfie Bain': ['openai-hiring-tips'],
-  夙愿: ['claude-account-guide'],
+  夙愿学长: ['claude-account-guide'],
   数字生命卡兹克: ['claude-gpt-gemini'],
   小白debug: ['super-agent'],
 };
