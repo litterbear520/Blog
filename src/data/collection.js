@@ -9,7 +9,7 @@ export default {
   'Manthan Gupta': ['voice-agents-primer', 'evaluating-voice-agents'],
   'DeepSeek Harness': ['super-agent-design'],
   'Felix Rieseberg': ['ambitious-with-ai'],
-  'Lauren Tan': ['all-code-is-slop'],
+  poteto: ['all-code-is-slop'],
   'Matt Pocock': ['home-repo-pattern'],
   Thariq: ['html-effectiveness'],
   'Wulfie Bain': ['openai-hiring-tips'],

@@ -24,12 +24,35 @@ const AUTHORS = Object.entries(COLLECTION)
 const FIRST = AUTHORS[0]?.id;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// 作者改过名，旧锚点照样跳到这位作者
+const RENAMED = { 'a-Lauren-Tan': 'a-poteto' };
+
 function hashId() {
   try {
-    return decodeURIComponent(window.location.hash.slice(1));
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    return RENAMED[id] ?? id;
   } catch {
     return '';
   }
+}
+
+// 滚动停下后执行 done。scrollIntoView 返回的 Promise 在 Chrome 里滚动整页时会提前兑现，所以等 scrollend；
+// 没有 scrollend 的浏览器，或者目标已在原位、根本没滚动时，100 毫秒内没有新的 scroll 事件就算停下
+function afterScroll(done) {
+  let timer = 0;
+  const finish = () => {
+    clearTimeout(timer);
+    window.removeEventListener('scrollend', finish);
+    window.removeEventListener('scroll', onScroll);
+    done();
+  };
+  const onScroll = () => {
+    clearTimeout(timer);
+    timer = setTimeout(finish, 100);
+  };
+  window.addEventListener('scrollend', finish);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  timer = setTimeout(finish, 100);
 }
 
 // 节标题越过顶栏下方的基准线就算读到这一节。几位作者并排在同一行时，当前作者在这一行里就保持它，否则取这一行的第一位
@@ -57,6 +80,20 @@ export default function CollectionPage() {
   const jumpRef = useRef(null);
   // 点了作者以后，滚动途中和到达之后都保持这位作者；这次滚动停下就松开，之后不管用滚轮、键盘还是拖滚动条都照常跟随
   const pinned = useRef(false);
+  // 跳到一位作者以后，滚动停下时把这一节的名字和卡片闪一下：几位作者并排在一行时，看得出跳到的是哪一位。
+  // 每跳一次加一，还没停下又跳了别处，前一次就不闪
+  const jumps = useRef(0);
+
+  function flash(el) {
+    const n = ++jumps.current;
+    afterScroll(() => {
+      if (n !== jumps.current) return;
+      el.removeAttribute('data-flash');
+      void el.offsetWidth; // 同一位作者连点两次时让动画从头再放
+      el.setAttribute('data-flash', '');
+      el.addEventListener('animationend', () => el.removeAttribute('data-flash'), { once: true });
+    });
+  }
 
   useEffect(() => {
     const start = hashId();
@@ -64,7 +101,12 @@ export default function CollectionPage() {
       pinned.current = true;
       setCurrent(start);
       // 浏览器加载时会按锚点滚一次；页面在客户端才渲染出来的情况下没有，这里补上
-      requestAnimationFrame(() => document.getElementById(start)?.scrollIntoView({ block: 'start' }));
+      requestAnimationFrame(() => {
+        const el = document.getElementById(start);
+        if (!el) return;
+        el.scrollIntoView({ block: 'start' });
+        flash(el);
+      });
     } else {
       setCurrent((prev) => sectionAt(prev));
     }
@@ -95,6 +137,7 @@ export default function CollectionPage() {
       pinned.current = true;
       setCurrent(id);
       el.scrollIntoView({ block: 'start' });
+      flash(el);
     };
     const onKey = (e) => {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) unpin();
@@ -114,6 +157,7 @@ export default function CollectionPage() {
       window.removeEventListener('keydown', onKey);
       cancelAnimationFrame(frame);
       clearTimeout(settle);
+      jumps.current += 1;
     };
   }, []);
 
@@ -144,6 +188,7 @@ export default function CollectionPage() {
     setCurrent(id);
     el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     el.focus({ preventScroll: true });
+    flash(el);
   }
 
   return (

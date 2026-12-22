@@ -192,6 +192,41 @@
   overflow: hidden;
 }
 
+/* 跳到一位作者后闪一下，照代码块锚点的 code-target-flash（custom.css）：名字变成强调色，卡片描一圈强调色，停一会儿再淡回原样 */
+.section[data-flash] .author {
+  animation: flash-author 2s ease-out;
+}
+
+.section[data-flash] .card {
+  animation: flash-card 2s ease-out;
+}
+
+/* 减少动态效果时不淡出，亮够时间直接熄灭 */
+@media (prefers-reduced-motion: reduce) {
+  .section[data-flash] .author,
+  .section[data-flash] .card {
+    animation-timing-function: steps(1, end);
+  }
+}
+
+@keyframes flash-author {
+  0%,
+  25% {
+    color: var(--th-accent);
+  }
+}
+
+@keyframes flash-card {
+  0%,
+  25% {
+    box-shadow: 0 0 0 2px var(--th-accent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
 /* 两列：篇数多的作者每行两张 */
 @media (max-width: 1279px) {
   .page {
@@ -285,6 +320,11 @@
     border-bottom: 1px solid var(--th-line);
   }
 
+  /* 手机上卡片没有边框，闪的是底色 */
+  .section[data-flash] .card {
+    animation-name: flash-row;
+  }
+
   .card:hover {
     box-shadow: none;
     transform: none;
@@ -310,5 +350,12 @@
   .cardTitle {
     font-size: 1rem;
     line-height: 1.5;
+  }
+}
+
+@keyframes flash-row {
+  0%,
+  25% {
+    background: var(--th-accent-tint);
   }
 }
