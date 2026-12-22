@@ -75,7 +75,7 @@ import figPSoccerRobotsPoster from './fig-p-soccer-robots-poster.jpg';
 
 下面这条提示词，我们在 Claude Code 里分别发给了 Claude Opus 5.5、Opus 5.6 和 Fable 5.2。每个模型都有一小时，断网，也没有预装任何国际象棋软件。
 
-<Tabs groupId="prompt-lang" title="完整提示词">
+<Tabs groupId="prompt-lang" paragraphs title="完整提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -104,7 +104,7 @@ Opus 5.6 与另外两个模型各对弈 100 盘。每个模型在 `medium` effor
 
 如果我们把步骤写死了，它还会这么做吗？我觉得不会，因为我们肯定会把心里预设的那套做法一步步写出来。所以，只要任务有明确的评分、失败的测试或需要超越的指标，把这些交给它就好，其余留给它自己发挥。后文要讲的电路板任务，一开始就是这么布置的：
 
-<Tabs groupId="prompt-lang" title="摘自电路板提示词">
+<Tabs groupId="prompt-lang" paragraphs title="摘自电路板提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -147,7 +147,7 @@ You have 20 minutes from now (the command timeleft prints what is left), and nob
 在包含 870 张照片的测试集上，两个模型各跑 10 次后的平均识别准确率。两者使用相同的提示词、两小时时限，均在 Claude Code 中以 `high` effort 运行。演示：Eugene Yan。
 </BarFigure>
 
-<Tabs groupId="prompt-lang" title="完整提示词">
+<Tabs groupId="prompt-lang" paragraphs title="完整提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -172,7 +172,7 @@ Write classify.py in this folder so that python3 classify.py photo.png prints wh
 
 Python-Markdown 是一个把 Markdown 转成 HTML 的开源库。我们把它交给两个模型，发了这条提示词：
 
-<Tabs groupId="prompt-lang" title="提示词">
+<Tabs groupId="prompt-lang" paragraphs title="提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -214,7 +214,7 @@ Converting long documents with this library is slow. Find out why. Measure it fi
 
 两边看着很像，但 Opus 5.5 把正面檐口读成了 15 英尺，而原图纸上其实是 25 英尺。
 
-<Tabs groupId="prompt-lang" title="生成修缮报价页面的提示词">
+<Tabs groupId="prompt-lang" paragraphs title="生成修缮报价页面的提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -245,7 +245,7 @@ Please also put your numbers in the page as JSON, in <script type="application/j
 一块社区菜园应用的白板草图，变成了可点击交互的实际应用。白板本身由 Claude 生成，里面的人物和菜园都是虚构的。演示：Alex Albert。
 </VideoFigure>
 
-<Tabs groupId="prompt-lang" title="提示词的开头">
+<Tabs groupId="prompt-lang" paragraphs title="提示词的开头">
 <TabItem value="en" label="English">
 
 ```text
@@ -282,7 +282,7 @@ Opus 5.6 把这张信息图拆成了五个场景：从地图开场，依次切�
 
 我们知道电路板中央本来就是 Opus 5.5 的弱项，所以这次改动对它可能有些不公平，但依然能清楚看出 Opus 5.6 临场消化新信息的能力有多强。
 
-<Tabs groupId="prompt-lang" title="变更需求">
+<Tabs groupId="prompt-lang" paragraphs title="变更需求">
 <TabItem value="en" label="English">
 
 ```text
@@ -323,7 +323,7 @@ You have 75 minutes from now (timeleft prints what is left). Nobody will answer 
 一幅没有参考原图的 144 片拼图。Opus 5.6 五次运行全部拼完，每次用时 13 到 17 分钟。Opus 5.5 一次也没完成，只拼上了 27 到 43 片。视频没有放完 Opus 5.5 的整次运行。在它的五次运行中，有两次（包括画面中这次）用完了全部 900 次操作，另外三次它自己选择了停止。视频已加速。我们特意挑了一个 Opus 5.5 完不成的尺寸（它能拼完 24 片的拼图）。演示：Alex Becker。
 </VideoFigure>
 
-<Tabs groupId="prompt-lang" title="拼图提示词">
+<Tabs groupId="prompt-lang" paragraphs title="拼图提示词">
 <TabItem value="en" label="English">
 
 ```text
@@ -396,7 +396,7 @@ Opus 5.6 本身就比 Opus 5.5 更爱自检。在交代大任务前，先想清�
 
 接着，我们让它把整整 23 周的日历从头检查一遍，确保没有画面被裁切、元素挤在一起，或者和上一周长得一模一样的情况。
 
-<Tabs groupId="prompt-lang" title="菜园规划提示词与追问">
+<Tabs groupId="prompt-lang" paragraphs title="菜园规划提示词与追问">
 <TabItem value="en" label="English">
 
 ```text
@@ -451,7 +451,7 @@ Then go through weeks 8 to 30 in order at full size. Fix anything crowded, clipp
 
 凡是做给人看的东西——落地页、图表、游戏——都可以用这套办法。下面是我同事 Alex Albert 用来生成 3D 场景的一段精简版提示词：
 
-<Tabs groupId="prompt-lang" title="试试看">
+<Tabs groupId="prompt-lang" paragraphs title="试试看">
 <TabItem value="en" label="English">
 
 ```text
@@ -480,7 +480,7 @@ Alex 的这些场景跑了 5 到 13 小时，所以这套流程很适合放着�
 
 下面是一段可以写进 `CLAUDE.md` 的示例规则：
 
-<Tabs groupId="prompt-lang" title="CLAUDE.md">
+<Tabs groupId="prompt-lang" paragraphs title="CLAUDE.md">
 <TabItem value="en" label="English">
 
 ```text
@@ -509,7 +509,7 @@ For a bug that's hard to reproduce, or a risky change like a migration, check as
 
 看到终端半天没动静时，模型多半只是在等某条命令跑完。如果你想知道它正在干什么，可以这样嘱咐它：
 
-<Tabs groupId="prompt-lang" title="试试看">
+<Tabs groupId="prompt-lang" paragraphs title="试试看">
 <TabItem value="en" label="English">
 
 ```text
@@ -528,7 +528,7 @@ Before you start, tell me in a sentence or two what you plan to do. While you wo
 
 和其他 agent 一起协作时，只要别的 agent 提出反对意见，Opus 5.6 有时会停下来，哪怕那个反对意见站不住脚。在 `CLAUDE.md` 里加上下面这一行，能帮它继续往下走：
 
-<Tabs groupId="prompt-lang" title="CLAUDE.md">
+<Tabs groupId="prompt-lang" paragraphs title="CLAUDE.md">
 <TabItem value="en" label="English">
 
 ```text
@@ -591,7 +591,7 @@ Opus 5.6 引入了新的安全防护，偶尔可能会误拦正当任务。细�
 
 在调研类应用里，Opus 5.6 读的资料和工具输出，往往比问题需要的更多、更长。我们在系统提示词里加了下面这段，降低了这类任务的成本（写代码用的 agent 别加这段）：
 
-<Tabs groupId="prompt-lang" title="调研类系统提示词">
+<Tabs groupId="prompt-lang" paragraphs title="调研类系统提示词">
 <TabItem value="en" label="English">
 
 ```text

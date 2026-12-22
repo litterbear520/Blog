@@ -79,3 +79,13 @@
   width: 1.125rem;
   height: 1.125rem;
 }
+
+/* 一行一段的提示词：每行当一段，段与段之间空 0.75em；空行压成零高，只留它自己的段距 */
+.paragraphs :global(.token-line + .token-line) {
+  margin-top: 0.75em;
+}
+
+/* Docusaurus 给空行里那唯一的 token 加了 display:inline-block，内容是一个换行，所以不能用 :empty 认 */
+.paragraphs :global(.token-line:has(> .token:only-of-type[style*='inline-block'])) {
+  line-height: 0;
+}

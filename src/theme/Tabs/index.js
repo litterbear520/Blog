@@ -44,10 +44,13 @@ function CopyPromptButton({cardRef}) {
 }
 
 // title：写在表头左边的提示词名字（如“拼图提示词”），这时语言标签靠右，挨着复制按钮
-function PromptCard({title, ...props}) {
+// paragraphs：提示词一行一段（不手动折行）时写上，行与行之间空出段距，空行不再占一整行高；复制出来的文字不变
+function PromptCard({title, paragraphs, ...props}) {
   const cardRef = useRef(null);
   return (
-    <div ref={cardRef} className={clsx('prompt-card', styles.card, title && styles.titled)}>
+    <div
+      ref={cardRef}
+      className={clsx('prompt-card', styles.card, title && styles.titled, paragraphs && styles.paragraphs)}>
       {title && <div className={styles.title}>{title}</div>}
       <PromptCardContext.Provider value>
         <Tabs {...props} className={clsx(props.className, styles.tabList)} />
