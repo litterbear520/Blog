@@ -346,6 +346,12 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   padding-left: 0;
 }
 
+@media (max-width: 767px) {
+  .markdown .md-table table :is(th, td) {
+    padding-inline: 0.625rem;
+  }
+}
+
 .markdown .md-table table th {
   border-bottom-color: var(--th-line);
   color: var(--th-text-3);
