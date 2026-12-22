@@ -2,6 +2,14 @@
 // 收藏页列哪些文章由 collection.js 决定，那些文章不再出现在博客列表。
 export default [
   {
+    title: '用好 Opus 5.6',
+    date: '2026-12-21',
+    slug: 'opus-5-6-guide',
+    category: 'AI',
+    swatch: 'oat',
+    cover: '/img/blog/cover-opus-5-6-guide.svg',
+  },
+  {
     title: '重新审视 Claude Code 最佳实践',
     date: '2026-12-20',
     slug: 'rethinking-claude-code-best-practices',

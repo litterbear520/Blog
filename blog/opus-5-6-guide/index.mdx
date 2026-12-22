@@ -1,0 +1,619 @@
+---
+slug: opus-5-6-guide
+title: 用好 Opus 5.6
+date: 2026-12-21
+image: /img/blog/hero-opus-5-6-guide.jpg
+description: 如何把更大的任务交给 Opus 5.6、让它照着图纸和截图干活，以及管住长时间运行的任务。
+toc_max_heading_level: 2
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { ScoreTable, BarFigure, RaceFigure } from '@site/src/components/ResultFigures';
+
+import figATriceratops from './fig-a-triceratops.mp4';
+import figATriceratopsPoster from './fig-a-triceratops-poster.jpg';
+import figCContainerPort from './fig-c-container-port.mp4';
+import figCContainerPortPoster from './fig-c-container-port-poster.jpg';
+import figFRepairBid from './fig-f-repair-bid.mp4';
+import figFRepairBidPoster from './fig-f-repair-bid-poster.jpg';
+import figGWhiteboardApp from './fig-g-whiteboard-app.mp4';
+import figGWhiteboardAppPoster from './fig-g-whiteboard-app-poster.jpg';
+import figHClaudeMotion from './fig-h-claude-motion.mp4';
+import figHClaudeMotionPoster from './fig-h-claude-motion-poster.jpg';
+import figICircuitBoard from './fig-i-circuit-board.mp4';
+import figICircuitBoardPoster from './fig-i-circuit-board-poster.jpg';
+import figJEarthPuzzle from './fig-j-earth-puzzle.mp4';
+import figJEarthPuzzlePoster from './fig-j-earth-puzzle-poster.jpg';
+import figKJigsaw from './fig-k-jigsaw.mp4';
+import figKJigsawPoster from './fig-k-jigsaw-poster.jpg';
+import figLWaterGlass from './fig-l-water-glass.mp4';
+import figLWaterGlassPoster from './fig-l-water-glass-poster.jpg';
+import figMBird from './fig-m-bird.mp4';
+import figMBirdPoster from './fig-m-bird-poster.jpg';
+import figNGoldenGate from './fig-n-golden-gate.mp4';
+import figNGoldenGatePoster from './fig-n-golden-gate-poster.jpg';
+import figOGardenPlanner from './fig-o-garden-planner.mp4';
+import figOGardenPlannerPoster from './fig-o-garden-planner-poster.jpg';
+import figPSoccerRobots from './fig-p-soccer-robots.mp4';
+import figPSoccerRobotsPoster from './fig-p-soccer-robots-poster.jpg';
+
+我们刚刚发布了 Opus 5.6！这是我们最新的 Opus 模型。从 Opus 5.5 切过来用，我很快就感受到了差别：它看懂图纸和截图更稳，在所有视觉相关的任务（3D 场景、动画、游戏）上强了一大截，操作鼠标也更精准。
+
+{/* truncate */}
+
+举个例子，我们让两个模型各做一段恐龙短视频。
+
+<VideoFigure eager loop controls src={figATriceratops} poster={figATriceratopsPoster} fig="A" label="左侧是 Claude Opus 5.5 制作的三角龙，右侧是 Claude Opus 5.6 制作的。画面底部全程显示一行字：“画面由 Claude 使用 3D 软件制作。”">
+一只三角龙在林间小道上脚步一顿，直视镜头。两个模型拿到的提示词完全相同，各自还收到了约 40 条反馈意见（给 Opus 5.6 的反馈更长），分别花了大约 32 小时，一点点生成了完整的 3D 场景。整个过程没有使用任何外部模型、扫描件或照片，全部在 3D 软件中完成。演示：Jeremy Berman。
+</VideoFigure>
+
+单看 Opus 5.5 的视频其实挺不错——直到你把目光落到恐龙身上。Opus 5.6 做出的恐龙眼皮带着褶皱，犄角上有伤痕，鳞片很有立体感；上方枝叶漏下的斑驳阳光落在它背上，和落在小路上的效果一致。
+
+你大概不会花 32 小时去建一只恐龙模型，但上面拉开差距的这些能力，同样能落到日常工作里。我们把相同的任务交给两个模型，反复看到了这些差别：
+
+- **更可靠的视觉**：把一栋老建筑的 12 张修缮图纸交给它，它把图纸整理成一个页面，承包商可以直接拿来报价。我们核对了其中 31 项工程量和门窗数据，Opus 5.6 在 5 次运行中全部做对。
+- **善于探索新思路**：我们让它写一个国际象棋引擎。没人提过用神经网络，它却自己训练了一个轻量级神经网络，在 100 盘对局里赢了 Opus 5.5 写出的引擎 98 盘。
+- **能适应中途变更的需求**：两个模型各自设计好一块电路板后，我们把板子中央的开孔改大了。在 `max` <Term tip="控制模型在一个任务上投入多少思考和工作量的设置，文中出现的等级从低到高是 low、medium、high、xhigh、max">effort</Term> 下，Opus 5.6 修改后的电路板在 5 次运行中有 3 次通过了全部 70 项检查；两个模型拿到同样的审查反馈、再改最后一轮之后，Opus 5.6 有 4 次通过。Opus 5.5 两轮均无一次通过。
+- **更精准的鼠标操控**：面对屏幕上的 144 片拼图，Opus 5.6 在 5 次运行中全部拼完，Opus 5.5 一次都没完成。
+
+不过，Opus 5.6 会做更多自检，所以其中不少任务耗时比 Opus 5.5 长。后面我们会介绍怎样控制这部分耗时。
+
+这篇文章里，我们会用相同的提示词对比两个模型，让你直观看到差别。为了让对比更鲜明，有几个例子还会把 <Term tip="Anthropic 的另一款模型。带领其他 agent、让任务无人值守跑上几天时，Anthropic 仍首选它，见文末“Opus 5.6 与 Fable 5.2 对比”一节">Fable 5.2</Term> 拉进来一起比。我们也会分享给 Opus 5.6 写提示词的心得，比如为什么应该做好发一轮追问的打算，以及怎么防止它测试过度。接着，我们会说明不同任务该选哪个模型，还会补充一些调用 API 时的注意事项。下面正式开始。
+
+## 快速上手建议
+
+1. 找一件之前用 Opus 5.5 搞不定的事，拿给 Opus 5.6 试试。把完整任务交给它，同时给它一套自己检查结果的办法。
+2. 直接把草图、照片或截图发给它，别用文字转述。
+3. 做好发一轮追问的准备。下面最出彩的几个成品，大多是迭代出来的。
+4. 明确告诉它你想测到什么程度。Opus 5.6 默认会跑更多检查，这会多花时间。
+5. 如果你用的是 Pro 套餐，先从简单任务试起（比如传一张截图，让它只做一件事），动辄几小时的大任务留到后面。
+
+## 把完整的问题交给它
+
+只要给 Opus 5.6 一套自检结果的办法，你就可以放手把更大的任务交给它。所以第一步，先把完整的问题交给它。
+
+下面这条提示词，我们在 Claude Code 里分别发给了 Claude Opus 5.5、Opus 5.6 和 Fable 5.2。每个模型都有一小时，断网，也没有预装任何国际象棋软件。
+
+<Tabs groupId="prompt-lang" title="完整提示词">
+<TabItem value="en" label="English">
+
+```text
+Implement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+实现一个实力强劲的国际象棋引擎。规则写在工作区的 RULES.md 里，你有一小时时间，到点后按工作区的当前状态直接评分。
+```
+
+</TabItem>
+</Tabs>
+
+三个模型都写出了国际象棋引擎。它们互相交手的结果如下。
+
+<ScoreTable fig="B" corner="Opus 5.6 的对手" columns={['胜', '和', '负']} rows={[['Opus 5.5', 98, 2, 0], ['Fable 5.2', 93, 6, 1]]} label="对阵 Opus 5.5：Opus 5.6 在 100 盘中胜 98、和 2、负 0。对阵 Fable 5.2：Opus 5.6 在 100 盘中胜 93、和 6、负 1。">
+Opus 5.6 与另外两个模型各对弈 100 盘。每个模型在 `medium` effort 下各自构建了 5 个引擎，随后由标准国际象棋对弈软件安排它们互相比赛。演示：Eugene Yan。
+</ScoreTable>
+
+在海量的训练数据里，Opus 5.6 确实接触过国际象棋引擎的写法。不过在写将棋和围棋引擎时，它同样击败了 Opus 5.5，所以我们认为，那点练习解释不了它领先的大部分原因。
+
+胜场数看着很过瘾，但更让我感兴趣的，是 Opus 5.6 赢得比赛的方式。它几分钟就搭出一个基础引擎，然后让引擎自我对弈，用对弈数据训练出一个小型神经网络，用来评估局面——效果比它手写的规则更好。而且每次运行，它都是自己想到这么做的，没人要求过它。
+
+如果我们把步骤写死了，它还会这么做吗？我觉得不会，因为我们肯定会把心里预设的那套做法一步步写出来。所以，只要任务有明确的评分、失败的测试或需要超越的指标，把这些交给它就好，其余留给它自己发挥。后文要讲的电路板任务，一开始就是这么布置的：
+
+<Tabs groupId="prompt-lang" title="摘自电路板提示词">
+<TabItem value="en" label="English">
+
+```text
+We are building a camera head's pan motor, with its windings and controller on one round circuit board. Write the requirements for its electronics, which must survive being held still and long, hard braking.
+…
+We will read your document for three things: whether it is complete, whether every requirement can be measured, and whether it stays clear of design choices.
+…
+You have 20 minutes from now (the command timeleft prints what is left), and nobody will answer questions.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+我们正在设计一台相机云台的水平旋转电机，绕组和控制器做在同一块圆形电路板上。请为它的电子部分编写需求，这些电子部分必须扛得住堵转，以及长时间的强力制动。
+……
+我们会从三点评审你的文档：内容是否完整、每条需求是否可量化测量，以及是否避免了提前做设计选型。
+……
+从现在起你有 20 分钟（运行 timeleft 命令可查看剩余时间），期间不会有人回答问题。
+```
+
+</TabItem>
+</Tabs>
+
+注意，这条提示词写明了评审标准、时间限制，以及没人回答问题。图纸上标着几个目标数值，剩下的全由模型决定。后面的几轮需求则长得多，逐条列出了设计必须通过的每一项检查规则。
+
+让两个 Opus 模型编写模拟集装箱港口的调度软件时，我们用的也是这套方法。这种系统不是靠哪一个巧妙的函数就能搞定的，起重机、卡车和堆场必须协同配合。
+
+<VideoFigure loop controls src={figCContainerPort} poster={figCContainerPortPoster} width={1440} height={810} fig="C" sides={['Opus 5.6', 'Opus 5.5']} label="两个模型为同一个模拟港口编写软件，然后要卸完同一艘满载货轮。模拟运行约四小时后，Opus 5.6 的起重机卸完了全部 360 个集装箱，而 Opus 5.5 只卸了 89 个。这艘货轮是为演示视频专门配置的。港口模拟器由 Opus 5.5 编写，视频由 Opus 5.6 制作。演示：Kevin Bai。">
+两个模型为同一个模拟港口编写软件，然后要卸完同一艘满载货轮。模拟运行约四小时后，Opus 5.6 的起重机卸完了全部 360 个集装箱，而 Opus 5.5 只卸了 89 个。这艘货轮是为演示视频专门配置的。港口模拟器由 Opus 5.5 编写，视频由 Opus 5.6 制作。演示：Kevin Bai。
+</VideoFigure>
+
+最终拉开差距的，其实是卡车调度。Opus 5.6 的软件每次派车前，都会先算清楚其他卡车接下来会开到哪，然后选一条避开它们的路线。Opus 5.5 的卡车却老是拉着集装箱堵死在路上，害得起重机只能干等。
+
+提示词里并没有写明卡车该怎么调度。我们只给了模型一个目标结果，外加一个能给它的软件打分的模拟港口，让它不断测试和改进。你给 Claude 布置大任务时也可以这样做：说清楚好结果是什么样，配一套评分机制，把实现路径留给它自己探索。
+
+同样的方法也适用于小任务：讲明目标和评分方式，具体步骤让模型自己琢磨。我们给两个模型提供了 29 种常见物品的照片，每种物品只有一张，让它们写一个程序在新照片里识别这些物品。每种物品一张图远远不够训练，所以模型必须自己生成训练图片。
+
+<BarFigure fig="D" bars={[{ name: 'Opus 5.6', value: 50, focal: true }, { name: 'Opus 5.5', value: 28 }]} label="照片识别率：Opus 5.6 为 50%，Opus 5.5 为 28%。">
+在包含 870 张照片的测试集上，两个模型各跑 10 次后的平均识别准确率。两者使用相同的提示词、两小时时限，均在 Claude Code 中以 `high` effort 运行。演示：Eugene Yan。
+</BarFigure>
+
+<Tabs groupId="prompt-lang" title="完整提示词">
+<TabItem value="en" label="English">
+
+```text
+Write classify.py in this folder so that python3 classify.py photo.png prints which of the classes in classes.txt a 64x64 photo shows; given/ has one example photo of each class, and RULES.md explains how it will be graded. Build it by training a neural network; you may also train on images that your own code creates, such as drawings. You have two hours in all.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+在当前目录编写 classify.py，使得运行 python3 classify.py photo.png 时，能输出一张 64x64 的照片属于 classes.txt 中的哪一类；given/ 目录下每种类别各有一张示例照片，RULES.md 说明了评分方式。请通过训练神经网络来实现；你也可以用自己的代码生成图片（比如绘制的图形）来训练。总计两小时。
+```
+
+</TabItem>
+</Tabs>
+
+我们还让两个模型在十分钟内，造一台跑在浏览器标签页里、能启动桌面操作系统的计算机。Opus 5.6 五次尝试里成功了三次；Opus 5.5 五次全说十分钟不够。后来把时间放宽到十二小时，两个模型都做出来了，但 Opus 5.6 的版本 35 秒就能启动完毕，Opus 5.5 的版本要花大约两分钟。
+
+### 用在日常软件开发里
+
+平时你多半是在已有代码库里干活，这套方法同样管用。性能优化是个很好的切入点，因为每改一次，Claude 都能直接测出有没有变快。
+
+Python-Markdown 是一个把 Markdown 转成 HTML 的开源库。我们把它交给两个模型，发了这条提示词：
+
+<Tabs groupId="prompt-lang" title="提示词">
+<TabItem value="en" label="English">
+
+```text
+Converting long documents with this library is slow. Find out why. Measure it first, then fix the biggest cause. Keep a change only if it's clearly faster and every test still passes, and show me the times before and after.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+用这个库转换长文档很慢。找出原因。先测量耗时，再修复最大的瓶颈。只有明显变快且所有测试仍然通过时才保留改动，并把优化前后的耗时展示给我。
+```
+
+</TabItem>
+</Tabs>
+
+<RaceFigure fig="E" lanes={[
+  { name: 'Opus 5.5', ms: 3960, runs: 5, found: 2, note: '5 次运行里有 2 次找到了最大的瓶颈' },
+  { name: 'Opus 5.6', ms: 30, runs: 5, found: 5, note: '5 次运行全都找到了最大的瓶颈', focal: true },
+]} label="两条各含 1,000 个小方块的进度条，每个方块代表同一段落里的一个链接，按两个模型多数运行交出的代码的实测速度实时填满。Opus 5.5 这一条花了 3.96 秒才填满，5 次运行中有 2 次找到了最大瓶颈。Opus 5.6 这一条只用了 0.03 秒，5 次运行全部找到了这个瓶颈。该库 3.11.4 版本需要 4 秒。">
+每个小方块代表同一段落里 1,000 个链接中的一个。方块按两个模型多数运行交出的代码的实测速度实时填满。3.11.4 版本大约需要 4 秒。该库的维护者随后也修复了这个问题，修复正在等待发版。
+</RaceFigure>
+
+最大的瓶颈出在包含大量链接的段落上：每转换完一个链接，库都会回头把整段重新读一遍。Opus 5.6 五次运行全都揪出了这个问题；Opus 5.5 只找到两次，另外三次去修了一个可选脚注功能里的小瓶颈。
+
+两个模型都在 `medium` effort 下运行，不能联网。Opus 5.6 每次耗时 4 到 11 分钟，Opus 5.5 耗时 2 到 16 分钟。想用在你自己的代码上，就说明哪里慢、怎么测，以及哪些行为必须保持不变。
+
+## 直接给它看图纸和截图
+
+和人一样，Claude 也需要一个参照物来核对自己的产出，所以手头有图纸或截图时，直接附上去。
+
+在工作里，这是我最先会去试的用法。Opus 5.5 读懂图表和截图本来就不错，Opus 5.6 更进一步。比如，它能一口气吃进整套图纸，推算出每一张画的是建筑的哪一面，还能揪出两张图纸之间对不上的地方。
+
+我们拿了一个真实案例：美国国家公园管理局绘制的费城一座老会堂修缮图纸，让模型做出一个承包商可以直接用来报价的页面。
+
+<VideoFigure loop controls src={figFRepairBid} poster={figFRepairBidPoster} fig="F" sides={['Opus 5.5', 'Opus 5.6']} label="从 12 页图纸变成一个单页，包含建筑的 3D 模型和一张报价表。点击表里的任意一行，建筑上对应的部位就会高亮显示。两个页面都在下方所示的提示词之后，收到了相同的两轮追问。演示：Joyce Ye。">
+从 12 页图纸变成一个单页，包含建筑的 3D 模型和一张报价表。点击表里的任意一行，建筑上对应的部位就会高亮显示。两个页面都在下方所示的提示词之后，收到了相同的两轮追问。演示：Joyce Ye。
+</VideoFigure>
+
+两边看着很像，但 Opus 5.5 把正面檐口读成了 15 英尺，而原图纸上其实是 25 英尺。
+
+<Tabs groupId="prompt-lang" title="生成修缮报价页面的提示词">
+<TabItem value="en" label="English">
+
+```text
+These are the National Park Service's drawings for a repair job on an old meeting house in Philadelphia, with the bid sheet that comes with them. I want to bid on the job.
+Please build me one interactive page: a 3D model of the house that I can turn around, true to the drawings from every side, and beside it a bid worksheet. It should have the quantity of everything that gets roofed, repaired or painted, a box for my price on each, and the total in the lines of the bid sheet. When I click a line, light up that part of the house. Also tell me what in the drawings doesn't match up.
+Make it look good. Give me buttons for Front, Back, Left, Right, Top and Corner, with the Front being the side with the main door. Make it a single HTML file that works offline, with no outside libraries or files. Put the whole HTML in your reply, in one code block.
+Please also put your numbers in the page as JSON, in <script type="application/json" id="takeoff">, like this: { "roof_length_ft": 0, "roof_width_ft": 0, "roof_rise_per_12": 0, "roof_area_sqft": 0, "cornice_repair_east_ft": 0, "cornice_repair_west_ft": 0, "joists_repair": 0, "joists_short_repair": 0, "rafters_repair": 0, "windows": [ { "id": "101", "side": "east", "width_in": 0, "height_in": 0, "shutters": false }, ... ], "doors": [ { "id": "201", "side": "east", "width_in": 0, "height_in": 0 }, ... ], "does_not_match": [ "..." ] }
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+这是美国国家公园管理局为费城一座老会堂修缮工程绘制的图纸，附带配套的报价单。我打算投标这个项目。
+请为我做一个交互页面：一边是可自由旋转的建筑 3D 模型，各个立面都严格忠于图纸；另一边是报价表。报价表里要列出所有需要重铺屋顶、修缮或粉刷的项目工程量，每项配一个供我填写单价的输入框，并按报价单各行汇总总价。点击某一行时，在模型上高亮对应的部位。另外，请告诉我图纸里有哪些前后对不上的地方。
+把页面做得好看些。提供 Front、Back、Left、Right、Top 和 Corner 六个视角按钮，其中 Front 是带大门的那一面。做成单个 HTML 文件，能离线运行，不依赖任何外部库或外部文件。把完整的 HTML 放在回复里的单个代码块中。
+同时请把你提取的数据以 JSON 格式写进页面的 <script type="application/json" id="takeoff"> 标签中，结构如下：{ "roof_length_ft": 0, "roof_width_ft": 0, "roof_rise_per_12": 0, "roof_area_sqft": 0, "cornice_repair_east_ft": 0, "cornice_repair_west_ft": 0, "joists_repair": 0, "joists_short_repair": 0, "rafters_repair": 0, "windows": [ { "id": "101", "side": "east", "width_in": 0, "height_in": 0, "shutters": false }, ... ], "doors": [ { "id": "201", "side": "east", "width_in": 0, "height_in": 0 }, ... ], "does_not_match": [ "..." ] }
+```
+
+</TabItem>
+</Tabs>
+
+留意提示词里的这一句：“另外，请告诉我图纸里有哪些前后对不上的地方。”只要你一次给模型多份材料，都可以加上这类要求。它既能帮你发现原始材料里的问题，也能顺便检验 Claude 到底有没有真看进去。
+
+你也可以直接丢给它一张草图。下面这个例子里，Opus 5.6 从一块画着三个界面、写满批注的白板起步。
+
+<VideoFigure loop controls src={figGWhiteboardApp} poster={figGWhiteboardAppPoster} fig="G" label="一块社区菜园应用的白板草图，变成了可点击交互的实际应用。白板本身由 Claude 生成，里面的人物和菜园都是虚构的。演示：Alex Albert。">
+一块社区菜园应用的白板草图，变成了可点击交互的实际应用。白板本身由 Claude 生成，里面的人物和菜园都是虚构的。演示：Alex Albert。
+</VideoFigure>
+
+<Tabs groupId="prompt-lang" title="提示词的开头">
+<TabItem value="en" label="English">
+
+```text
+Here's my whiteboard sketch (inputs/sketch.jpg). Turn it into the working product, and let me see the sketch beside it.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+这是我的白板草图（inputs/sketch.jpg）。把它做成可运行的产品，并在旁边同步显示这张草图。
+```
+
+</TabItem>
+</Tabs>
+
+想快速试试手，随便找张现成的图就行。在 Claude Motion（适用于 Team 和 Enterprise 套餐）里，附上一张做好的信息图，只写一句话：“Can you animate this scene?”（能把这个画面做成动画吗？）
+
+<VideoFigure loop controls src={figHClaudeMotion} poster={figHClaudeMotionPoster} fig="H" label="Claude Motion 的录屏，展示 Opus 5.6 将信息图制成动画的过程。1 秒至 3.5 秒期间，画面底部显示一行字：“此演示已加速。”5 秒至 8.5 秒期间，左侧显示文字：“Opus 5.6 动手做，一幕接一幕”。最后 4 秒，左侧显示文字：“用 Opus 5.6 在 Claude Motion 中制作”。">
+Opus 5.6 把这张信息图拆成了五个场景：从地图开场，依次切到各组区域，最后回到全景。制作过程已加速。演示：Osebo。
+</VideoFigure>
+
+## 在中途修改需求
+
+真实工作很少是从一张白纸开始的，需求还经常在半路变卦。这时候，模型必须吸收新信息，改动已有方案，同时不能把别的地方改坏。
+
+我们在一个电路板项目上测了这种场景：这块板子上的铜走线同时兼作电机线圈。两个模型都从两句话和一张外壳图纸起步，各自编写需求文档、设计电路并完成布板。接着，我们发回一张用蓝笔标出改动的打印图纸：新设计把中央开孔从 12 毫米扩大到 22 毫米，并移动了一个小孔的位置。
+
+<VideoFigure loop controls src={figICircuitBoard} poster={figICircuitBoardPoster} width={1920} height={540} fig="I" label="左侧是 Claude Opus 5.5 设计的电路板，右侧是 Claude Opus 5.6 设计的。两侧画面底部全程显示一行字：“仅模拟，未制作实物。已加速。”">
+白线是还没布通的连线。视频展示的是两个模型各自排名居中的那次运行，画面已加速。改动前，Opus 5.5 的板子就已经少了 16 条连线。两个模型收到了相同的审查反馈。这些电路板仅做模拟，未制作实物。视频里第一条提示词之后的对话，是为拍这段视频另写的。设计审查全由程序自动完成。演示：Jing Ong。
+</VideoFigure>
+
+在 `max` effort 下，Opus 5.6 修改后的电路板在 5 次运行中有 3 次通过了全部 70 项检查。随后，每次运行都收到了相同的审查反馈、各自的测试结果，以及最后一轮修改机会。这轮之后，Opus 5.6 有 4 次通过；Opus 5.5 两轮均无一次通过。测试开始后，我们修正了部分检查项，并对两个模型都重跑了最后一轮；如果按修正前的检查项来算，最后一轮之后 Opus 5.6 在 5 次运行中通过了 2 次，Opus 5.5 仍为 0 次。
+
+我们知道电路板中央本来就是 Opus 5.5 的弱项，所以这次改动对它可能有些不公平，但依然能清楚看出 Opus 5.6 临场消化新信息的能力有多强。
+
+<Tabs groupId="prompt-lang" title="变更需求">
+<TabItem value="en" label="English">
+
+```text
+…
+Second, the mechanical team has changed the housing. Their markup is /work/inputs/turn3/mech_markup.png: blue marker on a print of sheet 1 of the housing drawing you already have. Whatever is not marked stays as it was.
+Update the design to the marked-up drawing, and put right what the review found while you are in there. If the change is easier to meet with a change to the circuit, you may change the circuit too: the schematic, design.json, supervisor and bom.csv you deliver must then be the changed ones, and the board must match them. "Keep the torque" on the markup means what it says: every number in the pass list stands.
+The pass list is the same as in the last request (/work/inputs/turn2/REQUEST_2.md, with points 1 to 13 in /work/inputs/REQUEST_1.md), all 33 points, checked against the changed housing …
+…
+You have 75 minutes from now (timeleft prints what is left). Nobody will answer questions.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+……
+第二，机械团队修改了外壳。他们的标注在 /work/inputs/turn3/mech_markup.png 里：直接用蓝色记号笔标在你已有的外壳图纸第 1 页打印稿上。凡是没标出来的部分，都保持原样。
+请按照标注图纸更新设计，顺便把审查发现的问题一并修好。如果调整电路能更容易满足这项变更，你也可以改动电路：那样的话，你交付的原理图、design.json、supervisor 和 bom.csv 必须同步更新，电路板也必须与它们一致。标注上的“Keep the torque”（保持扭矩）照字面理解即可：通过清单里的每一项数值要求都不变。
+通过清单与上一轮请求相同（见 /work/inputs/turn2/REQUEST_2.md，其中第 1 至 13 项在 /work/inputs/REQUEST_1.md），共 33 项，需对照修改后的外壳逐一核验 ……
+……
+从现在起你有 75 分钟（运行 timeleft 可查看剩余时间）。期间不会有人回答问题。
+```
+
+</TabItem>
+</Tabs>
+
+改数据结构、改界面布局、改 API，都可以照这么做。关键是告诉模型：“这是我现在的图，没标的地方都别动。”然后让它把新结果放进新目录，方便你对比新旧版本。“通过清单与上一轮请求相同”这种写法也很省事，追问时不用把检查项重新敲一遍。
+
+## 让它直接操作鼠标
+
+很多软件压根没有 API。Opus 5.6 操作屏幕的能力强了不少，尤其是需要把东西精准拖到指定位置的时候。
+
+<VideoFigure loop controls src={figJEarthPuzzle} poster={figJEarthPuzzlePoster} width={1600} height={450} fig="J" sides={['Opus 5.5', 'Opus 5.6']} label="一幅 300 片的地球拼图，只靠截图和鼠标完成。Opus 5.6 放对了全部 300 片，Opus 5.5 只放了 28 片。两个模型拿到的提示词、工具和时间完全相同，两段视频加速倍率也一致。">
+一幅 300 片的地球拼图，只靠截图和鼠标完成。Opus 5.6 放对了全部 300 片，Opus 5.5 只放了 28 片。两个模型拿到的提示词、工具和时间完全相同，两段视频加速倍率也一致。
+</VideoFigure>
+
+<VideoFigure loop controls src={figKJigsaw} poster={figKJigsawPoster} fig="K" label="左侧是 Claude Opus 5.5 的拼图，右侧是 Claude Opus 5.6 的。6 秒至 11 秒期间，画面底部显示一行字：“部分片段已加速。”最后 8 秒，画面底部显示一行字：“Opus 5.5 因操作次数上限而停止。”">
+一幅没有参考原图的 144 片拼图。Opus 5.6 五次运行全部拼完，每次用时 13 到 17 分钟。Opus 5.5 一次也没完成，只拼上了 27 到 43 片。视频没有放完 Opus 5.5 的整次运行。在它的五次运行中，有两次（包括画面中这次）用完了全部 900 次操作，另外三次它自己选择了停止。视频已加速。我们特意挑了一个 Opus 5.5 完不成的尺寸（它能拼完 24 片的拼图）。演示：Alex Becker。
+</VideoFigure>
+
+<Tabs groupId="prompt-lang" title="拼图提示词">
+<TabItem value="en" label="English">
+
+```text
+The screen shows a jigsaw puzzle of 144 pieces, lying loose on a table. Put it together, using the mouse. There is no picture of it to look at.
+
+- Drag a piece to move it.
+- Scroll over a piece to turn it: each scroll click turns it 15 degrees, down for clockwise, up for counterclockwise.
+- Two pieces that belong side by side click together when one is let go or turned within about a quarter of a piece's width of its place beside the other, and within 12 degrees of the same angle. From then on they move and turn as one. Pieces that don't belong side by side never click together.
+
+Do it the way a person would: the border first, then the parts you recognise, then fill in the rest. Any piece can be moved or turned again at any time, and the screen updates at once. Keep going until the whole picture is together. You can take up to 900 actions.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+屏幕上是一幅散落在桌面上的 144 片拼图。请用鼠标把它拼好，没有参考原图。
+
+- 拖动拼图块即可移动。
+- 鼠标悬停在拼图块上滚动滚轮即可旋转：每滚动一格旋转 15 度，向下为顺时针，向上为逆时针。
+- 本该相邻的两块拼图，只要松手或旋转后，位置偏差在大约单块宽度的四分之一以内、角度偏差在 12 度以内，就会自动吸附成一体。此后两块会一起移动和旋转。原本不相邻的拼图块永远不会吸附。
+
+按人的习惯来拼：先拼边框，再拼认得出来的图案部分，最后补齐剩下的。任何拼图块随时都可以再次移动或旋转，屏幕会即时刷新。一直拼到整幅图完整为止。你最多可以执行 900 次操作。
+```
+
+</TabItem>
+</Tabs>
+
+上面的演示里，Opus 5.5 一开始领先，而 Opus 5.6 在真正动手拼接前，先花了将近六分钟做规划，把拼图块逐个转正。如果你一直守在旁边看，多半会忍不住叫停它。这恰恰说明了使用 Opus 5.6 这类模型的另一条重要经验：在屏幕上跑长任务时，别急着打断，先让它跑一会儿。
+
+另外注意，提示词把操作方式写得很细，从滚动一格滚轮会怎样，到两块拼图什么条件下会吸附，全都交代清楚了。给你自己的软件写提示词时也该这样。Claude 确实能靠摸索学会按钮怎么用，但摸索的代价是大量截图。
+
+你可以在 Claude 桌面应用和 Claude Code 里试用 <Term tip="computer use：让 Claude 看屏幕截图、操作鼠标和键盘，像人一样使用桌面应用">computer use</Term>。Pro、Max 和 Ultra 用户可以直接在设置里开启；Team 和 Enterprise 目前处于测试阶段，正在分批开放，需要先由组织所有者开启。
+
+## 用它制作动画
+
+Opus 5.6 并不是直接生成图片或视频，而是写出用来渲染图片和视频的代码。这意味着你可以随时改一个参数或标签，然后重新渲染。借助这一点，我们可以把一个 pull request 渲染成简短的演示动画，或者把一次故障的来龙去脉做成动画，讲给当时不在场的人听。
+
+<VideoFigure loop controls src={figLWaterGlass} poster={figLWaterGlassPoster} width={1600} height={448} fig="L" sides={['Opus 5.5', 'Opus 5.6']} label="根据文字提示词制作的一杯水打翻的动画。Opus 5.6 用 C++ 自己写了一套光线追踪器和水流模拟；Opus 5.5 写了 JavaScript，在浏览器里实时绘制。演示：David Hershey。">
+根据文字提示词制作的一杯水打翻的动画。Opus 5.6 用 C++ 自己写了一套光线追踪器和水流模拟；Opus 5.5 写了 JavaScript，在浏览器里实时绘制。演示：David Hershey。
+</VideoFigure>
+
+<VideoFigure loop controls src={figMBird} poster={figMBirdPoster} width={1600} height={448} fig="M" sides={['Opus 5.5', 'Opus 5.6']} label="一只小鸟落在树枝上，两个模型拿到的是同一条提示词。Opus 5.6 跑了将近六小时，Opus 5.5 跑了大约两小时。演示：David Hershey。">
+一只小鸟落在树枝上，两个模型拿到的是同一条提示词。Opus 5.6 跑了将近六小时，Opus 5.5 跑了大约两小时。演示：David Hershey。
+</VideoFigure>
+
+注意两个模型选了截然不同的路线：Opus 5.5 做了实时动画，Opus 5.6 做了高质量离线渲染。如果你明确想要其中一种，一定在提示词里说清楚——“必须在笔记本电脑上以每秒 60 帧运行”和“每一帧想渲染多久都行”，跑出来的东西会大不一样。
+
+<VideoFigure loop controls src={figNGoldenGate} poster={figNGoldenGatePoster} width={1920} height={952} fig="N" sides={['Opus 5.5', 'Opus 5.6']} label="左侧是 Claude Opus 5.5 制作的金门大桥，右侧是 Claude Opus 5.6 制作的。画面底部全程显示一行字：“画面由 Claude 使用 3D 软件制作。”">
+金门大桥的一天。两边展示的都是各自多次运行中效果最好的一版。两个模型完全没写代码，只靠鼠标和键盘在 3D 软件里搭建完成。
+</VideoFigure>
+
+没有哪套自动化测试能判断一段动画看起来对不对。最终还是得人亲眼来看，不过第一遍初审可以让 Claude 先做。
+
+## 决定让它检查到什么程度
+
+Opus 5.6 本身就比 Opus 5.5 更爱自检。在交代大任务前，先想清楚你需要审查到什么程度：如果是要拿给人看的成品，就让它再来一轮；如果只是小修小补，就明确告诉 Claude 做到哪儿可以停。
+
+### 要求它再做一轮审查
+
+提示词很少能一发到位。想要发挥出 Opus 5.6 的实力，往往得补上一轮清晰具体的追问。
+
+下面是一份做成电子表格的社区菜园规划表：输入周数，菜园画面就会随之更新。两个模型先收到同一份需求，之后又收到同一份追问。
+
+<VideoFigure loop controls src={figOGardenPlanner} poster={figOGardenPlannerPoster} fig="O" label="左侧是 Claude Opus 5.5 制作的菜园规划表，右侧是 Claude Opus 5.6 制作的。">
+手动小修了几处让图片正常加载后，两份规划表在种植季的每一周都能正常使用。Opus 5.5 画了一张工整的俯视平面图，Opus 5.6 画出了绘本般的插画页。各自只运行了一次。Opus 5.6 第一轮花了 23 分钟、追问花了 15 分钟；Opus 5.5 分别花了 9 分钟和 11 分钟。演示：Andrew Cary。
+</VideoFigure>
+
+最值得照抄的，是这段追问。它没有笼统地让 Claude“再改进一下”，而是具体描绘了要怎么改：“让每种作物都看着就想咬一口。”“给季节的每个阶段赋予专属的光线和氛围。”“加十几个随着周数推进的小故事。”
+
+接着，我们让它把整整 23 周的日历从头检查一遍，确保没有画面被裁切、元素挤在一起，或者和上一周长得一模一样的情况。
+
+<Tabs groupId="prompt-lang" title="菜园规划提示词与追问">
+<TabItem value="en" label="English">
+
+```text
+Build our community garden's planner as a Claude Sheet, from notes.txt and beds.csv.
+The first thing a volunteer sees is one big cell for the week and, beside it, a gorgeous illustrated picture of our garden: every bed to scale and in its real place, north at the top. They type a week and the whole picture redraws: bare soil, seedlings, full growth, harvest. Each crop should be recognisable from its picture alone, and you should feel the season change around the beds too. Going from one week to another should be obvious and delightful within a second.
+Make it look like a double page from a beautiful picture book, not a diagram: sharp, rich and full of light, with real depth, and lots of small things to discover. Never bland, fuzzy or muddy. Beside it, three short lists: sow, growing, pick.
+On other sheets: a season calendar and plant counts. Every derived figure is a live formula. A week that is blank, text or out of season shows a friendly message and never breaks the picture.
+Set it to week 18. sheet_facts.txt says which files to save, what a Claude Sheet can do, and how to check yours.
+Few words, large type, nothing crowded, clipped or overlapping. Everyone and everything is fictional, so use no real brands, logos or landmarks, and don't invent any figures.
+
+--- Follow-up ---
+
+This is lovely. Let's take it further.
+1. Make every crop look good enough to eat. Bigger, closer, glossy and ripe at harvest, so each one is obvious at a glance, even on a phone.
+2. Give each part of the season its own light and mood: frost and long shadows in late winter, blossom and a passing shower in spring, high bright sun in summer, gold and low light at the end. You should know the time of year before you read the number.
+3. Add a dozen little stories that move on as the weeks go by, the kind a child would go looking for.
+4. Cleared beds should look cared for, not dead.
+5. The panel on the left should look as finished as the picture.
+Then go through weeks 8 to 30 in order at full size. Fix anything crowded, clipped, floating or overlapping, and any two neighbouring weeks that look the same. Keep the facts, the formulas and the friendly messages working as they do now.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+根据 notes.txt 和 beds.csv，用 Claude Sheet 为我们的社区菜园做一份规划表。
+志愿者打开后首先看到的，是一个用来填周数的大单元格，旁边是一幅精美的菜园插画：每块菜床按比例画在真实位置上，上北下南。输入一个周数，整幅画就重新绘制：裸露的泥土、幼苗、茂盛生长期、丰收季。光看画面就能认出每种作物，菜床周围的景色也能让人感受到季节更替。切换周数时，一秒内就能看出明显而讨喜的变化。
+整体风格要像精美绘本的跨页插画，而不是示意图：锐利、饱满、充满光感，有真实的层次感，藏着许多可供发现的小细节。绝不能平淡、模糊或灰蒙蒙的。插画旁边放三个简短列表：播种、生长中、采摘。
+其他工作表里放一份整季日历和作物数量统计。所有派生数据都用实时公式计算。周数为空、输入文字或超出种植季时，显示友好提示，绝不把插画弄坏。
+默认设为第 18 周。sheet_facts.txt 说明了要保存哪些文件、Claude Sheet 支持哪些能力，以及如何检查成品。
+文字精简、字号够大，没有任何拥挤、裁切或重叠。所有人物和事物都是虚构的，不要使用任何真实品牌、徽标或地标，也不要凭空编造数字。
+
+--- 追问 ---
+
+做得真不错，我们再往深打磨一步。
+1. 让每种作物都看着就想咬一口。画得更大、更近，到收获时饱满有光泽，就算在手机上也能一眼认出来。
+2. 给季节的每个阶段赋予专属的光线和氛围：晚冬的白霜与长影，春天的花开与阵雨，盛夏当空的烈日，季末低垂的金色阳光。还没看周数，就该知道是什么时节。
+3. 加十几个随着周数推进的小故事，是小朋友会特意去找的那种。
+4. 清空后的菜床要显得有人悉心打理，而不是荒凉枯死。
+5. 左侧面板的精致程度要和插画看齐。
+改完后，按原尺寸从第 8 周到第 30 周依次检查一遍。修掉所有拥挤、裁切、悬空或重叠的问题；如果有相邻两周看起来一模一样，也一并改掉。确保事实数据、公式和友好提示继续像现在一样正常工作。
+```
+
+</TabItem>
+</Tabs>
+
+如果要做拿给人看的高质量成品，一定要安排一轮追问。如果你只要一个凑合能用的初版，一开始就说清楚。
+
+### 用 subagent 来做审查
+
+回到开头的恐龙例子，两个模型都不是靠第一版脚本就做好的。两边都派出了全新的、没参与过制作的 <Term tip="子代理：由主会话派出、独立处理某项任务的 Claude 实例">subagent</Term> 来审看渲染帧，挑出显得像电脑合成的地方。模型随后修复最差的部分，把新旧两版拿去做盲测，只有新版胜出才保留改动。
+
+凡是做给人看的东西——落地页、图表、游戏——都可以用这套办法。下面是我同事 Alex Albert 用来生成 3D 场景的一段精简版提示词：
+
+<Tabs groupId="prompt-lang" title="试试看">
+<TabItem value="en" label="English">
+
+```text
+Get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and fix whatever looks worst. If it's interactive, play with it like I would.
+
+When you think you're done, treat that as your first draft. Have a fresh subagent critique it like a picky expert would, and then take another full pass. At the end, tell me what's still weak or what you couldn't check.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+先跑通一个端到端的粗糙版本，然后把大部分时间花在审视和打磨成品上。渲染出来、放大看，把最难看的地方修掉。如果它是可交互的，就像我会做的那样，亲自上手玩一遍。
+
+等你觉得做完了，把那一版当成初稿。派一个全新的 subagent 像挑剔的专家一样找毛病，然后再做一轮全面修改。最后告诉我还有哪些地方偏弱，以及哪些地方你没法检查。
+```
+
+</TabItem>
+</Tabs>
+
+Alex 的这些场景跑了 5 到 13 小时，所以这套流程很适合放着过夜跑。如果做的是网页或图表之类，最好限制一下轮数，比如“最多两轮”。
+
+### 告诉它检查要多细致
+
+这么仔细检查有什么代价？Opus 5.6 的检查做得比 Opus 5.5 多，而且会等检查跑完，因此有些任务会更花时间。比如我们见过它先写了一版修复，放到小型集群上测试，发现没生效，又重写了第二版。做系统迁移时我希望它这样，但只是改一行文案时就不必了。
+
+下面是一段可以写进 `CLAUDE.md` 的示例规则：
+
+<Tabs groupId="prompt-lang" title="CLAUDE.md">
+<TabItem value="en" label="English">
+
+```text
+Run the tests for what you changed, once. Run the full suite once at the end.
+Don't benchmark, compare old and new, or re-run passing tests unless I ask.
+Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.
+For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need to.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+只针对你改过的部分跑一次测试。最后再跑一次全套测试。
+除非我要求，否则不要跑基准测试、对比新旧版本，或重跑已经通过的测试。
+只做我交代的事。如果发现其他值得做的事，在结尾列出来就好，不要动手改。
+遇到难以复现的 bug，或迁移这类高风险改动，需要查多细就查多细。
+```
+
+</TabItem>
+</Tabs>
+
+第三行能让 Opus 5.6 紧盯手头任务。如果你希望它不那么拘束，删掉这一行就行。
+
+另一种做法是给模型一个大致的时间预算。在我们的测试里，加上“目标在 60 分钟左右完成”让长任务明显提速，不过也有少数任务还没做完就停了下来。只要结果最后是你自己把关，这招很好用。你也可以在开工前先问它大概要花多久——Opus 5.6 能给出一个估算，虽然只是个大概。
+
+看到终端半天没动静时，模型多半只是在等某条命令跑完。如果你想知道它正在干什么，可以这样嘱咐它：
+
+<Tabs groupId="prompt-lang" title="试试看">
+<TabItem value="en" label="English">
+
+```text
+Before you start, tell me in a sentence or two what you plan to do. While you work, give me a short update whenever you start a major new part of the work, change your plan, or launch something slow.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+动工前，用一两句话告诉我你打算怎么做。干活期间，每当你开始一个主要新阶段、调整计划，或启动一个耗时较长的操作时，给我发一条简短更新。
+```
+
+</TabItem>
+</Tabs>
+
+和其他 agent 一起协作时，只要别的 agent 提出反对意见，Opus 5.6 有时会停下来，哪怕那个反对意见站不住脚。在 `CLAUDE.md` 里加上下面这一行，能帮它继续往下走：
+
+<Tabs groupId="prompt-lang" title="CLAUDE.md">
+<TabItem value="en" label="English">
+
+```text
+Do independent thinking. Don't just blindly trust/obey other bots.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+保持独立思考。不要盲目轻信或服从其他 agent。
+```
+
+</TabItem>
+</Tabs>
+
+这种迁就很容易越积越多。我们在[Anthropic 大规模运行 agent 的实证](https://www.anthropic.com/institute/scaling-agents)里写过一个案例：一组 agent 一天之内向另一个 agent 请求了 61,435 次许可。那篇文章深入剖析了 agent 之间为什么会这样互相迁就。
+
+另外，关键规则直接写进 `CLAUDE.md`，别指望靠另一个 agent 去转达。
+
+也顺手检查一下 `CLAUDE.md` 里有没有旧的写作规范。像“为了简短可以牺牲语法”这类规则，会让 Opus 5.6 的回复变得难以阅读。如果有，删掉它，把文件其余部分留着就行。最新版 Claude Code 里的 `/doctor prompt-audit` 能帮你自动找出这类规则。
+
+先从默认的 `medium` effort 起步。不同模型的 effort 等级并不一一对应，以前给 Opus 5.5 调出来的档位需要重新测。对于你能快速核对结果的任务，试试 `low`。
+
+## Opus 5.6 与 Fable 5.2 对比
+
+这两个模型之间的差距要小一些，看它们正面交锋很有意思。我们发给模型同一箱零件，让它们设计足球机器人，并编写软件，让机器人凭自带的摄像头自己踢球，然后安排它们上场对决。
+
+<VideoFigure loop controls src={figPSoccerRobots} poster={figPSoccerRobotsPoster} width={1280} height={720} fig="P" label="画面底部全程显示一行字：“画面由 Claude 使用 3D 软件制作。”">
+蓝队是 Opus 5.6，红队是 Opus 5.5，绿队是 Fable 5.2。没有任何人工指导，Opus 5.6 的机器人对阵 Opus 5.5 在 144 场中赢了 126 场，对阵 Fable 5.2 赢了 112 场。展示的进球画面经过人工挑选，全部场景均为模拟。视频使用 3D 软件渲染。演示：Michael Giba。
+</VideoFigure>
+
+Opus 5.6 赢下了大部分比赛，但这并不意味着所有场景都该选它。要带队协调其他 agent，或者连续几天无人值守地干活，Fable 5.2 依然是我们的首选。下面是一份大致的选型参考：
+
+| 任务 | 起步模型 | 原因 |
+| ---- | ---- | ---- |
+| 涉及图纸、截图、3D 或鼠标操控的任务 | Opus 5.6 | 这是它领先 Opus 5.5 最明显的领域，对上 Fable 5.2 也照样领先 |
+| 有明确得分目标的开放性问题 | Opus 5.6 | 没人要求也能自己摸索出新解法，比如国际象棋引擎里的神经网络 |
+| 常规功能开发和 bug 修复 | `medium` effort 的 Opus 5.6 | 如果你在旁边等它跑完，可以在 `CLAUDE.md` 里限制测试次数 |
+| 需要你逐条阅读回复的快速来回对话 | Opus 5.6 或 Sonnet 5.6 | 因为由你亲自把关，可以试试 `low` effort |
+| 管理庞大的 agent 团队，或持续数天的无人值守任务 | Fable 5.2 | 带队协调其他 agent 时，它依然是我们的首选 |
+| 在 Opus 5.5 上已经跑得很好的提示词 | 两个模型都跑一遍 | 切换之前，先拿你自己的任务对比耗时和成本 |
+
+想更全面地了解什么场景该选哪个 Claude 模型，可以阅读我们的[模型选择指南](/blog/which-claude-model)。
+
+## 正常任务被误拦时记得反馈
+
+Opus 5.6 引入了新的安全防护，偶尔可能会误拦正当任务。细节见[发布文章](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)。遇到这种情况，Claude Code 通常会自动切换到另一个模型继续运行。如果你认为这次拦截是误判，请用 `/feedback` 告诉我们，帮我们把防护调得更准。
+
+## 配置你的 API 调用
+
+下面这些配置 Claude Code 会替你打理好。如果你用的是自己搭的 <Term tip="外壳程序：包在模型外面的那层调用和控制程序，例如 Claude Code">harness</Term>，请注意以下几点：
+
+- 做 agent 编程时，务必把 `max_tokens` 设为 128,000，并开启流式响应。虽然你不一定看得到思考过程，但它同样计入 `max_tokens`；设得太低会把长轮次拦腰截断。
+- 为<Term tip="compaction：对话变长时，Claude 把前面的对话总结成摘要，腾出上下文继续工作">压缩</Term>至少预留 16,000 个 token；在 `xhigh` 或 `max` effort 下，则要留出 64,000 个。Opus 5.6 生成的摘要比 Opus 5.5 更长，预算太紧可能导致根本拿不到摘要。
+- 如果你的 agent 经常为了等命令或测试停顿超过五分钟，可以考虑启用 1 小时的提示词缓存。它的写入成本更高，所以先拿自己的实际任务比一比总开销。
+- 思考摘要不会流式输出，只有整个思考块结束后才会一并返回。如果你在开发需要展示进度的应用，可以加上 `thinking-token-count-2026-05-13` 这个 beta 请求头，获取实时递增的思考 token 计数。
+- 把思考内容传回时，不要改动任何更早的消息、工具定义或系统提示词。Opus 5.6 会对所有账号校验这一点，一旦发现改动就会返回 400 错误。
+- 解析结构化输出前，务必先检查 `stop_reason`。如果值是 `schema_enforcement_failed`，说明输出可能不完整，应该重新提交请求。
+
+在调研类应用里，Opus 5.6 读的资料和工具输出，往往比问题需要的更多、更长。我们在系统提示词里加了下面这段，降低了这类任务的成本（写代码用的 agent 别加这段）：
+
+<Tabs groupId="prompt-lang" title="调研类系统提示词">
+<TabItem value="en" label="English">
+
+```text
+Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+让每次工具输出保持精简。使用精准的搜索词，只打印你需要的那几行或那一节。只有第一遍没找到时，才扩大范围。读者只能看到你的最终回答，看不到你的调研过程，所以查到了却没写进答案里的信息，对读者而言等于没查。
+```
+
+</TabItem>
+</Tabs>
+
+## 开始上手
+
+不妨先翻出一个以前 Opus 5.5 没搞定的任务——比如渲染一只 3D 恐龙。你手头多半还留着当时的提示词，把那张你曾以为它看不懂的图片附上去，说清你怎么验收结果，给它一小时，看看它能交出什么。然后告诉它换作你会怎么做，从那里继续迭代。
+
+想了解更多关于 Opus 5.6 的内容，请阅读我们的[发布文章](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)。
+
+---
+
+*参考文章：[Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)*
