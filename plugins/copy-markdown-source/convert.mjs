@@ -380,10 +380,16 @@ async function data(ctx, rel) {
 
 const interactive = (ctx, what) => `（这里是${what}，请在网页上查看：${ctx.pageUrl}）`;
 
+// 数据图：先写图里的数，再写图注（斜体），和网页上从上到下的顺序一致。
+const figureText = (props, caption, body) => {
+  const cap = [props.fig && `图 ${props.fig}`, caption.replace(/\s*\n\s*/g, ' ')].filter(Boolean).join('：');
+  return [body, cap && `*${cap}*`].filter(Boolean).join('\n\n');
+};
+
 const RENDERERS = {
   ChapterNav: (props, inner, ctx) => `**${props.title ?? '章节导航'}**\n\n${(props.items ?? [])
     .map((item) => `- [${item.title}](${linkUrl(item.href, ctx)})${item.description ? `：${item.description}` : ''}`).join('\n')}`,
-  Tabs: (props, inner) => inner(),
+  Tabs: async (props, inner) => (props.title ? `**${props.title}**\n\n${await inner()}` : inner()),
   TabItem: async (props, inner) => `**${props.label ?? props.value}**\n\n${await inner()}`,
   ReadMore: async (props, inner) => `**${textOf(props.title) ?? props.label ?? '展开阅读'}**\n\n${await inner()}`,
   Details: async (props, inner) => inner(),
@@ -418,8 +424,19 @@ const RENDERERS = {
   VideoFigure: async (props, inner) => {
     const caption = (await inner()).replace(/\s*\n\s*/g, ' ');
     const label = [props.fig && `图 ${props.fig}`, caption].filter(Boolean).join('：') || '视频';
-    return `[视频：${label}](${props.src})${props.label ? ` — ${props.label}` : ''}`;
+    const sides = props.sides?.length === 2 ? `（左：${props.sides[0]}，右：${props.sides[1]}）` : '';
+    return `[视频：${label}](${props.src})${sides}${props.label ? ` — ${props.label}` : ''}`;
   },
+  ScoreTable: async (props, inner) => {
+    const head = [props.corner ?? '', ...(props.columns ?? [])];
+    const table = [head, head.map(() => '----'), ...(props.rows ?? [])].map((r) => `| ${r.join(' | ')} |`).join('\n');
+    return figureText(props, await inner(), table);
+  },
+  BarFigure: async (props, inner) => {
+    const list = (props.bars ?? []).map((b) => `- ${b.name}：${b.value}${props.unit ?? '%'}`).join('\n');
+    return figureText(props, await inner(), list);
+  },
+  RaceFigure: async (props, inner, ctx) => figureText(props, await inner(), props.label || interactive(ctx, '动画')),
   Diagram: async (props, inner, ctx) => {
     const svg = (await data(ctx, 'src/data/diagrams/index.js')).default[props.variant];
     const title = /<title[^>]*>([\s\S]*?)<\/title>/.exec(svg || '')?.[1]?.trim();

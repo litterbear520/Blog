@@ -26,7 +26,18 @@
   group   同组的项在同一位置只留分数最高的一个（字幕换句、同一个框里换字时用）
   pad     盖的范围比字迹外扩几像素，默认 4
   bg      指定遮盖底色；默认取字迹框外一圈的中位色
+  fill    'inpaint' 时不涂纯色，只把字迹像素用周围的画面修补掉（cv2.inpaint）：字压在半透明字幕条或会动的画面上时用，
+          纯色块会在纹理上留下一块平的补丁
+  pill    [x0,y0,x1,y1]：字压在半透明的圆角字幕条上时，字幕条在画面里的范围（不随帧移动）。这时先修补掉字迹，
+          再把条内画面整片做模糊（只在条内取样），像一块磨砂玻璃：画面纹理上的修补痕迹看不出来，深浅和原条一样
+  pill_r  字幕条的圆角半径，默认条高的一半
+  mask    fill='inpaint' 时认作字迹的门槛（和底色的差占最大差的比例），默认 0.3；底下是水面这类明暗起伏的画面时调高到 0.5，
+          免得把起伏也当成字一起修补、拖出一道糊痕；字带一圈淡阴影时反过来调低（0.1 左右），连阴影一起修掉
+  grow    fill='inpaint' 时字迹遮罩向外扩的方框边长（像素），默认 5；字带阴影时加大到 9 左右
   color   指定文字颜色；默认取这一帧原文字迹的颜色（所以原文淡入淡出、换色时中文跟着变）
+  font    fonts/ 下的字体文件名，默认 NotoSansSC.ttf；原文是衬线体时写 'NotoSerifSC.ttf'
+规格文件还可以写 CRF（整数，默认 18）：重新编码的质量，数大文件小。码率另有上限（maxrate 为原片码率的 1.5 倍），
+所以原片按码率压得很低的实拍、3D 渲染片段换完字最多比原片大一半；这类片子写 CRF = 23 左右，平时码率就在上限以下。
 """
 import argparse, os, runpy, subprocess, sys
 import numpy as np
@@ -46,26 +57,49 @@ ITEMS = spec['ITEMS']
 SRC = os.path.join(HERE, 'src', a.fig + '.mp4')
 
 def probe():
-    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate',
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate,bit_rate',
                           '-of', 'csv=p=0', SRC], capture_output=True, text=True, check=True).stdout.strip().split(',')
-    return int(out[0]), int(out[1]), out[2]
+    rate = int(out[3]) if len(out) > 3 and out[3].isdigit() else 0
+    return int(out[0]), int(out[1]), out[2], rate
 
-W, H, RATE = probe()
+W, H, RATE, SRC_BPS = probe()
 
-def read_frames():
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
-                         capture_output=True, check=True).stdout
-    n = len(raw) // (W * H * 3)
-    return np.frombuffer(raw, np.uint8)[:n * W * H * 3].reshape(n, H, W, 3)
+def stream():
+    """逐帧解码，不把整段读进内存（1080p 一分钟的片子整段读进来要十几 GB）"""
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)  # 提前停读时 ffmpeg 会报 Broken pipe，不是错
+    size = W * H * 3
+    try:
+        while True:
+            buf = p.stdout.read(size)
+            if len(buf) < size:
+                break
+            yield np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+    finally:
+        p.stdout.close(); p.kill(); p.wait()
 
-frames = read_frames()
+def grab(indices):
+    """只留下要用的那几帧：{帧号: 帧}，超出片长的帧号不在里面"""
+    want, got = set(indices), {}
+    for i, f in enumerate(stream()):
+        if i in want:
+            got[i] = f
+        if i >= max(want):
+            break
+    return got
+
+_extra = [int(x) for x in a.frames.split(',')] if a.frames else []
+frames = grab([i for it in ITEMS for i in range(it['ref'], it['ref'] + 40)] + _extra)
 
 _fonts = {}
-def font(size, weight=400):
-    k = (size, weight)
+def font(size, weight=400, name=None):
+    k = (size, weight, name)
     if k not in _fonts:
-        f = ImageFont.truetype(FONT, size)
-        f.set_variation_by_axes([weight])
+        f = ImageFont.truetype(os.path.join(HERE, 'fonts', name) if name else FONT, size)
+        try:
+            f.set_variation_by_axes([weight])
+        except OSError:  # 不是可变字体
+            pass
         _fonts[k] = f
     return _fonts[k]
 
@@ -99,7 +133,7 @@ geo = []
 for it in ITEMS:
     # ref 只是起点：在它之后 40 帧里挑这块字最清楚的一帧（字常在淡入）
     best = None
-    for i in range(it['ref'], min(it['ref'] + 40, len(frames))):
+    for i in (j for j in range(it['ref'], it['ref'] + 40) if j in frames):
         bg, maxd, box, col = inkinfo(frames[i], it['r'], it.get('bg'))
         if box and (best is None or maxd > best[0] + 1):
             best = (maxd, i)
@@ -134,6 +168,33 @@ def find(gray, it, g):
         x, y = ml
         res[max(0, y - th // 2):y + th // 2 + 1, max(0, x - tw // 2):x + tw // 2 + 1] = -1
     return hits
+
+def rounded(h, w, r):
+    """h×w 的圆角矩形遮罩，边缘抗锯齿，值 0..1"""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float) + 0.5
+    dx = np.maximum(np.maximum(r - xx, xx - (w - r)), 0); dy = np.maximum(np.maximum(r - yy, yy - (h - r)), 0)
+    return np.clip(r + 0.5 - np.sqrt(dx ** 2 + dy ** 2), 0, 1)
+
+def frost(out, f, it, p, d, maxd):
+    """把字幕条里的英文去掉：修补字迹，再在条内做归一化模糊，条的边缘保留原样"""
+    bx0, by0, bx1, by1 = it['pill']
+    sub = np.ascontiguousarray(f[by0:by1 + 1, bx0:bx1 + 1])
+    h, w = sub.shape[:2]
+    text = np.zeros((h, w), np.uint8)
+    x0, y0, x1, y1 = p  # 字迹框（d 的范围），可能比字幕条大一点，只取重叠的部分
+    ox0, oy0, ox1, oy1 = max(x0, bx0), max(y0, by0), min(x1, bx1), min(y1, by1)
+    ink = (d > max(12, it.get('mask', 0.3) * maxd)) * 255
+    text[oy0 - by0:oy1 - by0 + 1, ox0 - bx0:ox1 - bx0 + 1] = ink[oy0 - y0:oy1 - y0 + 1, ox0 - x0:ox1 - x0 + 1]
+    text = cv2.dilate(text, np.ones((5, 5), np.uint8))
+    clean = cv2.inpaint(sub, text, 5, cv2.INPAINT_TELEA).astype(float)
+    r = it.get('pill_r', h / 2)
+    inner = rounded(h - 4, w - 4, max(r - 2, 1))
+    m = np.zeros((h, w)); m[2:-2, 2:-2] = inner
+    sigma = it.get('blur', 8)
+    num = cv2.GaussianBlur(clean * m[..., None], (0, 0), sigma); den = cv2.GaussianBlur(m, (0, 0), sigma)[..., None]
+    frosted = num / np.maximum(den, 1e-3)
+    a = m[..., None]
+    out[by0:by1 + 1, bx0:bx1 + 1] = (frosted * a + sub * (1 - a)).astype(np.uint8)
 
 def render(f, debug=False):
     gray = cv2.cvtColor(np.ascontiguousarray(f), cv2.COLOR_RGB2GRAY)
@@ -172,8 +233,16 @@ def render(f, debug=False):
         col = reg[d >= 0.8 * maxd].mean(0)
         if 'color' in it:
             col = np.array(it['color'], float)
-        if not debug:
-            out[y0:y1 + 1, x0:x1 + 1] = bg
+        if not debug and 'pill' in it:
+            frost(out, f, it, p, d, maxd)
+        elif not debug:
+            if it.get('fill') == 'inpaint':
+                grow = it.get('grow', 5)
+                mask = cv2.dilate((d > max(12, it.get('mask', 0.3) * maxd)).astype(np.uint8) * 255, np.ones((grow, grow), np.uint8))
+                sub = np.ascontiguousarray(out[y0:y1 + 1, x0:x1 + 1])
+                out[y0:y1 + 1, x0:x1 + 1] = cv2.inpaint(sub, mask, 5, cv2.INPAINT_TELEA)
+            else:
+                out[y0:y1 + 1, x0:x1 + 1] = bg
         jobs.append((it, g, ink, p, col, score))
     im = Image.fromarray(out); dr = ImageDraw.Draw(im)
     for it, g, ink, p, col, score in jobs:
@@ -188,7 +257,7 @@ def render(f, debug=False):
         y = (ink[1] + ink[3]) / 2 - (n - 1) * lh * size / 2
         if any(c in 'gjpqy,' for c in it.get('en', '').split('\n')[-1]) and n == 1:
             y -= (ink[3] - ink[1]) * 0.1  # 英文有降部时字迹框偏下，中文往上提一点，和没有降部的英文对齐
-        fo = font(size, it.get('weight', 400)); ha = {'start': 'l', 'middle': 'm', 'end': 'r'}[anchor]
+        fo = font(size, it.get('weight', 400), it.get('font')); ha = {'start': 'l', 'middle': 'm', 'end': 'r'}[anchor]
         for j, line in enumerate(lines):
             dr.text((x + it.get('dx', 0), y + it.get('dy', 0) + j * lh * size + 0.38 * size), line, font=fo,
                     fill=tuple(int(v) for v in col), anchor=ha + 's')
@@ -215,12 +284,16 @@ if a.frames:
     sys.exit()
 
 mp4 = os.path.join(outdir, name + '.mp4')
+# 码率上限跟原片走：原片按码率压过的，CRF 单独用会在噪点多的画面上把文件撑到原片的几倍；
+# 上限取原片的 1.5 倍，因为二次编码同样码率会在运动的暗处起方块（12-22 足球机器人那段），aq-mode=3 再护一下暗处
+CAP = ['-maxrate', str(SRC_BPS * 3 // 2), '-bufsize', str(SRC_BPS * 3)] if SRC_BPS else []
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', RATE, '-i', '-',
-                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4],
+                        '-c:v', 'libx264', '-preset', 'slow', '-crf', str(spec.get('CRF', 18)), *CAP, '-x264-params', 'aq-mode=3', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4],
                        stdin=subprocess.PIPE)
-for f in frames:
-    enc.stdin.write(render(f).tobytes())
+n = 0
+for f in stream():
+    enc.stdin.write(render(f).tobytes()); n += 1
 enc.stdin.close()
 if enc.wait() != 0:
     sys.exit(f'ffmpeg 编码失败：{mp4}')
-print('写出', mp4, f'{os.path.getsize(mp4) // 1024} KB，{len(frames)} 帧')
+print('写出', mp4, f'{os.path.getsize(mp4) // 1024} KB，{n} 帧')

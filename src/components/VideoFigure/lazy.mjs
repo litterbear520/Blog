@@ -10,12 +10,13 @@ function resumeDeferredLoad(video) {
   }
 }
 
-export function attachLazyVideo(video, { loop = false, preload = 'near', poster } = {}) {
+// autoplay 不传时，循环视频在没开“减少动态效果”时自动播放；读者在减少动态效果下点了播放，调用方传 true。
+export function attachLazyVideo(video, { loop = false, autoplay, preload = 'near', poster } = {}) {
   const cleanups = [];
   const hasObserver = typeof IntersectionObserver !== 'undefined';
   const reducedMotion =
     typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const autoplay = loop && !reducedMotion;
+  const autoplayOn = loop && (autoplay ?? !reducedMotion);
 
   const warmUp = () => {
     video.preload = 'metadata';
@@ -50,19 +51,34 @@ export function attachLazyVideo(video, { loop = false, preload = 'near', poster 
 
   if (loop) {
     video.muted = true;
-    if (autoplay && !hasObserver) {
+    if (autoplayOn && !hasObserver) {
       video.play()?.catch(() => {});
-    } else if (autoplay) {
+    } else if (autoplayOn) {
+      // 滚出视口时由这里暂停，滚回来接着播；读者在视口里自己暂停的（暂停按钮或原生控件），
+      // 记成 userPaused，滚回来也不再自动播，直到读者自己再点播放。
+      let inView = false;
+      const onPause = () => {
+        if (inView && !video.ended && !document.hidden) video.dataset.userPaused = '';
+      };
+      const onPlay = () => {
+        delete video.dataset.userPaused;
+      };
+      video.addEventListener('pause', onPause);
+      video.addEventListener('play', onPlay);
       const visible = new IntersectionObserver(
         (entries) => {
-          const entry = entries[entries.length - 1];
-          if (!entry.isIntersecting) video.pause();
+          inView = entries[entries.length - 1].isIntersecting;
+          if (!inView) video.pause();
           else if (video.dataset.userPaused === undefined) video.play()?.catch(() => {});
         },
         { threshold: 0.25 },
       );
       visible.observe(video);
-      cleanups.push(() => visible.disconnect());
+      cleanups.push(() => {
+        visible.disconnect();
+        video.removeEventListener('pause', onPause);
+        video.removeEventListener('play', onPlay);
+      });
     }
   }
 

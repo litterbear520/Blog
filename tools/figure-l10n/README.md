@@ -48,6 +48,14 @@ GIF 动图用 `gif.py` 逐帧处理：每帧按同一份规格盖住英文、写
 
 MP4 动画用 `video.py` 逐帧处理，输出同帧率的 H.264 MP4（`-movflags +faststart`）。动画里的字会移动、换位置、淡入淡出，所以每一项先在参考帧里取出英文的样子当模板，每一帧用模板匹配（OpenCV `TM_CCOEFF_NORMED`，对整体变亮变暗不敏感）找它在哪，找到了才盖、才写，中文颜色取这一帧原文字迹的颜色。规格是一段 Python（`specs/<slug>/figNN.py`），字段写在 `video.py` 顶部：`group` 让同一位置换句的字幕只留当前那句，`inv` 认按钮高亮时的反色字，`search` 限定查找范围（短词会被长词里的同一段误认时用）。例子见 `specs/rethinking-claude-code-best-practices/`。
 
+原文字压在照片、水面、3D 场景这类有纹理的底上时，平涂底色会留一块色斑，按底子选盖法：
+
+- 字幕在半透明磨砂条里：写 `pill=[x0, y0, x1, y1]`（磨砂条的边界，用亮度剖面量）和 `pill_r`（圆角）。先把条里的字修补掉，再在圆角条内重新模糊（`blur`），中文写在上面，看不出盖过的痕迹。
+- 字直接压在画面上：写 `fill='inpaint'`，用周围像素修补掉字。字带投影、修完还留暗影时，调低 `mask`（认作字迹的亮度阈值）、调大 `grow`（字迹向外扩几像素），例子是 `specs/opus-5-6-guide/figC.py` 水面上的标签。
+- 衬线标题写 `font='NotoSerifSC.ttf'`（`fonts/` 里的文件名）。
+
+视频是边解码边处理边编码的，只把模板帧和 `--frames` 列出的帧留在内存里，一分钟的 1080p 也只占几百 MB。规格里的 `CRF` 控制画质（默认 18，实拍和 3D 渲染的长片用 23 左右）；码率上限自动取原片码率的 1.5 倍：同样码率二次编码，运动的暗处会起方块。原片不进仓库，每篇的来源和重渲方法写在 `specs/<slug>/SOURCES.md`。
+
 ```bash
 ./rvideo <slug>/figNN --frames 0,60,120 --debug   # 只出这几帧，画洋红框和匹配分数，并打印每项的中文字号
 ./rvideo <slug>/figNN --poster                    # 整段输出 out/<slug>/figNN.mp4，另把 src/<slug>/figNN.png（原封面图）处理成 figNN-poster.png

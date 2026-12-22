@@ -161,6 +161,56 @@ test('图片、视频、站内链接换成绝对地址', async () => {
   ].join('\n'));
 });
 
+test('带标题的提示词卡片先写标题', async () => {
+  const md = body(await convert([
+    "import Tabs from '@theme/Tabs';",
+    "import TabItem from '@theme/TabItem';",
+    '',
+    '<Tabs groupId="prompt-lang" title="拼图提示词">',
+    '<TabItem value="en" label="English">',
+    '',
+    '```text',
+    'Solve it.',
+    '```',
+    '',
+    '</TabItem>',
+    '</Tabs>',
+  ].join('\n')));
+  assert.equal(md, ['**拼图提示词**', '', '**English**', '', '```text', 'Solve it.', '```'].join('\n'));
+});
+
+test('并排对比视频写上左右各是谁', async () => {
+  const md = body(await convert([
+    "import clip from './clip.mp4';",
+    '',
+    "<VideoFigure loop controls src={clip} fig=\"C\" sides={['Opus 5.5', 'Opus 5.6']} label=\"画面描述\">",
+    '图注文字',
+    '</VideoFigure>',
+  ].join('\n')));
+  assert.equal(md, `[视频：图 C：图注文字](${SITE}/assets/clip.mp4)（左：Opus 5.5，右：Opus 5.6） — 画面描述`);
+});
+
+test('数据图写成表格、列表或文字，图注跟在后面', async () => {
+  const md = body(await convert([
+    "<ScoreTable fig=\"B\" corner=\"对手\" columns={['胜', '和', '负']} rows={[['Opus 5.5', 98, 2, 0]]}>",
+    '战绩',
+    '</ScoreTable>',
+    '',
+    "<BarFigure fig=\"D\" bars={[{ name: 'Opus 5.6', value: 50, focal: true }, { name: 'Opus 5.5', value: 28 }]}>",
+    '识别率',
+    '</BarFigure>',
+    '',
+    '<RaceFigure fig="E" label="两条跑道各 1000 个方块" lanes={[{ name: \'Opus 5.6\', ms: 30, found: 5, runs: 5 }]}>',
+    '赛跑',
+    '</RaceFigure>',
+  ].join('\n')));
+  assert.equal(md, [
+    '| 对手 | 胜 | 和 | 负 |', '| ---- | ---- | ---- | ---- |', '| Opus 5.5 | 98 | 2 | 0 |', '', '*图 B：战绩*', '',
+    '- Opus 5.6：50%', '- Opus 5.5：28%', '', '*图 D：识别率*', '',
+    '两条跑道各 1000 个方块', '', '*图 E：赛跑*',
+  ].join('\n'));
+});
+
 test('ThemedImage 写成浅色那张图', async () => {
   const md = body(await convert([
     "import ThemedImage from '@theme/ThemedImage';",

@@ -17,6 +17,26 @@
   align-items: stretch;
 }
 
+/* 有标题时：标题绝对定位在表头左边，语言标签整排靠右 */
+.title {
+  position: absolute;
+  top: 0;
+  left: 0.875rem;
+  max-width: calc(100% - 13rem);
+  overflow: hidden;
+  color: var(--th-text-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 2.5rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.titled .tabList {
+  justify-content: flex-end;
+}
+
 .tabList :global(.tabs__item) {
   display: flex;
   align-items: center;
