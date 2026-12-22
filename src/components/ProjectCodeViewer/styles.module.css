@@ -292,8 +292,8 @@
   margin: 0;
   padding: 0.5rem 0;
   min-width: fit-content;
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  line-height: 1.6;
   font-family: var(--ifm-font-family-monospace);
 }
 

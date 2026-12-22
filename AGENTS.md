@@ -51,7 +51,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 - `--th-dg-*`：图表角色色 neutral / process / done / external，加 body、stroke、loop，深浅两套，画图的组件都用它。
 - `--th-admonition-*`：提示块配色。
 
-正文版式笔记、博文两处统一照 Academy 课文，数值写在 `custom.css` 里 `.theme-doc-markdown`（docs）和 `.blog-post-page .markdown`（博文）的规则上。标题字体、字重和配色是站点自己的风格，不跟参考站改。
+正文版式笔记、博文两处统一：留白和段落节奏照 Academy 课文，正文、图注、表格和代码块的字号、行高照 claude.dev 博客（宽屏正文 18px，手机 16px），数值写在 `custom.css` 里 `.theme-doc-markdown`（docs）和 `.blog-post-page .markdown`（博文）的规则上。标题字体、字重和配色是站点自己的风格，不跟参考站改。
 
 ## 组件
 

@@ -8,7 +8,7 @@
 .csvTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: max(0.9rem, 0.875em);
   background-color: var(--ifm-background-color);
 }
 

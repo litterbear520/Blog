@@ -21,7 +21,7 @@
 .title {
   position: absolute;
   top: 0;
-  left: 0.875rem;
+  left: 1rem;
   max-width: calc(100% - 13rem);
   overflow: hidden;
   color: var(--th-text-2);

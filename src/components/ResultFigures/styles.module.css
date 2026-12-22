@@ -234,7 +234,7 @@
   gap: 0.625rem;
   margin-top: 0.75rem;
   color: var(--th-text-2);
-  font-size: 0.8125rem;
+  font-size: max(0.8125rem, 0.875em);
   line-height: 1.5;
 }
 
@@ -254,6 +254,12 @@
 .dots > i.dotOn {
   border-color: var(--th-accent);
   background: var(--th-accent);
+}
+
+@media (min-width: 768px) {
+  .clock {
+    font-size: 1.75rem;
+  }
 }
 
 @media (max-width: 640px) {
