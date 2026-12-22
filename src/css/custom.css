@@ -258,29 +258,6 @@ html[data-theme='dark'] {
   margin-top: var(--ifm-list-item-margin);
 }
 
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown {
-  --ifm-h4-font-size: 1.125rem;
-  --ifm-h5-font-size: 1rem;
-  --ifm-h3-vertical-rhythm-top: 2;
-  --ifm-h4-vertical-rhythm-top: 1.75;
-  --ifm-h5-vertical-rhythm-top: 1.75;
-}
-
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown > h2 {
-  --ifm-h2-font-size: 1.5rem;
-}
-
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown > h3 {
-  --ifm-h3-font-size: 1.25rem;
-}
-
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h2,
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h3,
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h4,
-html.docs-doc-id-前言\/高效商务Agent架构指南\/index .markdown h5 {
-  font-weight: 600;
-}
-
 /* <html> 上的类名在空格处断开，所以 docs-doc-id-AI编程/pstack 是整份指南共有的一个类 */
 html.docs-doc-id-AI编程\/pstack .theme-doc-markdown > :is(.theme-code-block, .prompt-card) {
   margin-block: 1.5rem;
@@ -438,11 +415,11 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   margin-bottom: 1rem;
 }
 
-html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-doc-markdown, .blog-post-page .markdown) > h2 {
+:is(.theme-doc-markdown, .blog-post-page .markdown) > h2 {
   margin: 4rem 0 1rem;
 }
 
-html:not(.docs-doc-id-前言\/高效商务Agent架构指南\/index) :is(.theme-doc-markdown, .blog-post-page .markdown) > :is(h3, h4) {
+:is(.theme-doc-markdown, .blog-post-page .markdown) > :is(h3, h4) {
   margin: 1rem 0;
 }
 
