@@ -202,8 +202,95 @@ function inspectStep(expected, index) {
   return { failures, checks, viewerHeight: viewer.getBoundingClientRect().height };
 }
 
+const anchorJumps = [
+  { name: 'blog-desktop', path: '/blog/tame-claude/', scenario: scenarios.find(({ name }) => name === 'desktop-dark') },
+  { name: 'docs-phone', path: '/docs/代理客户端教程/电脑端/', scenario: scenarios.find(({ name }) => name === 'phone-dark') },
+];
+
+async function checkAnchorJump(baseURL, { name, path, scenario }) {
+  const label = `anchor-jump-${name}`;
+  const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+  const call = (method, params) => chrome.call(method, params, sessionId);
+  const evaluate = async (expression) => {
+    const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    assert.ok(!result.exceptionDetails, `${label}: ${JSON.stringify(result.exceptionDetails)}`);
+    return result.result.value;
+  };
+  const waitFor = async (expression, timeout = 15000) => {
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) { if (await evaluate(expression)) return; await sleep(60); }
+    throw new Error(`${label}: timeout waiting for ${expression}`);
+  };
+  const reveal = async (expression) => {
+    await evaluate(`${expression}.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})`);
+    await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+    await sleep(200);
+  };
+  const tap = async (expression) => {
+    const point = await evaluate(`(() => {
+      const e=${expression}, r=e.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2, hit=document.elementFromPoint(x,y);
+      if(!hit || !(hit===e || e.contains(hit))) throw Error('Link is covered: '+(hit?.outerHTML || 'outside viewport'));
+      return {x,y};
+    })()`);
+    if (scenario.touch) {
+      await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await call('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 });
+      await call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 });
+    }
+  };
+  const visibleLinks = "[...document.querySelectorAll('.table-of-contents a')].filter((a) => a.getClientRects().length)";
+  try {
+    await call('Page.enable'); await call('Runtime.enable');
+    await call('Emulation.setDeviceMetricsOverride', { width: scenario.width, height: scenario.height, deviceScaleFactor: 1, mobile: !!scenario.touch });
+    await call('Emulation.setTouchEmulationEnabled', { enabled: !!scenario.touch });
+    await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scenario.theme }, { name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await call('Page.navigate', { url: new URL(encodeURI(path) + `?docusaurus-theme=${scenario.theme}`, baseURL).href });
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('article img').length > 10");
+    const unsized = await evaluate(`[...document.querySelectorAll('article img[width][height]')].filter((img) => {
+      const r = img.getBoundingClientRect(), ratio = img.getAttribute('height') / img.getAttribute('width');
+      return !(r.width > 0 && Math.abs(r.height - r.width * ratio) < 1);
+    }).map((img) => img.getAttribute('src'))`);
+    assert.deepEqual(unsized, [], `${label}: images without their final box before loading`);
+    const pending = await evaluate("[...document.querySelectorAll('article img')].filter((img) => !img.complete).length");
+    assert.ok(pending > 0, `${label}: lazy images below the fold should still be pending`);
+    if (!(await evaluate(`${visibleLinks}.length`))) {
+      await reveal("document.querySelector('button[class*=tocCollapsibleButton]')");
+      await tap("document.querySelector('button[class*=tocCollapsibleButton]')");
+      await waitFor(`${visibleLinks}.length > 2`);
+      await sleep(400);
+    }
+    await reveal(`${visibleLinks}.at(-2)`);
+    await evaluate("window.__scrollEnds = 0; addEventListener('scrollend', () => { window.__scrollEnds += 1; }); true");
+    const wanted = await evaluate(`decodeURIComponent(new URL(${visibleLinks}.at(-2).href).hash)`);
+    await tap(`${visibleLinks}.at(-2)`);
+    await waitFor('window.__scrollEnds > 0 && location.hash.length > 1');
+    await waitFor(`[...document.querySelectorAll('article img')].every((img) => {
+      const r = img.getBoundingClientRect(); return img.complete || r.bottom < -1000 || r.top > innerHeight + 1000;
+    })`, 30000);
+    await sleep(500);
+    const landed = await evaluate(`(() => {
+      const target = document.getElementById(${JSON.stringify(wanted.slice(1))});
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+      const expected = Math.min(target.getBoundingClientRect().top + scrollY - margin, document.documentElement.scrollHeight - innerHeight);
+      return { hash: decodeURIComponent(location.hash), scrollY, expected };
+    })()`);
+    assert.equal(landed.hash, wanted, `${label}: address after clicking the TOC link`);
+    assert.ok(Math.abs(landed.scrollY - landed.expected) < 2, `${label}: ${wanted} landed at ${landed.scrollY}, expected ${landed.expected}`);
+    assert.deepEqual(chrome.errors.get(sessionId) || [], [], `${label}: no uncaught page errors`);
+    report.assertions += 5;
+    report.cases.push({ lesson: label, ...scenario, status: 'passed' });
+    console.log(`PASS ${label}: images keep their box before loading; ${wanted} lands under the navbar`);
+  } catch (error) {
+    report.cases.push({ lesson: label, ...scenario, status: 'failed', error: error.stack });
+    console.error(`FAIL ${label}: ${error.stack}`);
+  } finally { await chrome.call('Target.closeTarget', { targetId }); }
+}
+
 let server, chrome;
-const report = { target: live || 'production build on localhost', cases: [], assertions: 0 };
+const report ={ target: live || 'production build on localhost', cases: [], assertions: 0 };
 try {
   server = live ? null : await serveBuild();
   const baseURL = live || server.url;
@@ -334,6 +421,7 @@ try {
       console.error(`FAIL ${label}: ${error.stack}`);
     } finally { await chrome.call('Target.closeTarget', { targetId }); }
   }
+  if (!smoke) for (const jump of anchorJumps) await checkAnchorJump(baseURL, jump);
   const failed = report.cases.filter((entry) => entry.status === 'failed');
   assert.equal(failed.length, 0, `${failed.length} of ${report.cases.length} actual-page scenarios failed`);
   console.log(`PASS ${report.cases.length} actual-page scenarios; ${report.assertions} assertions; target=${report.target}`);

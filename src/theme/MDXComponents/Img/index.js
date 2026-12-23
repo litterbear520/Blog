@@ -3,6 +3,13 @@ import MDXImg from '@theme-original/MDXComponents/Img';
 import Lightbox, { ZoomButton } from '@site/src/components/Lightbox';
 import styles from './styles.module.css';
 
+function reservedBox(width, height) {
+  const w = Number(width);
+  const h = Number(height);
+  if (!(w > 0 && h > 0 && Number.isFinite(w) && Number.isFinite(h))) return null;
+  return { '--img-w': w, '--img-h': h };
+}
+
 export default function Img(props) {
   const wrapRef = useRef(null);
   const [zoomable, setZoomable] = useState(false);
@@ -28,9 +35,10 @@ export default function Img(props) {
   }, [props.src]);
 
   const close = useCallback(() => setOpen(false), []);
+  const box = reservedBox(props.width, props.height);
 
   return (
-    <span ref={wrapRef} className={styles.wrap}>
+    <span ref={wrapRef} className={box ? `${styles.wrap} ${styles.sized}` : styles.wrap} style={box || undefined}>
       <MDXImg {...props} />
       {zoomable && <ZoomButton label="放大图片" onClick={() => setOpen(true)} />}
       {open && (

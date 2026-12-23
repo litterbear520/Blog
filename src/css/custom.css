@@ -433,8 +433,9 @@ html.docs-doc-id-AI编程\/pstack .markdown span[aria-describedby][class*='term'
   --md-img-max-height: 70vh;
 }
 
+/* 不限高写 initial、不写 none：变量没有值时，图片组件里的 var() 才会退回各自的默认值，none 放进宽度的算式里会让整条声明失效 */
 .blog-post-page .markdown > p:first-child {
-  --md-img-max-height: none;
+  --md-img-max-height: initial;
 }
 
 /* Infima 用 .markdown > p / ul 写死了 --ifm-leading（20px），段距要在这里直接覆盖 */

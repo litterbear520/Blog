@@ -16,7 +16,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 
 `.github/workflows/update.yaml` 分两个 job，仓库的 Pages 来源是 GitHub Actions：
 
-- `build`（任意分支 push）：单测 → Chromium 布局测试 → `npm run build --ignore-scripts` → `tools/walkthrough-browser.mjs` 在桌面和手机宽度全量验证演练页。`tools/ci-scope.mjs` 拿这次改动和线上版本比，只改了文章、图片这类内容时跳过所有浏览器步骤。
+- `build`（任意分支 push）：单测 → Chromium 布局测试 → `npm run build --ignore-scripts` → `tools/walkthrough-browser.mjs` 在桌面和手机宽度全量验证演练页，再在一篇长博文和一篇长笔记上点目录，确认图片加载前已按宽高占好位置、跳转落在标题上。`tools/ci-scope.mjs` 拿这次改动和线上版本比，只改了文章、图片这类内容时跳过所有浏览器步骤。
 - `deploy`（只有 `main`）：`actions/deploy-pages` 部署，再抽查线上页面（`WALKTHROUGH_SMOKE=1`）；纯内容改动只确认新版本已经上线。
 
 同一分支的新 push 会取消未完成的构建，已经开始的部署不取消。

@@ -12,3 +12,13 @@
   height: auto;
   max-height: var(--md-img-max-height, none);
 }
+
+/* 知道原图尺寸时，外层直接取图片最终的宽度（原图宽、限宽、限高三者取小），图片铺满外层：
+   图片还没加载时高度也按宽高比占好，长文从目录跳到后面的标题时，前面的图加载完不会再把页面撑长 */
+.sized {
+  width: min(var(--img-w) * 1px, var(--md-img-max-height, 100000px) * var(--img-w) / var(--img-h));
+}
+
+.sized > img {
+  width: 100%;
+}
