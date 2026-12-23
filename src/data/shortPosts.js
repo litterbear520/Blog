@@ -113,6 +113,96 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 • prove empirically`,
   },
   {
+    id: '2126754224843473374',
+    author: 'poteto',
+    date: '2026-11-29',
+    url: 'https://x.com/poteto/status/2126754224843473374',
+    zh: `你的提示词听起来应该有点异想天开
+
+• 把这个提速 100 倍
+• 把代码库删掉一半，不能破坏任何功能
+• 把我们修过的每个 bug 都写成 property test
+• 找出所有隐含的不变式，给出形式化证明，或者找出反例`,
+    en: `your prompts should feel a little delusional
+
+• make this 100x faster
+• delete half the codebase without breaking anything
+• turn every bug we've ever fixed into a property test
+• find all implicit invariants, formally prove them or find counterexamples`,
+  },
+  {
+    id: '2123898792487576021',
+    author: 'poteto',
+    date: '2026-11-21',
+    url: 'https://x.com/poteto/status/2123898792487576021',
+    zh: `试试 pstack 里的 /no-comments！或者更好的办法是，让你的 agent 把它改成一条 lint 规则。
+
+https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md`,
+    en: `give /no-comments from pstack a try! or better yet, ask your agent to turn it into a lint rule
+
+https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md`,
+  },
+  {
+    id: '2123798388227403983',
+    author: 'Matt Pocock',
+    date: '2026-11-20',
+    url: 'https://x.com/mattpocockuk/status/2123798388227403983',
+    zh: `今日提示词（有点长）：
+
+检查 <我的代码库 | 这部分代码> 里的每一条代码注释。
+
+把每条注释归为以下四类：
+
+- 复述代码（Tautology）：只是重复代码里已经能看出来的内容
+- 借口（Excuse）：很多注释是在替凑合的实现开脱，让 agent 蒙混过关，接着这种实现会在代码里扩散开来
+- 过时（Stale）：提到的代码或实现信息已经不再适用
+- 决策记录（Decision Record）：记录代码里重要、但光看代码看不出来的决策
+
+对每条注释做如下处理：
+
+- 复述代码/过时：删掉注释
+- 借口：删掉注释，并提一个 issue 修复这个凑合的实现
+- 决策记录：移到 ADR 里
+
+做完这些之后：
+
+- 给 <我的代码库 | 这部分代码> 加一条禁止写注释的 lint 规则
+- 考虑到这次 PR 不会把所有注释都删完，采用只减不增的策略（ratchet）
+- 在这个仓库里创建一个 /delete-comment skill，方便以后重复这套流程
+- 帮我估算一下，删掉所有注释能减少多少行代码
+
+---
+
+我被说服了——注释有害论`,
+    en: `Prompt of the day (a long one):
+
+Take a look at every code comment in <my codebase | this section of the code>.
+
+Categorise each comment as:
+
+- Tautology: simply repeats what is already visible from the code
+- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code
+- Stale: references code or implementation information that is no longer relevant
+- Decision Record: documents an important, non-obvious decision about the code
+
+For each comment, take this action:
+
+- Tautology/Stale: delete the comment
+- Excuse: delete the comment and file an issue to fix the hacky implementation
+- Decision Record: move it into an ADR
+
+Once this is done:
+
+- Create a lint rule banning comments for <my codebase | this section of the code>
+- Take a ratchet approach, assuming not all comments will be deleted this PR
+- Create a /delete-comment skill in this repository so we can repeat this process later
+- Estimate for me how many lines of code we'll shed by deleting all comments
+
+---
+
+I'm sold - comments considered harmful`,
+  },
+  {
     id: '2119888414736859356',
     author: 'Matt Pocock',
     date: '2026-11-10',
