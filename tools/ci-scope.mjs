@@ -6,7 +6,7 @@ const CONTENT_PATHS = [
   /^docs\//,
   /^static\/img\//,
   /^tools\/covers\//,
-  /^src\/data\/(posts|collection)\.js$/,
+  /^src\/data\/(posts|collection|shortPosts)\.js$/,
   /^\.claude\//,
   /^[^/]+\.md$/,
 ];

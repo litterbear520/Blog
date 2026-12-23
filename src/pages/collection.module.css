@@ -192,6 +192,151 @@
   overflow: hidden;
 }
 
+/* 短帖卡：和文章卡一样大，封面和标题的位置放正文开头几行，读不完的淡出，点开在弹窗里读全文 */
+.shortCard {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.quote {
+  flex: none;
+  display: block;
+  height: 186px;
+  padding: 18px 18px 0;
+  overflow: hidden;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--th-text);
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+
+.para {
+  display: block;
+}
+
+.para + .para {
+  margin-top: 0.5em;
+}
+
+.shortCard .body {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 640px;
+  max-height: calc(100dvh - 64px);
+  padding: 28px 32px 24px;
+  background: var(--card-bg);
+  color: var(--th-text-2);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overscroll-behavior: contain;
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--th-text-3);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--th-text);
+  background: var(--th-fill);
+}
+
+.dialogAuthor {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--th-text);
+  margin: 0 0 4px;
+}
+
+.dialogText {
+  margin: 16px 0 20px;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--th-text);
+}
+
+.dialogText p {
+  margin: 0;
+}
+
+.dialogText p + p {
+  margin-top: 0.7em;
+}
+
+.dialogText a {
+  color: var(--th-accent);
+}
+
+/* 竖长的手机截图限高，横图照样占满宽度 */
+.dialogImage {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin-bottom: 20px;
+  border: 1px solid var(--th-line);
+  border-radius: 12px;
+}
+
+.dialogMeta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.875rem;
+}
+
+.dialogMeta button,
+.dialogMeta a {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--th-text-3);
+  cursor: pointer;
+}
+
+.dialogMeta button:hover,
+.dialogMeta a:hover {
+  color: var(--th-text);
+  text-decoration: none;
+}
+
+.close:focus-visible,
+.dialogMeta button:focus-visible,
+.dialogMeta a:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 2px;
+}
+
 /* 跳到一位作者后闪一下，照代码块锚点的 code-target-flash（custom.css）：名字变成强调色，卡片描一圈强调色，停一会儿再淡回原样 */
 .section[data-flash] .author {
   animation: flash-author 2s ease-out;
@@ -350,6 +495,45 @@
   .cardTitle {
     font-size: 1rem;
     line-height: 1.5;
+  }
+
+  /* 短帖在手机上是一行：日期在上，正文露三行左右 */
+  .shortCard {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .shortCard .body {
+    padding-top: 0;
+  }
+
+  .quote {
+    flex: none;
+    display: -webkit-box;
+    height: auto;
+    padding: 0;
+    mask-image: none;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .para {
+    display: inline;
+  }
+
+  .para + .para {
+    margin-top: 0;
+  }
+
+  .para + .para::before {
+    content: ' ';
+  }
+
+  .dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 48px);
+    padding: 24px 20px 20px;
   }
 }
 

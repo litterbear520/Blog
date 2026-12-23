@@ -34,7 +34,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 | `blog/<slug>/index.md(x)` | 一篇文章一个文件夹，正文图片放同目录 |
 | `docs/<分类>/` | 笔记；MCP 课程在 `docs/MCP/<课程名>/` |
 | `src/components/` | 组件，清单见其中的 `README.md` |
-| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页按作者列的文章）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
+| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页按作者列的文章）、`shortPosts.js`（收藏页的短帖）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
 | `src/theme/` | swizzle 覆盖，见下文“主题覆盖” |
 | `src/css/custom.css` | 全局样式和主题令牌 |
 | `src/pages/` | `index.js` 首页、`bloglist.js` 博客列表（`/bloglist`）、`collection.js` 收藏（`/collection`）、`skills.js` SkillHub（`/skills`） |
@@ -86,6 +86,8 @@ sidebar_position: 1
 ```
 
 `swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。别人写的文章（译文和转载）还要在 `src/data/collection.js` 登记到作者名下。作者名照原文链接里作者自己显示的名字写：X 上的用显示名（例如“夙愿学长”，账号 suyuan1711 只出现在链接里），公众号、抖音用账号名，个人网站和官方博客用文章的署名。登记了的文章只列在收藏页（`/collection`），博客列表只留自己写的。标签显示在文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
+
+**收藏短帖**：用户发来推文这类一段话的内容时，不建文章文件夹，登记进 `src/data/shortPosts.js`（字段见文件开头），收藏页把它画成作者那一节里的文字卡，点开在弹窗里读全文。正文和配图从 `https://api.fxtwitter.com/2/status/<id>` 取，不用登录：`raw_text.facets` 里 X 误认成网址的文字（如“2.中国护照”被拆成 `http://2.xn--fiqs8s`）照 `display` 还原；英文帖译成中文写进 `zh`，原文写进 `en`；配图下载到 `static/img/collection/<id>-<序号>.jpg`；作者名照上面的规则写。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 

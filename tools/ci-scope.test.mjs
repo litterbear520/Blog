@@ -13,6 +13,7 @@ test('只改文章、图片、封面和说明文档时不需要浏览器', () =>
     'tools/covers/README.md',
     'src/data/posts.js',
     'src/data/collection.js',
+    'src/data/shortPosts.js',
     'AGENTS.md',
   )), false);
 });

@@ -32,7 +32,7 @@ jobs:
         run: node tools/ci-scope.mjs
 
       - name: Run unit tests
-        run: npm run test:code-viewer-unit && npm run test:focus-range && npm run test:message-flow && npm run test:diagrams && npm run test:quick-check && npm run test:term && npm run test:prompt-card && npm run test:prism-grammar && npm run test:ci-scope && npm run test:covers && npm run test:plugins && npm run test:data-module && npm run test:video
+        run: npm run test:code-viewer-unit && npm run test:focus-range && npm run test:message-flow && npm run test:diagrams && npm run test:quick-check && npm run test:term && npm run test:prompt-card && npm run test:prism-grammar && npm run test:ci-scope && npm run test:covers && npm run test:plugins && npm run test:data-module && npm run test:video && npm run test:collection
 
       - uses: ./.github/actions/setup-browser
         if: steps.scope.outputs.browser != 'false'

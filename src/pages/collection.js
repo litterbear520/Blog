@@ -7,19 +7,10 @@ import styles from './collection.module.css';
 import SWATCHES from '../data/swatches.json';
 import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
+import SHORT_POSTS from '../data/shortPosts';
+import { cardLabel, groupAuthors, lineParts, paragraphs } from './_collection/model.mjs';
 
-const BY_SLUG = new Map(POSTS.map((p) => [p.slug, p]));
-
-// 作者按篇数从多到少，篇数相同时最近更新的在前；篇数少的作者会在网格里并排，这个顺序让每行刚好排满
-const AUTHORS = Object.entries(COLLECTION)
-  .map(([name, slugs]) => {
-    const posts = slugs.map((s) => BY_SLUG.get(s)).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
-    return { name, id: `a-${name.replace(/\s+/g, '-')}`, posts };
-  })
-  .filter((a) => a.posts.length > 0)
-  .sort((a, b) => b.posts.length - a.posts.length
-    || b.posts[0].date.localeCompare(a.posts[0].date)
-    || a.name.localeCompare(b.name));
+const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS });
 
 const FIRST = AUTHORS[0]?.id;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,9 +65,83 @@ function sectionAt(prev) {
   return inRow.includes(prev) ? prev : inRow[0];
 }
 
+// 短帖正文。卡片本身是按钮，里面不能放 <p> 和链接，所以卡片上写 plain：段落用 <span>，网址只显示成文字
+function Paragraphs({ text, plain = false }) {
+  const Para = plain ? 'span' : 'p';
+  return paragraphs(text).map((lines, i) => (
+    <Para key={i} className={plain ? styles.para : undefined}>
+      {lines.map((line, j) => (
+        <React.Fragment key={j}>
+          {j > 0 && <br />}
+          {lineParts(line).map((part, k) => (part.href && !plain
+            ? <a key={k} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
+            : part.text))}
+        </React.Fragment>
+      ))}
+    </Para>
+  ));
+}
+
+// 点在弹窗外面（背景上）才算点背景：弹窗的内边距也是 dialog 自己，只比 target 会把它当成背景。
+// 按下和松开都在背景上才关，在正文里拖选文字、松手落到外面时不关
+function outside(e) {
+  const r = e.currentTarget.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+}
+
+// 点开一条短帖：弹窗里读全文，英文帖子可以切到原文
+function ShortPostDialog({ post, onClose }) {
+  const { withBaseUrl } = useBaseUrlUtils();
+  const ref = useRef(null);
+  const downOutside = useRef(false);
+  // 每打开一条都从中文开始：页面上给这个组件写了 key={post.id}，换一条就是新的组件
+  const [orig, setOrig] = useState(false);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!post || !dialog || dialog.open) return;
+    dialog.showModal();
+    // showModal 默认把焦点给第一个按钮（关闭），鼠标点开也会描出焦点框；改成弹窗本身，Tab 照样能走到按钮
+    dialog.focus();
+  }, [post]);
+
+  if (!post) return null;
+  return (
+    <dialog
+      ref={ref}
+      tabIndex={-1}
+      className={styles.dialog}
+      aria-labelledby="short-post-author"
+      onClose={onClose}
+      onPointerDown={(e) => { downOutside.current = e.target === e.currentTarget && outside(e); }}
+      onClick={(e) => {
+        if (downOutside.current && e.target === e.currentTarget && outside(e)) e.currentTarget.close();
+        downOutside.current = false;
+      }}
+    >
+      <button type="button" className={styles.close} aria-label="关闭" onClick={() => ref.current.close()}>×</button>
+      <h2 id="short-post-author" className={styles.dialogAuthor}>{post.author}</h2>
+      <time className={styles.date} dateTime={post.date}>{post.date.replace(/-/g, '.')}</time>
+      <div className={styles.dialogText} lang={orig && post.en ? 'en' : undefined}>
+        <Paragraphs text={orig && post.en ? post.en : post.zh} />
+      </div>
+      {post.images?.map((src) => (
+        <img key={src} className={styles.dialogImage} src={withBaseUrl(src)} alt="" loading="lazy" decoding="async" />
+      ))}
+      <div className={styles.dialogMeta}>
+        {post.en && (
+          <button type="button" onClick={() => setOrig((o) => !o)}>{orig ? '中文' : '原文'}</button>
+        )}
+        <a href={post.url} target="_blank" rel="noopener noreferrer">在 X 上看 ↗</a>
+      </div>
+    </dialog>
+  );
+}
+
 export default function CollectionPage() {
   const { withBaseUrl } = useBaseUrlUtils();
   const [current, setCurrent] = useState(FIRST);
+  const [openPost, setOpenPost] = useState(null);
   const jumpRef = useRef(null);
   // 点了作者以后，滚动途中和到达之后都保持这位作者；这次滚动停下就松开，之后不管用滚轮、键盘还是拖滚动条都照常跟随
   const pinned = useRef(false);
@@ -192,7 +257,7 @@ export default function CollectionPage() {
   }
 
   return (
-    <Layout title="收藏" description="别人写的好文章，译成中文收在这里">
+    <Layout title="收藏" description="别人写的好文章和短帖，收在这里">
       <main className={styles.page}>
         <nav className={styles.jump} ref={jumpRef} aria-label="作者">
           {AUTHORS.map((a) => (
@@ -221,7 +286,21 @@ export default function CollectionPage() {
             >
               <h2 id={`${a.id}-h`} className={styles.author}>{a.name}</h2>
               <div className={styles.cards}>
-                {a.posts.map((p, pi) => (
+                {a.posts.map((p, pi) => (p.short ? (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={clsx(styles.card, styles.shortCard)}
+                    aria-haspopup="dialog"
+                    aria-label={cardLabel(p)}
+                    onClick={() => setOpenPost(p)}
+                  >
+                    <span className={styles.quote}><Paragraphs text={p.zh} plain /></span>
+                    <span className={styles.body}>
+                      <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
+                    </span>
+                  </button>
+                ) : (
                   <Link key={p.slug} to={`/blog/${p.slug}`} className={styles.card}>
                     <span className={styles.cover} style={{ background: SWATCHES[p.swatch] }}>
                       {p.cover && (
@@ -239,11 +318,12 @@ export default function CollectionPage() {
                       <span className={styles.cardTitle}>{p.title}</span>
                     </span>
                   </Link>
-                ))}
+                )))}
               </div>
             </section>
           ))}
         </div>
+        <ShortPostDialog key={openPost?.id} post={openPost} onClose={() => setOpenPost(null)} />
       </main>
     </Layout>
   );
