@@ -250,10 +250,47 @@
   overflow: hidden;
 }
 
-.close {
+/* 右上角：中英切换和关闭 */
+.dialogTools {
   position: absolute;
   top: 12px;
   right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--th-line);
+  border-radius: 8px;
+}
+
+.lang button {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--th-text-3);
+  cursor: pointer;
+}
+
+.lang button:hover {
+  color: var(--th-text);
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--th-fill-2);
+  color: var(--th-text);
+  font-weight: 600;
+}
+
+.close {
   width: 36px;
   height: 36px;
   border: 0;
@@ -276,6 +313,7 @@
   font-weight: 700;
   color: var(--th-text);
   margin: 0 0 4px;
+  padding-right: 120px;
 }
 
 .dialogText {
@@ -307,32 +345,26 @@
   border-radius: 12px;
 }
 
-.dialogMeta {
-  display: flex;
+/* 底部只放一个 X 图标，点了去原帖 */
+.xLink {
+  display: inline-flex;
   align-items: center;
-  gap: 20px;
-  font-size: 0.875rem;
-}
-
-.dialogMeta button,
-.dialogMeta a {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -8px;
+  border-radius: 8px;
   color: var(--th-text-3);
-  cursor: pointer;
 }
 
-.dialogMeta button:hover,
-.dialogMeta a:hover {
+.xLink:hover {
   color: var(--th-text);
-  text-decoration: none;
+  background: var(--th-fill);
 }
 
 .close:focus-visible,
-.dialogMeta button:focus-visible,
-.dialogMeta a:focus-visible {
+.lang button:focus-visible,
+.xLink:focus-visible {
   outline: 2px solid var(--th-accent);
   outline-offset: 2px;
 }

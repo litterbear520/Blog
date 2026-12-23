@@ -119,7 +119,15 @@ function ShortPostDialog({ post, onClose }) {
         downOutside.current = false;
       }}
     >
-      <button type="button" className={styles.close} aria-label="关闭" onClick={() => ref.current.close()}>×</button>
+      <div className={styles.dialogTools}>
+        {post.en && (
+          <div className={styles.lang} role="group" aria-label="显示语言">
+            <button type="button" aria-pressed={!orig} onClick={() => setOrig(false)}>中</button>
+            <button type="button" aria-pressed={orig} onClick={() => setOrig(true)}>EN</button>
+          </div>
+        )}
+        <button type="button" className={styles.close} aria-label="关闭" onClick={() => ref.current.close()}>×</button>
+      </div>
       <h2 id="short-post-author" className={styles.dialogAuthor}>{post.author}</h2>
       <time className={styles.date} dateTime={post.date}>{post.date.replace(/-/g, '.')}</time>
       <div className={styles.dialogText} lang={orig && post.en ? 'en' : undefined}>
@@ -128,12 +136,11 @@ function ShortPostDialog({ post, onClose }) {
       {post.images?.map((src) => (
         <img key={src} className={styles.dialogImage} src={withBaseUrl(src)} alt="" loading="lazy" decoding="async" />
       ))}
-      <div className={styles.dialogMeta}>
-        {post.en && (
-          <button type="button" onClick={() => setOrig((o) => !o)}>{orig ? '中文' : '原文'}</button>
-        )}
-        <a href={post.url} target="_blank" rel="noopener noreferrer">在 X 上看 ↗</a>
-      </div>
+      <a className={styles.xLink} href={post.url} target="_blank" rel="noopener noreferrer" aria-label="在 X 上看原帖" title="在 X 上看原帖">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+        </svg>
+      </a>
     </dialog>
   );
 }
