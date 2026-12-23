@@ -41,6 +41,110 @@ export default [
 one shotting from a spec (or even worse, a prompt) is still bad, and I usually regret it, even if the models can do it`,
   },
   {
+    id: '2130563337302004007',
+    author: 'poteto',
+    date: '2026-12-09',
+    url: 'https://x.com/poteto/status/2130563337302004007',
+    zh: `有时候你就是得给它来一句“咱们得再快很多才行。超、超、超、超、超、超快。让我开开眼。我相信你，老铁”。`,
+    en: `sometimes you just gotta hit em with a "we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg"`,
+  },
+  {
+    id: '2128595523787431957',
+    author: 'poteto',
+    date: '2026-12-04',
+    url: 'https://x.com/poteto/status/2128595523787431957',
+    zh: `你可以试试下面这条提示词
+
+审计这个仓库里所有给 agent 看的非结构化文本（AGENTS.md、skills、cursor rules、架构和规格类的 Markdown 文档），尽可能把它们替换成可执行代码、类型定义、lint 规则和测试。然后用实测证明，哪些文字真的值它占用的 context window。
+
+1. 盘点：列出每一份文档、规则和 skill 文件及其字节大小，把里面的每一条说明归为三类：
+- 复述代码或类型定义（删掉）
+- 能用工具检查（改成 lint 规则、编译器检查、带类型的 API 或测试，然后删掉文字）
+- 只能靠判断的取舍（仅在足够精简时作为保留候选）
+
+2. 裁剪并交给工具检查：先把能用工具检查的规则迁进 CI、lint 和测试里，删掉没用的文字，把根目录指令精简到只剩自动检查查不到的内容。
+
+3. 在保留任何剩余的指令或 skills 之前，先跑一轮盲评消融（ablation）eval：
+- 从这个仓库里挑 1 到 2 个有代表性的真实任务，配上客观评分标准（rubric）和高难度的测试用例（stress test）。
+- 预先锁定（pre-register）裁剪规则再开跑，例如：文字更多的那组，中位数得分要比文字更少的那组至少高 2 分，否则就弃用文字更多的那组。
+- 每种条件在干净的 commit 上跑 3 次全新、隔离的重复实验（replicate），各组之间只有被测文字不同，其余完全一致：
+A：当前完整的指令和 skills
+B：只保留领域知识的指令
+C：只保留最精简的根目录指令（0 个 skills，无额外文档）
+- 检查会话记录（transcript），看被测的文字有没有漏进不该有它的那一组（核实哪些文件真的被打开过，哪些只是挂在系统提示词里）。
+- 用独立的 judge model 配合自动化验证测试打分，只盲评 diff 和构建产物（去掉分支名、SHA 和备注）。
+
+4. 输出评分表，列出从未被打开过的文档和 skills，说明额外文字在哪些地方起了反作用、在哪些地方帮了忙，并按预先锁定的裁剪规则，删掉所有不达标的内容。反复出现的失败模式，用测试或 lint 规则拦住，不要再写新文字。`,
+    en: `here's a prompt you can try
+
+Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+
+1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
+   - Restates code or types (delete)
+   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
+   - Irreducible judgment call (candidate to keep, only if concise)
+
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
+
+3. Run a blinded ablation eval before keeping any remaining instructions/skills:
+   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
+   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).
+   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
+     - A: full current instructions/skills
+     - B: domain-only instructions
+     - C: minimal root instructions only (0 skills/extra docs)
+   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
+   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.
+
+4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.`,
+  },
+  {
+    id: '2127183911050690606',
+    author: 'poteto',
+    date: '2026-11-30',
+    url: 'https://x.com/poteto/status/2127183911050690606',
+    zh: `在提示词里顺手加点“empirical(ly)”，有点像作弊码
+
+• be empirical（靠实测说话）
+• prove empirically（用实测证明）`,
+    en: `it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts
+
+• be empirical
+• prove empirically`,
+  },
+  {
+    id: '2119888414736859356',
+    author: 'Matt Pocock',
+    date: '2026-11-10',
+    url: 'https://x.com/mattpocockuk/status/2119888414736859356',
+    zh: `用好 grilling 的一个小技巧
+
+与其讲“做什么”，不如多解释“为什么”。
+
+反例：“我想给管理员做一个数据分析面板，带图表和筛选功能”
+
+正例：“管理员现在看不到应用里重要数据的全貌”
+
+如果你一上来就讲自己想好的方案，agent 就会照着这个方案走。它会以为重要的事都已经定好了，只追问你实现细节。
+
+但如果你描述的是问题，就给了 agent 更大的发挥空间。
+
+这样聊下来，对话会深入得多，质量也会高得多。`,
+    en: `One tip to improve your grilling
+
+Instead of talking about the 'what', try explaining more of the 'why'.
+
+BAD: "I want to build an analytics panel for admins with graphs and filters"
+
+GOOD: "Admins can't currently see an overview of the important data in the app"
+
+If you start by explaining your proposed solution, the agent will stick to it. It'll assume all the important stuff is settled, and just grill you on implementation.
+
+But if you describe the problem, you'll give the agent license to be more creative.
+
+You'll end up with a much deeper, better conversation.`,
+  },
+  {
     id: '2118240689091908028',
     author: 'James',
     date: '2026-11-05',
