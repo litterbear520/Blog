@@ -8,11 +8,13 @@ import SWATCHES from '../data/swatches.json';
 import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
 import SHORT_POSTS from '../data/shortPosts';
-import { cardLabel, groupAuthors, lineParts, paragraphs } from './_collection/model.mjs';
+import { cardLabel, firstParagraph, groupAuthors, lineParts, paragraphs } from './_collection/model.mjs';
 
 const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS });
 
 const FIRST = AUTHORS[0]?.id;
+// 首屏最多 7 行（手机上），这几行的封面立即加载，其余滚到附近再加载
+const EAGER = new Set(AUTHORS.flatMap((a) => a.posts).slice(0, 7).filter((p) => !p.short).map((p) => p.slug));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 作者改过名，旧锚点照样跳到这位作者
@@ -46,39 +48,37 @@ function afterScroll(done) {
   timer = setTimeout(finish, 100);
 }
 
-// 节标题越过顶栏下方的基准线就算读到这一节。几位作者并排在同一行时，当前作者在这一行里就保持它，否则取这一行的第一位
+// 顶栏下方基准线落在哪一节里就算读到哪一节；落在两节之间的空白里，算下一节
 function sectionAt(prev) {
   const sections = AUTHORS.map((a) => document.getElementById(a.id)).filter(Boolean);
   if (!sections.length) return prev;
   const line = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 1;
-  const tops = sections.map((s) => s.getBoundingClientRect().top);
-  const passed = tops.filter((t) => t <= line);
-  let row = passed.length ? Math.max(...passed) : tops[0];
+  const rects = sections.map((s) => s.getBoundingClientRect());
+  const tops = rects.map((r) => r.top);
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   if (atBottom) {
-    // 到底以后最后几行越不过基准线：当前作者还在屏幕里就保持它，否则取最后一行
+    // 到底以后最后几节越不过基准线：当前作者的标题还在屏幕里就保持它，否则取最后一节
     const prevTop = tops[sections.findIndex((s) => s.id === prev)];
     if (prevTop !== undefined && prevTop >= 0 && prevTop < window.innerHeight) return prev;
-    row = Math.max(...tops);
+    return sections[sections.length - 1].id;
   }
-  const inRow = sections.filter((_, i) => Math.abs(tops[i] - row) < 2).map((s) => s.id);
-  return inRow.includes(prev) ? prev : inRow[0];
+  const at = rects.findIndex((r) => r.bottom > line);
+  return sections[at < 0 ? sections.length - 1 : at].id;
 }
 
-// 短帖正文。卡片本身是按钮，里面不能放 <p> 和链接，所以卡片上写 plain：段落用 <span>，网址只显示成文字
-function Paragraphs({ text, plain = false }) {
-  const Para = plain ? 'span' : 'p';
+// 弹窗里的短帖正文：空一行分段，段内换行照留，网址做成链接
+function Paragraphs({ text }) {
   return paragraphs(text).map((lines, i) => (
-    <Para key={i} className={plain ? styles.para : undefined}>
+    <p key={i}>
       {lines.map((line, j) => (
         <React.Fragment key={j}>
           {j > 0 && <br />}
-          {lineParts(line).map((part, k) => (part.href && !plain
+          {lineParts(line).map((part, k) => (part.href
             ? <a key={k} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
             : part.text))}
         </React.Fragment>
       ))}
-    </Para>
+    </p>
   ));
 }
 
@@ -152,7 +152,7 @@ export default function CollectionPage() {
   const jumpRef = useRef(null);
   // 点了作者以后，滚动途中和到达之后都保持这位作者；这次滚动停下就松开，之后不管用滚轮、键盘还是拖滚动条都照常跟随
   const pinned = useRef(false);
-  // 跳到一位作者以后，滚动停下时把这一节的名字和卡片闪一下：几位作者并排在一行时，看得出跳到的是哪一位。
+  // 跳到一位作者以后，滚动停下时把这一节的名字和文章行闪一下，看得出跳到的是哪一位。
   // 每跳一次加一，还没停下又跳了别处，前一次就不闪
   const jumps = useRef(0);
 
@@ -281,52 +281,46 @@ export default function CollectionPage() {
           ))}
         </nav>
         <h1 className={styles.title}>收藏</h1>
-        <div className={styles.grid}>
-          {AUTHORS.map((a, ai) => (
-            <section
-              key={a.id}
-              id={a.id}
-              tabIndex={-1}
-              className={styles.section}
-              style={{ '--s4': Math.min(a.posts.length, 4), '--s2': Math.min(a.posts.length, 2) }}
-              aria-labelledby={`${a.id}-h`}
-            >
+        <div className={styles.list}>
+          {AUTHORS.map((a) => (
+            <section key={a.id} id={a.id} tabIndex={-1} className={styles.section} aria-labelledby={`${a.id}-h`}>
               <h2 id={`${a.id}-h`} className={styles.author}>{a.name}</h2>
-              <div className={styles.cards}>
-                {a.posts.map((p, pi) => (p.short ? (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={clsx(styles.card, styles.shortCard)}
-                    aria-haspopup="dialog"
-                    aria-label={cardLabel(p)}
-                    onClick={() => setOpenPost(p)}
-                  >
-                    <span className={styles.quote}><Paragraphs text={p.zh} plain /></span>
-                    <span className={styles.body}>
-                      <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
-                    </span>
-                  </button>
-                ) : (
-                  <Link key={p.slug} to={`/blog/${p.slug}`} className={styles.card}>
-                    <span className={styles.cover} style={{ background: SWATCHES[p.swatch] }}>
-                      {p.cover && (
-                        <img
-                          src={withBaseUrl(p.cover)}
-                          alt=""
-                          loading={ai === 0 && pi < 4 ? 'eager' : 'lazy'}
-                          fetchPriority={ai === 0 && pi === 0 ? 'high' : undefined}
-                          decoding="async"
-                        />
-                      )}
-                    </span>
-                    <span className={styles.body}>
-                      <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
-                      <span className={styles.cardTitle}>{p.title}</span>
-                    </span>
-                  </Link>
-                )))}
-              </div>
+              <ul className={styles.rows}>
+                {a.posts.map((p) => (
+                  <li key={p.short ? p.id : p.slug} className={styles.item}>
+                    {p.short ? (
+                      <button
+                        type="button"
+                        className={styles.row}
+                        aria-haspopup="dialog"
+                        aria-label={cardLabel(p)}
+                        onClick={() => setOpenPost(p)}
+                      >
+                        <span className={clsx(styles.thumb, styles.quoteMark)} aria-hidden="true">“</span>
+                        <span className={styles.snippet}>{firstParagraph(p.zh)}</span>
+                        <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
+                      </button>
+                    ) : (
+                      <Link to={`/blog/${p.slug}`} className={styles.row}>
+                        <span className={styles.thumb} style={{ background: SWATCHES[p.swatch] }}>
+                          {p.cover && (
+                            <img
+                              src={withBaseUrl(p.cover)}
+                              alt=""
+                              width="81"
+                              height="81"
+                              loading={EAGER.has(p.slug) ? 'eager' : 'lazy'}
+                              decoding="async"
+                            />
+                          )}
+                        </span>
+                        <span className={styles.rowTitle}>{p.title}</span>
+                        <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
         </div>

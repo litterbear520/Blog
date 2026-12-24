@@ -4,8 +4,22 @@
 // 作者名做锚点：空格换成 -
 export const authorId = (name) => `a-${name.replace(/\s+/g, '-')}`;
 
+// 中文按拼音比较。拼音排序里每个字母开头最靠前的字：一个汉字不小于哪个字，拼音首字母就是那个字母（没有 I、U、V 开头的拼音）
+const PINYIN = new Intl.Collator('zh-Hans-CN-u-co-pinyin');
+const FIRST_OF_LETTER = [['A', '阿'], ['B', '芭'], ['C', '擦'], ['D', '搭'], ['E', '蛾'], ['F', '发'], ['G', '噶'], ['H', '哈'],
+  ['J', '击'], ['K', '喀'], ['L', '垃'], ['M', '妈'], ['N', '拿'], ['O', '哦'], ['P', '啪'], ['Q', '期'], ['R', '然'], ['S', '撒'],
+  ['T', '塌'], ['W', '挖'], ['X', '昔'], ['Y', '压'], ['Z', '匝']];
+
+// 作者名的首字母：英文取第一个字母（大写），中文取第一个字的拼音首字母，都不是时归到 #
+export function initialOf(name) {
+  const c = name.trim()[0] ?? '';
+  if (/[a-z]/i.test(c)) return c.toUpperCase();
+  if (!/\p{Script=Han}/u.test(c)) return '#';
+  return FIRST_OF_LETTER.filter(([, first]) => PINYIN.compare(c, first) >= 0).pop()?.[0] ?? '#';
+}
+
 // 每位作者的文章和短帖排在同一节，新的在前。
-// 作者按篇数从多到少，篇数相同时最近更新的在前；篇数少的作者会在网格里并排，这个顺序让每行刚好排满
+// 作者按首字母排（中文名按拼音首字母，大小写不分），同一个字母里再按全名排
 export function groupAuthors({ posts, collection, shortPosts }) {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   const names = [...new Set([...Object.keys(collection), ...shortPosts.map((s) => s.author)])];
@@ -14,12 +28,16 @@ export function groupAuthors({ posts, collection, shortPosts }) {
       const articles = (collection[name] ?? []).map((s) => bySlug.get(s)).filter(Boolean);
       const shorts = shortPosts.filter((s) => s.author === name).map((s) => ({ ...s, short: true }));
       const items = [...articles, ...shorts].sort((a, b) => b.date.localeCompare(a.date));
-      return { name, id: authorId(name), posts: items };
+      return { name, id: authorId(name), initial: initialOf(name), posts: items };
     })
     .filter((a) => a.posts.length > 0)
-    .sort((a, b) => b.posts.length - a.posts.length
-      || b.posts[0].date.localeCompare(a.posts[0].date)
-      || a.name.localeCompare(b.name));
+    .sort((a, b) => a.initial.localeCompare(b.initial)
+      || PINYIN.compare(a.name.toLowerCase(), b.name.toLowerCase()));
+}
+
+// 短帖在列表里只露第一段，段内换行并成空格
+export function firstParagraph(text) {
+  return (paragraphs(text)[0] ?? []).join(' ');
 }
 
 // 网址到空白或中文标点为止；末尾的英文句读和没配对的右括号不算网址

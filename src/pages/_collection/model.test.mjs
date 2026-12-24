@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardLabel, groupAuthors, lineParts, paragraphs } from './model.mjs';
+import { cardLabel, firstParagraph, groupAuthors, initialOf, lineParts, paragraphs } from './model.mjs';
 
 const posts = [
   { slug: 'old', title: '旧文', date: '2026-07-08' },
@@ -20,17 +20,30 @@ test('同一作者的文章和短帖排在一节，新的在前', () => {
   assert.equal(authors[0].posts[1].short, true);
 });
 
-test('只有短帖的作者也有一节，按篇数、再按最近日期排', () => {
+test('只有短帖的作者也有一节；作者按首字母排，中文按拼音首字母，大小写不分', () => {
   const authors = groupAuthors({
     posts,
-    collection: { 甲: ['solo'], 'Jinjing Liang': [] },
-    shortPosts: [short('1', 'Jinjing Liang', '2026-12-23'), short('2', '乙', '2026-11-05'), short('3', '乙', '2026-11-01')],
+    collection: { 甲: ['solo'], 'Jinjing Liang': [], 小白debug: ['new'], poteto: ['old'] },
+    shortPosts: [short('1', 'Jinjing Liang', '2026-12-23'), short('2', '数字生命卡兹克', '2026-11-05'), short('3', 'Addy', '2026-11-01')],
   });
-  assert.deepEqual(authors.map((a) => [a.name, a.id, a.posts.length]), [
-    ['乙', 'a-乙', 2],
-    ['Jinjing Liang', 'a-Jinjing-Liang', 1],
-    ['甲', 'a-甲', 1],
+  assert.deepEqual(authors.map((a) => [a.name, a.id, a.initial]), [
+    ['Addy', 'a-Addy', 'A'],
+    ['甲', 'a-甲', 'J'],
+    ['Jinjing Liang', 'a-Jinjing-Liang', 'J'],
+    ['poteto', 'a-poteto', 'P'],
+    ['数字生命卡兹克', 'a-数字生命卡兹克', 'S'],
+    ['小白debug', 'a-小白debug', 'X'],
   ]);
+});
+
+test('首字母：英文取第一个字母，中文取拼音首字母，别的归到 #', () => {
+  assert.deepEqual(['poteto', 'Boris Cherny', '夙愿学长', '阿', '匝', '一', '7days', 'Ωmega'].map(initialOf),
+    ['P', 'B', 'S', 'A', 'Z', 'Y', '#', '#']);
+});
+
+test('短帖在列表里只露第一段，段内换行并成空格', () => {
+  assert.equal(firstParagraph('第一行\n第二行\n\n第二段'), '第一行 第二行');
+  assert.equal(firstParagraph(''), '');
 });
 
 test('空一行分段，段内换行照留', () => {
