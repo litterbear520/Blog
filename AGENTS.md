@@ -64,6 +64,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 - `BlogPostItem/Header/Info/`：包住原组件，在博文标题下的日期行末尾接上 `src/data/reposts.js` 里的“译文”“转载”。
 - `CodeBlock/`：代码块的 ▷ 运行按钮和预录输出面板，配合 `plugins/remark-run-output.js`。带语言、`title` 或 `run` 的代码块有表头（左边标题或语言名，右边按钮），`text` 这类不带语言的块没有表头、按钮浮在右上角；外框画在 `.theme-code-block` 上，颜色用 `--th-code-bg` / `--th-code-border`。
 - `Tabs/`：`groupId="prompt-lang"` 的中英提示词画成提示词卡片，标签栏当表头，右边复制当前那份；写了 `title` 时标题在表头左边、语言标签靠右；提示词一行一段、不手动折行时（claude.dev 的原文就是这样）写 `paragraphs`，行间空出段距。每个 `TabItem` 里只放一个代码块。其他 Tabs 原样渲染。
+- `NavbarItem/ComponentTypes.js`：登记导航栏项 `custom-snowToggle`（雪季的停雪按钮，组件在 `src/components/Snow/`）。
 - `DocCard/Heading/Icon/` 覆盖成空组件，去掉卡片标题前的 emoji；`Icon/` 把深浅切换图标换成 Lucide 线条版；`prism-cursor-theme.js` / `prism-cursor-light-theme.js` 是深浅两套代码主题；`prism-include-languages.js` + `prism-grammar-tweaks.js` 加载语言并细化切分。
 
 ## 内容编写规范

@@ -23,6 +23,7 @@
 | `CourseHero` | 课程索引页顶部信息卡（在 `McpCourse/`） | |
 | `InfoCards` | `CardGrid`（可编号）+ `Card` + `SkillList` + `LinkCallout` | |
 | `GitWorkflowViz` | Git 工作流分步演示，在 `docs/Git工作流/index.mdx` 里用 `BrowserOnly` 挂载 | `steps.js` |
+| `Snow` | 不写进正文。雪季（每年 12 月 20 日到 1 月 1 日，台北时间）全站下雪、首页的雨停下，由 `Root.js` 挂载，导航栏的停雪按钮是 `custom-snowToggle`。雪画在 Worker 里的 OffscreenCanvas 上，为什么不用 CSS 动画写在 `Sky.jsx` 开头。季节外预览：浏览器控制台里 `localStorage.setItem('blog-snow-preview', 'on')` | 雪季、雪花布局和每片雪的位置在 `model.mjs`，带单测 |
 | 其他 | `CsvTable`、`SkillCard`（SkillHub）、`CopyMarkdownButton`（由 `Root.js` 注入到有 `.md` 的页面标题旁）、`Lightbox`（markdown 图片和 `Diagram` 共用的放大弹层） | |
 
 ## Diagram 的类名

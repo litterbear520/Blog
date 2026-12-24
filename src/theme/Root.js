@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import CopyMarkdownButton from '../components/CopyMarkdownButton';
+import { useReducedMotion, useSnowSeason, useSnowing } from '../components/Snow/store';
 
 const mdUrlOf = (pathname) => `${pathname.replace(/\/$/, '')}.md`;
 const hasMarkdown = new Map();
@@ -13,7 +14,42 @@ function checkMarkdown(pathname) {
   return hasMarkdown.get(pathname);
 }
 
+// 雪的组件和样式单独成块，雪季里页面空闲下来才下载，平时一个字节也不多
+function useSky() {
+  const season = useSnowSeason();
+  const snowing = useSnowing();
+  const reduced = useReducedMotion();
+  const [Sky, setSky] = useState(null);
+  const wanted = season && snowing && !reduced;
+
+  useEffect(() => {
+    if (!wanted || Sky) return undefined;
+    let cancelled = false;
+    const load = () => {
+      import('../components/Snow/Sky').then((module) => {
+        if (!cancelled) setSky(() => module.default);
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(load, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const id = window.setTimeout(load, 200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(id);
+    };
+  }, [wanted, Sky]);
+
+  return wanted && Sky ? <Sky /> : null;
+}
+
 export default function Root({ children }) {
+  const sky = useSky();
+
   useEffect(() => {
     function isContentPage() {
       return /^\/(docs|blog)(\/|$)/.test(window.location.pathname);
@@ -63,5 +99,10 @@ export default function Root({ children }) {
     return () => observer.disconnect();
   }, []);
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {sky}
+    </>
+  );
 }

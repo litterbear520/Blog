@@ -9,6 +9,7 @@ import wallpaperAvif from '@site/static/img/city.avif';
 import wallpaper1280Avif from '@site/static/img/city-1280.avif';
 import wallpaper1920Avif from '@site/static/img/city-1920.avif';
 import portraitWallpaperAvif from '@site/static/img/city-portrait.avif';
+import { isSnowSeason } from '@site/src/components/Snow/store';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -16,7 +17,8 @@ function HomepageHeader() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    // 雪季里首页的雨换成全站的雪
+    if (!canvas || isSnowSeason()) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;

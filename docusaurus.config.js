@@ -142,6 +142,8 @@ const config = {
           { to: '/bloglist', label: '博文', position: 'left' },
           { to: '/collection', label: '收藏', position: 'left' },
           { to: '/skills', label: 'Skills', position: 'left' },
+          // 雪季里停雪、再下雪的按钮，见 src/components/Snow
+          { type: 'custom-snowToggle', position: 'right' },
           {
             href: 'https://github.com/litterbear520/Blog',
             position: 'right',
