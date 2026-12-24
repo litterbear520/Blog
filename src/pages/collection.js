@@ -49,17 +49,19 @@ function afterScroll(done) {
 }
 
 // 顶栏下方基准线落在哪一节里就算读到哪一节；落在两节之间的空白里，算下一节
-function sectionAt(prev) {
+// chosen 是刚从目录或锚点跳去的作者，用户自己滚动后为空
+function sectionAt(chosen) {
   const sections = AUTHORS.map((a) => document.getElementById(a.id)).filter(Boolean);
-  if (!sections.length) return prev;
+  if (!sections.length) return chosen ?? FIRST;
   const line = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 1;
   const rects = sections.map((s) => s.getBoundingClientRect());
   const tops = rects.map((r) => r.top);
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   if (atBottom) {
-    // 到底以后最后几节越不过基准线：当前作者的标题还在屏幕里就保持它，否则取最后一节
-    const prevTop = tops[sections.findIndex((s) => s.id === prev)];
-    if (prevTop !== undefined && prevTop >= 0 && prevTop < window.innerHeight) return prev;
+    // 到底以后最后几节的标题到不了基准线：刚跳去的是其中一位、标题还露在顶栏下方，就保持这位；
+    // 用户自己滚到底，一律取最后一节
+    const chosenTop = tops[sections.findIndex((s) => s.id === chosen)];
+    if (chosenTop !== undefined && chosenTop >= line - 2 && chosenTop < window.innerHeight) return chosen;
     return sections[sections.length - 1].id;
   }
   const at = rects.findIndex((r) => r.bottom > line);
@@ -152,6 +154,8 @@ export default function CollectionPage() {
   const jumpRef = useRef(null);
   // 点了作者以后，滚动途中和到达之后都保持这位作者；这次滚动停下就松开，之后不管用滚轮、键盘还是拖滚动条都照常跟随
   const pinned = useRef(false);
+  // 跳去的作者。滚到底时最后几节的标题到不了顶上，靠它记住跳去的是哪一位；用户一用滚轮、触摸或按键滚动就清掉
+  const chosen = useRef(null);
   // 跳到一位作者以后，滚动停下时把这一节的名字和文章行闪一下，看得出跳到的是哪一位。
   // 每跳一次加一，还没停下又跳了别处，前一次就不闪
   const jumps = useRef(0);
@@ -171,6 +175,7 @@ export default function CollectionPage() {
     const start = hashId();
     if (AUTHORS.some((a) => a.id === start)) {
       pinned.current = true;
+      chosen.current = start;
       setCurrent(start);
       // 浏览器加载时会按锚点滚一次；页面在客户端才渲染出来的情况下没有，这里补上
       requestAnimationFrame(() => {
@@ -180,11 +185,12 @@ export default function CollectionPage() {
         flash(el);
       });
     } else {
-      setCurrent((prev) => sectionAt(prev));
+      setCurrent(sectionAt(null));
     }
     let frame = 0;
     let settle = 0;
     const unpin = () => { pinned.current = false; };
+    const release = () => { pinned.current = false; chosen.current = null; };
     // 不支持 scrollend 的浏览器，滚动停 150 毫秒算停下
     const hasScrollEnd = 'onscrollend' in window;
     const onScroll = () => {
@@ -198,7 +204,7 @@ export default function CollectionPage() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        setCurrent((prev) => sectionAt(prev));
+        setCurrent(sectionAt(chosen.current));
       });
     };
     // 同一页里只改锚点（地址栏、站内链接）时，跟到那位作者
@@ -207,25 +213,26 @@ export default function CollectionPage() {
       const el = document.getElementById(id);
       if (!el || !AUTHORS.some((a) => a.id === id)) return;
       pinned.current = true;
+      chosen.current = id;
       setCurrent(id);
       el.scrollIntoView({ block: 'start' });
       flash(el);
     };
     const onKey = (e) => {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) unpin();
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) release();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     if (hasScrollEnd) window.addEventListener('scrollend', unpin);
-    window.addEventListener('wheel', unpin, { passive: true });
-    window.addEventListener('touchstart', unpin, { passive: true });
+    window.addEventListener('wheel', release, { passive: true });
+    window.addEventListener('touchstart', release, { passive: true });
     window.addEventListener('keydown', onKey);
     window.addEventListener('hashchange', onHash);
     return () => {
       window.removeEventListener('hashchange', onHash);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('scrollend', unpin);
-      window.removeEventListener('wheel', unpin);
-      window.removeEventListener('touchstart', unpin);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchstart', release);
       window.removeEventListener('keydown', onKey);
       cancelAnimationFrame(frame);
       clearTimeout(settle);
@@ -257,6 +264,7 @@ export default function CollectionPage() {
     const el = document.getElementById(id);
     if (!el) return;
     pinned.current = true;
+    chosen.current = id;
     setCurrent(id);
     el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     el.focus({ preventScroll: true });
