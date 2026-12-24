@@ -1,6 +1,6 @@
 # 组件
 
-正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption`、`ChapterNav` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
+正文里能用的组件和各自的数据位置。`Term`、`QuickCheck`、`ReadMore`、`LessonMeta`、`VideoFigure`、`FigCaption`、`ChapterNav`、`LinkCard` 在 `src/theme/MDXComponents/index.js` 全局注册，docs / blog 正文直接写，不用 import。新组件要在这张表登记，并在 `plugins/copy-markdown-source/convert.mjs` 的 `RENDERERS` 里写明怎么转成文字。
 
 | 组件 | 写法与约定 | 数据 |
 | ---- | ---- | ---- |
@@ -11,6 +11,7 @@
 | `LessonMeta` | `<LessonMeta lesson minutes />`：课文标题下的课序和时长，数字由 `/lesson` 的 `lesson_lint.py` 算出并核对 | |
 | `VideoFigure` | `<VideoFigure src={clip} poster={clipPoster} fig="A" label="画面描述">图注</VideoFigure>`：正文里的视频一律用它，不手写 `<video>`。原生播放器 + 封面图 + 预留宽高（默认 1920×1080，其他尺寸写 `width` / `height`），封面图和视频索引都是滚到视口附近才加载；文章开头首屏就能看到的视频加 `eager`，封面图直接出，并在 `<head>` 里高优先级预加载（这时 `remark-eager-lead-image` 不再提升后面图片的优先级）；`loop` 是当动图用的无声循环短片：滚进视口自动播、滚出暂停，读者在视口里按了暂停就一直停着；右下角带暂停 / 播放按钮，加 `controls` 换成原生播放条（长一点、读者可能想拖进度的片子）；开了“减少动态效果”时只出封面图和“播放视频”按钮，点了才播。两个模型左右对比的片子写 `sides={['左边', '右边']}`，视频上方多一条左右标签；`preload="none"` 给索引很大的长视频；不写图注就只有视频，可放进 `Tabs`。视频和封面图放文章文件夹，在 `.mdx` 里 `import` 进来；视频用 H.264 MP4，索引放文件开头（`-movflags +faststart`） | 加载逻辑在 `lazy.mjs`，带单测；外框和图注在 `FigureFrame` |
 | `ResultFigures` | 实验结果图，要 `import { ScoreTable, BarFigure, RaceFigure } from '@site/src/components/ResultFigures'`。`ScoreTable` 是大号数字的对阵表（`columns`、`rows=[['名字', 数1, 数2…]]`、`focal` 标出主角那一列）；`BarFigure` 是横向百分比条（`bars=[{name, value, focal}]`）；`RaceFigure` 是“谁先填满”的赛跑：每条跑道 1000 个方块按实测耗时填满（`lanes=[{name, ms, runs, found, note, focal}]`），滚进视口开始，有“再放一次”，减少动态效果时直接显示终态。三个都带 `fig`、`label` 和子内容图注，外框和 `VideoFigure` 一样 | 外框在 `FigureFrame` |
+| `LinkCard` | `<LinkCard href="原文网址" />`：网页封面卡片（封面图、标题、来源），整张卡是链接，用在原文带链接预览卡片的地方。网址先在 `src/data/linkCards.js` 登记：外站写 `title`（对方页面标题，照原文）、`site`、`image`（下载到 `static/img/link-cards/`）、`width`、`height`；站内有那篇的译文或转载时只写 `slug`，卡片跳站内、标题和封面取 `posts.js`。单测扫全站：没登记的卡片、站内已有译文却还指外站的登记都会报错；导出的 `.md` 写成链接 | `src/data/linkCards.js`；解析在 `model.mjs`，带单测 |
 | `FigCaption` | `<FigCaption>图注</FigCaption>`：写在图片、`Diagram`、`Tabs` 或表格的下一行，正体小字、浅一级文字色，离上面那一块 10px；导出的 `.md` 里写成斜体段落。视频的图注写进 `VideoFigure` 的子内容 | |
 | `AgentLoopViz` | `<AgentLoopViz variant="..." />`：Agent 循环分镜动画，第 0 帧就是结构图。对话内容示意即可，但工具名、字段、`stop_reason` 必须和代码一致 | `src/data/agentRuns/` |
 | `CodeWalkthrough` | “一步步改代码”的演练（如 `docs/python/unittest.mdx`）。每一步只写本步改动的文件（`null` 表示删除）、说明和可运行命令；只写 `file` + `lines: [[起, 止]]` 的步骤用来在同一份代码里逐段讲。文章每节写 `<CodeWalkthrough variant="..." step={3} />` 停在对应步骤，只给最后一个实例加 `nav`。终端输出必须是本地实跑录下来的 | `src/data/codeWalkthroughs/` |

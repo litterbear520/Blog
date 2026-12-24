@@ -6,6 +6,7 @@ import LessonMeta from '@site/src/components/LessonMeta';
 import VideoFigure from '@site/src/components/VideoFigure';
 import FigCaption from '@site/src/components/FigCaption';
 import ChapterNav from '@site/src/components/ChapterNav';
+import LinkCard from '@site/src/components/LinkCard';
 import Table from './Table';
 
 export default {
@@ -18,4 +19,5 @@ export default {
   VideoFigure,
   FigCaption,
   ChapterNav,
+  LinkCard,
 };

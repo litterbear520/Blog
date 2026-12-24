@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { resolveCard } from '../../src/components/LinkCard/model.mjs';
 
 const FENCE = /^(\s*)(`{3,}|~{3,})(.*)$/;
 const ADMONITION_LABELS = { note: '备注', tip: '提示', info: '信息', important: '重要', warning: '注意', caution: '注意', danger: '危险' };
@@ -419,6 +420,15 @@ const RENDERERS = {
   ThemedImage: (props, inner, ctx) => {
     const src = props.sources?.light || props.sources?.dark;
     return src ? `![${props.alt || ''}](${assetUrl(src, ctx)})` : '';
+  },
+  LinkCard: async (props, inner, ctx) => {
+    const card = resolveCard(props.href, {
+      cards: (await data(ctx, 'src/data/linkCards.js')).default,
+      posts: (await data(ctx, 'src/data/posts.js')).default,
+      reposts: (await data(ctx, 'src/data/reposts.js')).default,
+      swatches: {},
+    });
+    return `[${card.title}](${linkUrl(card.href, ctx)})（${card.site}）`;
   },
   FigCaption: async (props, inner) => `*${(await inner()).replace(/\s*\n\s*/g, ' ')}*`,
   VideoFigure: async (props, inner) => {

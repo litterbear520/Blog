@@ -161,6 +161,16 @@ test('图片、视频、站内链接换成绝对地址', async () => {
   ].join('\n'));
 });
 
+test('网页封面卡片导出成链接；站内有译文的指向站内的 .md', async () => {
+  const external = body(await convert('<LinkCard href="https://claude.dev/blog/solving-code-review-at-anthropic/" />'));
+  assert.equal(external, '[How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)（claude.dev）');
+  const loadModule = async (file) => (file.endsWith('linkCards.js')
+    ? { default: { 'https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/': { slug: 'claude-code-verification' } } }
+    : importDataModule(file));
+  const internal = body(await convert('<LinkCard href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" />', { loadModule }));
+  assert.equal(internal, `[Claude Code 团队如何看待验证](${SITE}/blog/claude-code-verification.md)（站内译文）`);
+});
+
 test('带标题的提示词卡片先写标题', async () => {
   const md = body(await convert([
     "import Tabs from '@theme/Tabs';",
