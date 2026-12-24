@@ -4,20 +4,26 @@ import { FRAME_MS, KINDS, flakeAt, inSnowSeason, layoutSnow, shouldDraw } from '
 
 const at = (iso) => Date.parse(iso);
 
-test('雪季按台北时间从 12 月 20 日下到 1 月 1 日', () => {
-  assert.equal(inSnowSeason(at('2026-12-19T23:59:59+08:00')), false);
-  assert.equal(inSnowSeason(at('2026-12-20T00:00:00+08:00')), true);
+test('雪季按台北时间从 12 月 1 日下到 2 月底', () => {
+  assert.equal(inSnowSeason(at('2026-11-30T23:59:59+08:00')), false);
+  assert.equal(inSnowSeason(at('2026-12-01T00:00:00+08:00')), true);
   assert.equal(inSnowSeason(at('2026-12-25T12:00:00+08:00')), true);
-  assert.equal(inSnowSeason(at('2027-01-01T23:59:59+08:00')), true);
-  assert.equal(inSnowSeason(at('2027-01-02T00:00:00+08:00')), false);
+  assert.equal(inSnowSeason(at('2027-01-15T12:00:00+08:00')), true);
+  assert.equal(inSnowSeason(at('2027-02-28T23:59:59+08:00')), true);
+  assert.equal(inSnowSeason(at('2027-03-01T00:00:00+08:00')), false);
   assert.equal(inSnowSeason(at('2027-07-01T00:00:00+08:00')), false);
 });
 
+test('闰年的 2 月 29 日也下', () => {
+  assert.equal(inSnowSeason(at('2028-02-29T12:00:00+08:00')), true);
+  assert.equal(inSnowSeason(at('2028-03-01T00:00:00+08:00')), false);
+});
+
 test('季节的起止看台北时间，不看访客的时区', () => {
-  // 台北已经 12 月 20 日，UTC 还是 19 日
-  assert.equal(inSnowSeason(at('2026-12-19T16:00:00Z')), true);
-  // 台北已经 1 月 2 日，UTC 还是 1 日
-  assert.equal(inSnowSeason(at('2027-01-01T16:00:00Z')), false);
+  // 台北已经 12 月 1 日，UTC 还是 11 月 30 日
+  assert.equal(inSnowSeason(at('2026-11-30T16:00:00Z')), true);
+  // 台北已经 3 月 1 日，UTC 还是 2 月 28 日
+  assert.equal(inSnowSeason(at('2027-02-28T16:00:00Z')), false);
 });
 
 test('每年都会再下', () => {

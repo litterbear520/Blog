@@ -1,4 +1,4 @@
-// 圣诞前后全站下雪：每年 12 月 20 日到次年 1 月 1 日（台北时间），其余日子首页照旧下雨。
+// 冬天全站下雪：每年 12 月 1 日到次年 2 月底（台北时间），其余日子首页照旧下雨。
 // 这里是不碰浏览器的部分：雪季、每片雪的样子，和它在某一时刻落到了哪里。
 
 /** 访客停掉雪以后写 'off'，以后的访问都不再下 */
@@ -13,8 +13,7 @@ export function inSnowSeason(now, preview = null) {
   if (preview === 'off') return false;
   const taipei = new Date(now + TAIPEI_OFFSET_MS);
   const month = taipei.getUTCMonth() + 1;
-  const day = taipei.getUTCDate();
-  return (month === 12 && day >= 20) || (month === 1 && day === 1);
+  return month === 12 || month === 1 || month === 2;
 }
 
 /**
