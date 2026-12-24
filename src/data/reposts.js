@@ -1,4 +1,5 @@
 export default {
+  'how-i-use-claude-code': '译文',
   'opus-5-6-guide': '译文',
   'rethinking-claude-code-best-practices': '译文',
   'testing-coding-agents': '译文',

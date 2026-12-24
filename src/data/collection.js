@@ -12,6 +12,7 @@ export default {
   poteto: ['all-code-is-slop'],
   'Matt Pocock': ['home-repo-pattern'],
   Thariq: ['html-effectiveness'],
+  'Boris Cherny': ['how-i-use-claude-code'],
   'Wulfie Bain': ['openai-hiring-tips'],
   夙愿学长: ['claude-account-guide'],
   数字生命卡兹克: ['claude-gpt-gemini'],

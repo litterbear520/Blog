@@ -1,0 +1,224 @@
+---
+slug: how-i-use-claude-code
+title: 我现在怎么用 Claude Code
+date: 2026-12-24
+description: Claude Code 的作者 Boris Cherny 分享他现在的 12 条用法：把大任务交给 Projects、全部跑在云端、auto mode、verify skill、routines、自动化代码审查，以及把他觉得太难的事也交给 Claude。
+toc_max_heading_level: 2
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import explainerClip from './explainer.mp4';
+import explainerPoster from './explainer-poster.jpg';
+
+我在 2024 年做出了 Claude Code。从那以后，团队推出了大量新功能，模型的能力也强了一大截。
+
+{/* truncate */}
+
+距离我上次分享自己怎么用 Claude Code，情况已经变了很多。我现在的用法，和一年前很不一样。下面就是我现在使用 Claude Code 的方式。
+
+## 1. 我 95% 的工作都在 Projects 里完成，剩下 5% 用 Tag
+
+以前我会开一堆终端标签页，把同一个仓库检出好几份，在各个标签页之间来回切换，好让手头的几个 Claude 别卡住、能继续往下跑。但习惯这么干的人都知道，久了会非常烦琐：注意力被打得支离破碎，时间全耗在切标签页上，反而没在干正事。
+
+<Term tip="项目：Claude 桌面应用 Code 标签页里的功能，交给它一个大任务，Claude 会派出子代理去做">Projects</Term> 帮我解决了这个问题，也是我现在最喜欢的写代码方式。我会同时推进几个 Projects，把大块任务交给它们（比如截图里的“搭一个本地出站代理”，即 build a local egress proxy）。Claude 会自己编排 <Term tip="子代理：由主会话派出、独立处理某项任务的 Claude 实例">subagent</Term> 去干活，只有需要帮忙时才会主动来找我。一个 Project 一次能推进的工作量比单个 <Term tip="会话：Claude Code 从启动到结束的一次完整工作过程">session</Term> 大得多，我也就不用老是去帮它处理卡住的地方。
+
+不用 Projects 的时候，我会在 Slack 里用 <Term tip="Claude Tag：Slack 里的 Claude，在 Slack 里就能给它派活">Tag</Term>。我现在很少用 <Term tip="命令行界面：在终端里通过命令运行 Claude Code 的方式">CLI</Term> 了，不过很多同事还是更喜欢 CLI。没有一种用法适合所有人，每个人的习惯都不一样。
+
+想试试的话，可以在 Claude 桌面应用的 Code 标签页里新建一个 Project。
+
+![Claude 桌面应用里的一个 Project，左边是和 Claude 的对话，右边是任务列表](./projects.jpg)
+<FigCaption>Claude 桌面应用里的一个 Project：左边是和 Claude 的对话，右边是它在跟进的任务。</FigCaption>
+
+## 2. 我把所有工作都放到云端运行
+
+两年前，Claude Code 最迷人的地方在于它跑在本地。但用久了，我遇到不少痛点：笔记本不能合盖，本地得维护好几份检出的代码，还得记得清理旧的 git <Term tip="工作树：从同一个 git 仓库再检出一份独立的工作目录，各自一个分支，互不干扰">worktree</Term>，同时跑太多 `tsc` 还会让笔记本直接死机。
+
+大概半年前，我把所有工作都切到了云端运行，从此再也没换回来。稍微配置一番之后，那些麻烦事全没了，Claude 可以连续跑上几小时、几天甚至几周，不用我守在旁边盯着。
+
+只有那些非在本地干不可的活（比如排查 Wi-Fi 变慢、清理硬盘），我还会开本地 session；除此之外，一切都在云端完成。
+
+![session 的运行位置菜单，Runs on 下有 Cloud、Local 和 Other machines 三项，选中的是 Cloud](./runs-on-cloud.png)
+<FigCaption>选择 session 在哪里运行：云端、本地或其他机器。</FigCaption>
+
+## 3. 我对所有任务都开 auto mode
+
+如果 Claude 每次要跑命令都弹出来问你，你已经点“允许、允许、允许”点烦了，<Term tip="自动审批模式：由第二个 Claude 判断工具调用能不能放行的权限模式">auto mode</Term> 就能解决这个问题。它会用第二个 Claude 来判断每次工具调用能不能放行，这样 Claude 就能连续跑更长时间，不需要你守在旁边盯着。
+
+auto mode 是免费的，所有套餐都默认包含。现在它判断得很准：你本来会同意的命令，它基本都会放行，也不会无端拦下不该拦的命令。
+
+而且它越用越聪明。如果 auto mode 真的误拦了不该拦的操作，跑一下 `/permissions`，告诉它这次放行，或者以后同类操作一律放行就行。
+
+详见这篇文章：
+
+<LinkCard href="https://claude.com/resources/articles/auto-mode-default-in-claude-code" />
+
+## 4. 我给 Claude 一个检查自己工作的办法
+
+一年前的那些建议里，这条可能是唯一一条到今天还同样管用的。
+
+让 Claude 能端到端地测试自己的改动，这一点极其重要。具体办法可以是 Claude 桌面应用内置的 iOS 模拟器，可以是用 Claude 的 Chrome 扩展让它在你的网站上点来点去，也可以是一套启动 Docker 容器、把服务跑起来的方法。
+
+只要 Claude 能自己验证结果，产出质量会好一大截。这样它就能自己发现 bug、测试边界情况，也能修掉界面上不一致的地方。
+
+最好的做法，是写一个名叫 `verify` 的 <Term tip="技能：写好的一套操作说明和脚本，Claude 需要时会按它执行">skill</Term>，把验证步骤写进去，再放进相关目录下的 `.claude/skills/` 里。这样的 skill 在代码库里放多少个都行，各级目录里都可以有，Claude 自己知道该用哪一个。
+
+![终端里显示的一份 verify skill 的 SKILL.md：构建 CLI，用 workflow 找边界情况、想办法把改动弄坏，最后说明跑了什么、看到了什么](./verify-skill.jpg)
+<FigCaption>用来检查 Claude Code CLI 改动的 verify skill。</FigCaption>
+
+## 5. 我大量使用 routines
+
+<Term tip="例行任务：让 Claude 按计划定时做事的功能，不需要你手动盯着">routines</Term> 可以让 Claude 按计划定时干活，不用你时不时去看一眼。我每周都会用 routines 处理一大堆维护类工作：
+
+- 删除死代码
+- 对应用做模糊测试（fuzzing），找出崩溃
+- 清理已经上线的实验：去掉开关，只留上线的那份代码
+- 修复不稳定的测试（flaky test）
+- 优化 CI 速度
+- 减小打包体积
+- 保持文档同步更新
+- 等等
+
+要新建一个 routine，直接跟 Claude 或 Tag 说一声就行。不用花半天时间雕琢完美的提示词，Claude 能明白你的意思。
+
+## 6. 我告诉 Claude 我要什么，但不过度规定怎么做
+
+用老模型的时候，你必须一步步把要求交代清楚，还要紧盯着进度；稍不留神，它做出来的就不是你想要的东西。
+
+现在只需要像给同事交代工作那样，跟 Claude 说清楚要什么就行。举个例子，假设你想让 Claude 修复不稳定的测试。
+
+不好的提示词：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+检查 tests/unit/ 里的每一个单元测试，各跑 5 遍来找出不稳定的测试。把结果记到 results.txt 里。然后新开一个 agent 检查每条结果。最后把清单发给我，等我确认并告诉你要修哪些测试。
+```
+
+</TabItem>
+</Tabs>
+
+好的提示词：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+把所有不稳定测试的根因都修掉。用 CI 里的数据来找不稳定测试。查彻底一点。每周做一次。
+```
+
+</TabItem>
+</Tabs>
+
+## 7. 我把自己的工具和 MCP 交给 Claude
+
+很多时候，Claude 做出错误判断，或者没有顾及全局，都是因为手头的上下文不够。每次遇到这种情况，我都会问自己：Claude 要做得更好，当时还缺哪些上下文？
+
+用了一段时间后，我固定了一批 <Term tip="Model Context Protocol：让 Claude 接入外部工具和数据源的开放协议">MCP</Term>，让 Claude Code 在每个 session 里都能用上：GitHub、Datadog、Slack、BigQuery、Google Docs，还有其他几个。这些本来就是我们日常工作在用的工具，把它们接入 Claude，它就能看到和我一样的上下文。
+
+可以在 [Claude Code 的插件设置页](https://claude.ai/code#settings/plugins/yours)配置你的 MCP。
+
+<LinkCard href="https://claude.ai/code#settings/plugins/yours" />
+
+## 8. 我把产品原则、设计原则和威胁模型写进代码库
+
+还有一类上下文，我越来越觉得重要，那就是我们打造每个产品时遵循的那套原则。我开始尝试把这些内容直接放进代码仓库：
+
+- `docs/PRODUCT.md`
+- `docs/DESIGN.md`
+- `docs/SECURITY.md`
+
+这样做很方便在团队成员和 Claude 之间对齐原则，让模型按我们的方式做事，而不是按它自己以为的产品逻辑来。
+
+威胁模型尤其有用。如果没有威胁模型，Claude 往往会按最坏的情况去假设，做事过于保守。把你在安全上真正在意什么写清楚之后，Claude 做出的判断通常会好得多。
+
+## 9. 我把代码审查、照看 PR（stewarding）和 PR 审批都自动化了
+
+在 Anthropic，我们绝大多数的代码审查、照看 PR（stewarding，即修测试、修构建、处理审查意见，让 PR 能顺利合入）以及 PR 审批，都是由 Claude 完成的。这不仅减轻了人的审查负担，还有点出乎意料地提升了可靠性和代码质量，因为 Claude 审得比人更彻底。
+
+你可以自己决定用哪一档 <Term tip="思考力度：Claude 在一个任务上花多少力气，档位越高越细致，也越慢、越贵">effort</Term>，也可以在自己的 session 里运行 `/code-review medium`（或其他任意档位）来发起审查。想要便宜又快的审查，就用 low effort。我个人是把所有审查都放在 CI 里跑，不过也有人更喜欢在 Code 标签页的 session 里做。
+
+我们具体怎么做的，详见这篇文章：
+
+<LinkCard href="https://claude.dev/blog/solving-code-review-at-anthropic/" />
+
+想进一步了解 <Term tip="Code Review：Anthropic 的自动代码审查产品，在 PR 上用多个 Agent 找 bug 并留下审查意见">Code Review</Term>，可以看 [Code Review 产品介绍页](https://claude.com/product/code-review)。
+
+## 10. 我用 Claude 优化一切
+
+从 Opus 4.8 开始，我发现 Claude 在做优化这件事上非常出色。我在各种地方都用它做优化，从缩短 CI 耗时、减小打包体积，到提升产品性能。把这一条和第 4 条结合起来尤其重要，这样 Claude 就能自己做性能分析，并端到端地测试改动效果。
+
+例如：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+把 CI 的 P90 耗时优化到 5 分钟以内，并每周持续调优
+```
+
+</TabItem>
+</Tabs>
+
+再比如：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+让点击蓝色按钮后的页面加载时间降到 500ms 以内。不断迭代和测试，直到达标为止
+```
+
+</TabItem>
+</Tabs>
+
+## 11. 我很喜欢让 Claude 生成讲解视频和 artifact
+
+接触新的代码库，或者让 Claude 搭建复杂系统时，我很喜欢用视频和交互式 <Term tip="产物：Claude 生成的独立成果，比如一个网页或一份文档，可以单独打开和分享">artifact</Term>，从整体上把握代码。Claude 非常擅长生成这类内容，体验就像和人站在白板前一起讨论一样。我还可以顺着追问，让 Claude 解释其中的权衡取舍、关键决策、核心系统等等。
+
+我也经常把这些 artifact 附在代码审查里，或者发给同事一起讨论技术方案。
+
+这是我一个开源仓库里的[例子](https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz)。
+
+<VideoFigure src={explainerClip} poster={explainerPoster} controls label="json-schema-to-typescript 的讲解视频：一份 JSON Schema 依次经过 prenormalizer、dereferencer、linker、validator、normalizer、parser、optimizer、generator、formatter 九个阶段，最后变成 TypeScript 类型定义。" />
+
+## 12. 我会把我觉得太难的事也交给 Claude
+
+最后一条建议，也是我觉得大家最容易搞错的一点。很多人现在用 LLM 的方式，还停留在刚上手那会儿。但现实是，每隔一两个月出一次新模型，Claude 就会变聪明一截。如今你能交给 Opus 5.6 的任务，和当年 Opus 4 能干的那种零碎小活，早就不可同日而语了。
+
+下次给 Claude 写提示词时，试着把任务范围再放大一档交给它。别只让它修一条测试，让它把所有测试全修好，并且让它们一直保持通过；别只让它修一个 bug，让它盯着你的反馈队列，把每个 bug 逐一修复并验证；别只让它写系统里的一小块，让它把整套系统从设计到实现全包下来，在关键架构决策上随时拉你参与，由你来把控方向。
+
+要是 Claude 现在还搞不定，隔一两个月再试一次就好。说不定会有惊喜。
+
+---
+
+*参考文章：[Boris Cherny 在 X 上的帖子](https://x.com/bcherny/status/2135821781680509089)*
