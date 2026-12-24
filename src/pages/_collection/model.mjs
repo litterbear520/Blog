@@ -35,9 +35,23 @@ export function groupAuthors({ posts, collection, shortPosts }) {
       || PINYIN.compare(a.name.toLowerCase(), b.name.toLowerCase()));
 }
 
-// 短帖在列表里只露第一段，段内换行并成空格
-export function firstParagraph(text) {
-  return (paragraphs(text)[0] ?? []).join(' ');
+// 短帖在列表里的两行字，全用原文：开头一段是开场白（以冒号结尾，或是 20 个字以内、不带句末标点的一句话），
+// 而且后面还有正文时，返回 { lead: 开场白, body: 后面的正文 }，页面把开场白加粗放第一行、正文放第二行；
+// 否则 lead 为 null，body 是全文。段内换行并成一行，列表项去掉开头的 - 和 •
+export function rowText(text) {
+  const ps = paragraphs(text).map((lines) => lines.map((l) => l.replace(/^\s*(?:-\s+|•\s*)/, '').trim()).join(' '));
+  const isLead = ps.length > 1 && (/[：:]$/.test(ps[0]) || (ps[0].length <= 20 && !/[。！？.!?]$/.test(ps[0])));
+  return isLead ? { lead: ps[0], body: joinParagraphs(ps.slice(1)) } : { lead: null, body: joinParagraphs(ps) };
+}
+
+// 段落接成一行：上一段以标点结尾就直接接上，否则空一格，免得两段读成一句
+function joinParagraphs(ps) {
+  return ps.reduce((acc, p) => acc + (acc && !/[，。！？；：、）”…,.!?;:)]$/.test(acc) ? ' ' : '') + p, '');
+}
+
+// 短帖作者的 X 头像：static/img/collection/avatars/<帖子网址里的账号>.jpg
+export function avatarOf(post) {
+  return `/img/collection/avatars/${new URL(post.url).pathname.split('/')[1]}.jpg`;
 }
 
 // 网址到空白或中文标点为止；末尾的英文句读和没配对的右括号不算网址

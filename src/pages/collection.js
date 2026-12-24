@@ -8,7 +8,7 @@ import SWATCHES from '../data/swatches.json';
 import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
 import SHORT_POSTS from '../data/shortPosts';
-import { cardLabel, firstParagraph, groupAuthors, lineParts, paragraphs } from './_collection/model.mjs';
+import { avatarOf, cardLabel, groupAuthors, lineParts, paragraphs, rowText } from './_collection/model.mjs';
 
 const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS });
 
@@ -144,6 +144,18 @@ function ShortPostDialog({ post, onClose }) {
         </svg>
       </a>
     </dialog>
+  );
+}
+
+// 短帖行的字，全用原文：有开场白时开场白加粗一行、后面的正文一行；没有时正文排两行
+function ShortRowText({ text }) {
+  const { lead, body } = rowText(text);
+  if (!lead) return <span className={styles.snippet}>{body}</span>;
+  return (
+    <span className={styles.snippetPair}>
+      <span className={styles.lead}>{lead}</span>
+      <span className={styles.leadBody}>{body}</span>
+    </span>
   );
 }
 
@@ -304,8 +316,10 @@ export default function CollectionPage() {
                         aria-label={cardLabel(p)}
                         onClick={() => setOpenPost(p)}
                       >
-                        <span className={clsx(styles.thumb, styles.quoteMark)} aria-hidden="true">“</span>
-                        <span className={styles.snippet}>{firstParagraph(p.zh)}</span>
+                        <span className={clsx(styles.thumb, styles.avatarThumb)}>
+                          <img className={styles.avatar} src={withBaseUrl(avatarOf(p))} alt="" width="76" height="76" loading="lazy" decoding="async" />
+                        </span>
+                        <ShortRowText text={p.zh} />
                         <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
                       </button>
                     ) : (

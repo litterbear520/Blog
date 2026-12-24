@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardLabel, firstParagraph, groupAuthors, initialOf, lineParts, paragraphs } from './model.mjs';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { importDataModule } from '../../../tools/data-module.mjs';
+import { avatarOf, cardLabel, groupAuthors, initialOf, lineParts, paragraphs, rowText } from './model.mjs';
 
 const posts = [
   { slug: 'old', title: '旧文', date: '2026-07-08' },
@@ -43,9 +46,29 @@ test('首字母：英文取第一个字母，中文取拼音首字母，别的�
   assert.deepEqual(['八', '巴', '鹅', '七', '西', '扎', '凹'].map(initialOf), ['B', 'B', 'E', 'Q', 'X', 'Z', 'A']);
 });
 
-test('短帖在列表里只露第一段，段内换行并成空格', () => {
-  assert.equal(firstParagraph('第一行\n第二行\n\n第二段'), '第一行 第二行');
-  assert.equal(firstParagraph(''), '');
+test('短帖行：以冒号结尾的开场白单独放，后面的段落接成一行', () => {
+  assert.deepEqual(rowText('今日提示词（有点长）：\n\n检查每一条注释。\n\n- 复述代码\n- 借口'),
+    { lead: '今日提示词（有点长）：', body: '检查每一条注释。复述代码 借口' });
+});
+
+test('短帖行：不带句末标点的一句短话也算开场白，带句号的不算', () => {
+  assert.deepEqual(rowText('你可以试试下面这条提示词\n\n审计这个仓库。'), { lead: '你可以试试下面这条提示词', body: '审计这个仓库。' });
+  assert.deepEqual(rowText('建议每个人都注册一个美区 PayPal。\n\n注册很简单：'), { lead: null, body: '建议每个人都注册一个美区 PayPal。注册很简单：' });
+});
+
+test('短帖行：只有一段时没有开场白，段内换行并成空格', () => {
+  assert.deepEqual(rowText('第一行\n第二行'), { lead: null, body: '第一行 第二行' });
+  assert.deepEqual(rowText(''), { lead: null, body: '' });
+});
+
+test('短帖行：只去掉后面跟空格的 - 和 •，负号留着', () => {
+  assert.deepEqual(rowText('温度：\n\n-5°C\n• 晴'), { lead: '温度：', body: '-5°C 晴' });
+});
+
+test('每条短帖的作者都有头像文件', async () => {
+  const { default: shortPosts } = await importDataModule(fileURLToPath(new URL('../../data/shortPosts.js', import.meta.url)));
+  const missing = shortPosts.map(avatarOf).filter((src) => !existsSync(fileURLToPath(new URL(`../../../static${src}`, import.meta.url))));
+  assert.deepEqual(missing, []);
 });
 
 test('空一行分段，段内换行照留', () => {

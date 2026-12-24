@@ -161,22 +161,26 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* 短帖的封面位置放一个大引号。引号字形在字框上半，往下挪 0.2em 才看着居中 */
-.quoteMark {
+/* 短帖的封面位置放作者的 X 头像：圆形，居中，不要方块底和边框 */
+.avatarThumb {
   display: grid;
   place-items: center;
-  border: 1px solid var(--card-border);
-  font-family: var(--ifm-heading-font-family);
-  font-size: 5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--th-text-3);
-  padding-top: 0.4em;
-  transition: color 0.2s ease;
+  background: none;
+}
+
+.avatarThumb .avatar {
+  position: static;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .rowTitle,
-.snippet {
+.snippet,
+.lead,
+.leadBody {
   font-family: var(--ifm-heading-font-family);
   font-size: 1.25rem;
   line-height: 1.45;
@@ -195,6 +199,28 @@
   overflow: hidden;
 }
 
+/* 有开场白的短帖：开场白加粗一行，后面的正文一行，都是原文 */
+.snippetPair {
+  display: block;
+  min-width: 0;
+}
+
+.lead,
+.leadBody {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lead {
+  font-weight: 600;
+}
+
+.leadBody {
+  color: var(--th-text-2);
+}
+
 .date {
   font-size: 0.8125rem;
   color: var(--th-text-3);
@@ -209,16 +235,13 @@
 
 @media (hover: hover) {
   .row:hover .rowTitle,
-  .row:hover .snippet {
+  .row:hover .snippet,
+  .row:hover .lead {
     color: var(--th-accent);
   }
 
   .row:hover .thumb img {
     transform: scale(1.06);
-  }
-
-  .row:hover .quoteMark {
-    color: var(--th-accent);
   }
 }
 
@@ -377,7 +400,8 @@
 }
 
 .section[data-flash] .rowTitle,
-.section[data-flash] .snippet {
+.section[data-flash] .snippet,
+.section[data-flash] .lead {
   animation: flash-text 2s ease-out;
 }
 
@@ -385,7 +409,8 @@
 @media (prefers-reduced-motion: reduce) {
   .section[data-flash] .author,
   .section[data-flash] .rowTitle,
-  .section[data-flash] .snippet {
+  .section[data-flash] .snippet,
+  .section[data-flash] .lead {
     animation-timing-function: steps(1, end);
   }
 }
@@ -472,12 +497,19 @@
     padding: 5px 0;
   }
 
-  .quoteMark {
-    font-size: 2rem;
+  .avatarThumb .avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .snippetPair {
+    grid-area: title;
   }
 
   .rowTitle,
-  .snippet {
+  .snippet,
+  .lead,
+  .leadBody {
     grid-area: title;
     font-size: 1rem;
     line-height: 1.5;
