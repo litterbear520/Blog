@@ -1,19 +1,18 @@
-/* 配色照 bloglist.module.css。目录和列表合成一组放在页面正中，宽屏上右边不空出一大块；
-   右内边距比左边多 20px，抵掉目录文字的左缩进，两边留白看着一样 */
+/* 配色照 bloglist.module.css。目录贴着左边，位置和宽度照笔记页侧栏（300px，文字离左边 20px）；
+   标题和列表最宽 960px，在目录右边剩下的地方居中，宽屏上右边不空出一大块 */
 .page {
   --card-bg: #f0eee6;
   --card-border: #e8e6dc;
   --top: calc(var(--ifm-navbar-height) + 24px);
 
   display: grid;
-  grid-template-columns: 240px minmax(0, 960px);
-  justify-content: center;
+  grid-template-columns: 300px minmax(0, 1fr);
   grid-template-areas:
     'jump title'
     'jump grid';
   grid-template-rows: auto 1fr;
   column-gap: 44px;
-  padding: 40px 48px 120px 28px;
+  padding: 40px 48px 120px 0;
   min-height: calc(100vh - var(--ifm-navbar-height));
   background: var(--ifm-background-color);
 }
@@ -63,6 +62,13 @@
   outline: 2px solid var(--th-accent);
   outline-offset: -2px;
   border-radius: 4px;
+}
+
+.title,
+.list {
+  justify-self: center;
+  width: 100%;
+  max-width: 960px;
 }
 
 .title {
