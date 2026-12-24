@@ -13,6 +13,11 @@
 .card:hover {
   border-color: var(--th-line-strong);
   color: inherit;
+}
+
+/* custom.css 给正文链接加下划线的规则是 .markdown a:not(.hash-link):not(.card)，模块类名排除不掉，整张卡是链接时不要下划线 */
+:global(.markdown) a.card:not(:global(.hash-link)):not(:global(.card)),
+:global(.markdown) a.card:not(:global(.hash-link)):not(:global(.card)):hover {
   text-decoration: none;
 }
 
