@@ -38,12 +38,17 @@ test('没登记的网址和不存在的 slug 直接报错', () => {
   assert.throws(() => resolveCard('https://claude.dev/blog/verify/', { cards: { 'https://claude.dev/blog/verify/': { slug: 'nope' } }, posts, swatches }), /没有 slug nope/);
 });
 
-test('从文末“参考文章”取原文网址', () => {
+test('从写明出处的那一行取原文网址', () => {
   const map = repostSources([
     { slug: 'x', text: '正文 [链接](https://a.com/1)\n\n---\n\n*参考文章：[甲](https://a.com/2/)、[乙](https://b.com/3)*\n' },
-    { slug: 'mine', text: '自己写的，没有参考文章' },
+    { slug: 'video', text: '正文\n\n*参考视频：[视频](https://www.youtube.com/watch?v=1)（YouTube）*\n' },
+    { slug: 'top', text: '---\nslug: top\n---\n\n原文：[帖子](https://x.com/u/status/9)\n\n正文' },
+    { slug: 'mine', text: '自己写的，没有出处' },
   ]);
-  assert.deepEqual([...map], [[urlKey('https://a.com/2'), 'x'], [urlKey('https://b.com/3'), 'x']]);
+  assert.deepEqual([...map], [
+    [urlKey('https://a.com/2'), 'x'], [urlKey('https://b.com/3'), 'x'],
+    [urlKey('https://www.youtube.com/watch?v=1'), 'video'], [urlKey('https://x.com/u/status/9'), 'top'],
+  ]);
 });
 
 // 下面两条查全站的真实数据
@@ -53,6 +58,12 @@ const blogFiles = () => readdirSync(join(ROOT, 'blog'), { withFileTypes: true })
   .filter((f) => existsSync(f))
   .map((f) => ({ file: f, text: readFileSync(f, 'utf8') }))
   .map(({ file, text }) => ({ file, text, slug: /^slug:\s*(\S+)/m.exec(text)?.[1] }));
+
+// 正文里用到 LinkCard 的页面：blog 和 docs 下所有 .md / .mdx
+const contentFiles = (dir) => readdirSync(join(ROOT, dir), { recursive: true })
+  .filter((f) => /\.mdx?$/.test(f))
+  .map((f) => join(ROOT, dir, f))
+  .map((file) => ({ file, text: readFileSync(file, 'utf8') }));
 
 const data = async () => ({
   cards: (await importDataModule(join(ROOT, 'src/data/linkCards.js'))).default,
@@ -71,7 +82,7 @@ test('站内已有译文或转载的网址，linkCards.js 里写成 slug，卡�
 
 test('正文里每张 LinkCard 都登记了，外站封面文件都在', async () => {
   const { cards: real, posts: realPosts, swatches: realSwatches } = await data();
-  for (const { file, text } of blogFiles()) {
+  for (const { file, text } of [...contentFiles('blog'), ...contentFiles('docs')]) {
     for (const m of text.matchAll(/<LinkCard\s+href="([^"]+)"/g)) {
       const card = resolveCard(m[1], { cards: real, posts: realPosts, swatches: realSwatches });
       assert.ok(card.title, `${file}：${m[1]} 没有标题`);

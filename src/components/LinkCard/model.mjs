@@ -26,11 +26,11 @@ export function resolveCard(href, { cards, posts, swatches, reposts = {} }) {
   };
 }
 
-// 博文文末“参考文章”里的原文网址 → 这篇博文的 slug。站内有译文或转载的网址，卡片该跳站内
+// 博文写明出处的那一行（文末“参考文章”“参考视频”，或开头“原文：”）里的网址 → 这篇博文的 slug。站内有译文或转载的网址，卡片该跳站内
 export function repostSources(files) {
   const out = new Map();
   for (const { slug, text } of files) {
-    const line = text.split('\n').find((l) => /^\*参考文章：/.test(l.trim()));
+    const line = text.split('\n').find((l) => /^\*?(参考文章|参考视频|原文)：/.test(l.trim()));
     if (!line) continue;
     for (const m of line.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) out.set(urlKey(m[1]), slug);
   }
