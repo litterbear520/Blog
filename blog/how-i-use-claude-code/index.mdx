@@ -28,6 +28,7 @@ import explainerPoster from './explainer-poster.jpg';
 想试试的话，可以在 Claude 桌面应用的 Code 标签页里新建一个 Project。
 
 ![Claude 桌面应用里的一个 Project，左边是和 Claude 的对话，右边是任务列表](./projects.jpg)
+
 <FigCaption>Claude 桌面应用里的一个 Project：左边是和 Claude 的对话，右边是它在跟进的任务。</FigCaption>
 
 ## 2. 我把所有工作都放到云端运行
@@ -39,6 +40,7 @@ import explainerPoster from './explainer-poster.jpg';
 只有那些非在本地干不可的活（比如排查 Wi-Fi 变慢、清理硬盘），我还会开本地 session；除此之外，一切都在云端完成。
 
 ![session 的运行位置菜单，Runs on 下有 Cloud、Local 和 Other machines 三项，选中的是 Cloud](./runs-on-cloud.png)
+
 <FigCaption>选择 session 在哪里运行：云端、本地或其他机器。</FigCaption>
 
 ## 3. 我对所有任务都开 auto mode
@@ -64,6 +66,7 @@ auto mode 是免费的，所有套餐都默认包含。现在它判断得很准�
 最好的做法，是写一个名叫 `verify` 的 <Term tip="技能：写好的一套操作说明和脚本，Claude 需要时会按它执行">skill</Term>，把验证步骤写进去，再放进相关目录下的 `.claude/skills/` 里。这样的 skill 在代码库里放多少个都行，各级目录里都可以有，Claude 自己知道该用哪一个。
 
 ![终端里显示的一份 verify skill 的 SKILL.md：构建 CLI，用 workflow 找边界情况、想办法把改动弄坏，最后说明跑了什么、看到了什么](./verify-skill.jpg)
+
 <FigCaption>用来检查 Claude Code CLI 改动的 verify skill。</FigCaption>
 
 ## 5. 我大量使用 routines
