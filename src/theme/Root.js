@@ -14,7 +14,7 @@ function checkMarkdown(pathname) {
   return hasMarkdown.get(pathname);
 }
 
-// 雪的组件和样式单独成块，雪季里页面空闲下来才下载，平时一个字节也不多
+// 画雪的组件和 Worker 单独成块，雪季里页面空闲下来才下载；主包里只有雪季判断和停雪按钮
 function useSky() {
   const season = useSnowSeason();
   const snowing = useSnowing();
