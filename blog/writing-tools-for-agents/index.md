@@ -48,15 +48,15 @@ Anthropic 的目标是扩大智能体的用武之地：让它们借助工具，�
 
 ### 搭建原型
 
-不亲手试一试，很难预料智能体会觉得哪些工具顺手、哪些不顺手。所以先快速搭一个工具原型。如果你用 [Claude Code](https://www.anthropic.com/claude-code) 来写工具（甚至可能一次就写好），把工具要依赖的软件库、API 或 SDK（可能也包括 [MCP SDK](https://modelcontextprotocol.io/docs/sdk)）的文档提供给 Claude，会很有帮助。对 LLM 友好的文档，通常可以在官方文档站的 `llms.txt` 纯文本文件里找到（比如 [Anthropic API 的这一份](https://docs.anthropic.com/llms.txt)）。
+不亲手试一试，很难预料智能体会觉得哪些工具顺手、哪些不顺手。所以先快速搭一个工具原型。如果你用 [Claude Code](https://claude.com/product/claude-code) 来写工具（甚至可能一次就写好），把工具要依赖的软件库、API 或 SDK（可能也包括 [MCP SDK](https://modelcontextprotocol.io/docs/sdk)）的文档提供给 Claude，会很有帮助。对 LLM 友好的文档，通常可以在官方文档站的 `llms.txt` 纯文本文件里找到（比如 [Anthropic API 的这一份](https://platform.claude.com/docs/llms.txt)）。
 
-把工具包装成[本地 MCP 服务器](https://modelcontextprotocol.io/docs/develop/connect-local-servers)或[桌面扩展](https://www.anthropic.com/engineering/desktop-extensions)（DXT），就能在 Claude Code 或 Claude 桌面应用里接入并测试这些工具。
+把工具包装成[本地 MCP 服务器](https://modelcontextprotocol.io/docs/develop/connect-local-servers)或[桌面扩展](https://www.anthropic.com/research/desktop-extensions)（DXT），就能在 Claude Code 或 Claude 桌面应用里接入并测试这些工具。
 
 要把本地 MCP 服务器接入 Claude Code，运行 `claude mcp add <name> <command> [args...]`。
 
 要把本地 MCP 服务器或 DXT 接入 Claude 桌面应用，分别前往 `Settings > Developer` 和 `Settings > Extensions`。
 
-调用 [Anthropic API](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview) 时也可以直接传入工具，以编程方式测试。
+调用 [Anthropic API](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) 时也可以直接传入工具，以编程方式测试。
 
 自己先把工具试一遍，找出不顺手的地方。再收集用户的反馈，对工具要支持哪些用例、应对哪些提示词做到心里有数。
 
@@ -94,7 +94,7 @@ Anthropic 建议直接调用 LLM API，以编程方式运行评测。使用简�
 
 Anthropic 建议在评测智能体的系统提示词里，要求智能体除了输出结构化的回答块（用于验证），还要输出推理块和反馈块。让智能体在工具调用块和回答块*之前*先输出这些内容，可能会触发思维链（CoT）行为，从而提升 LLM 实际发挥出的智能水平。
 
-如果你用 Claude 跑评测，可以开启[交错思考](https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking)，“开箱即用”就能获得类似的功能。这能帮你弄清智能体为什么调用或不调用某些工具，并找出工具描述和规格中具体需要改进的地方。
+如果你用 Claude 跑评测，可以开启[交错思考](https://platform.claude.com/docs/en/build-with-claude/interleaved-thinking)，“开箱即用”就能获得类似的功能。这能帮你弄清智能体为什么调用或不调用某些工具，并找出工具描述和规格中具体需要改进的地方。
 
 除了总体准确率，Anthropic 还建议收集其他指标，比如单次工具调用和单个任务的总耗时、工具调用总次数、token 总消耗量，以及工具错误。跟踪工具调用有助于发现智能体常走的工作流，也能找到一些合并工具的机会。
 
@@ -108,7 +108,7 @@ Anthropic 建议在评测智能体的系统提示词里，要求智能体除了�
 
 观察智能体在哪些地方卡住或犯糊涂。通读评测智能体的推理和反馈（或 CoT），找出不顺手的地方。查看原始对话记录（包括工具调用和工具响应），捕捉那些智能体没有在 CoT 里明确说出来的行为。要读懂言外之意；别忘了，评测智能体未必知道正确的答案和策略。
 
-分析工具调用指标。大量冗余的工具调用，可能说明分页或 token 上限参数需要调到合适的大小；大量因参数无效引起的工具错误，可能说明工具需要更清楚的描述或更好的示例。Anthropic 上线 Claude 的[网页搜索工具](https://www.anthropic.com/news/web-search)时发现，Claude 会在工具的 `query` 参数末尾多此一举地加上 `2025`，使搜索结果出现偏差、效果变差（后来通过改进工具描述，把 Claude 引上了正轨）。
+分析工具调用指标。大量冗余的工具调用，可能说明分页或 token 上限参数需要调到合适的大小；大量因参数无效引起的工具错误，可能说明工具需要更清楚的描述或更好的示例。Anthropic 上线 Claude 的[网页搜索工具](https://claude.com/resources/articles/web-search)时发现，Claude 会在工具的 `query` 参数末尾多此一举地加上 `2025`，使搜索结果出现偏差、效果变差（后来通过改进工具描述，把 Claude 引上了正轨）。
 
 ### 与智能体协作
 
@@ -213,9 +213,9 @@ Slack 的话题（thread）和话题回复都由唯一的 `thread_ts` 标识，�
 
 写工具描述和规格时，可以设想自己正在向团队里的新同事介绍这个工具。想一想你可能下意识默认了哪些上下文，比如特殊的查询格式、小众术语的定义、底层资源之间的关系，然后把它们明确写出来。清楚地描述预期的输入和输出（并用严格的数据模型强制约束），避免歧义。尤其是输入参数，名称一定要明确：与其把参数叫作 `user`，不如叫作 `user_id`。
 
-有了评测，你就能更有把握地衡量提示词工程的效果。哪怕只是对工具描述稍加打磨，也可能带来大幅的提升。Anthropic 精细调整了工具描述之后，Claude Sonnet 3.5 在 [SWE-bench Verified](https://www.anthropic.com/engineering/swe-bench-sonnet) 评测中取得了当时最先进的成绩，错误率大幅下降，任务完成率也显著提升。
+有了评测，你就能更有把握地衡量提示词工程的效果。哪怕只是对工具描述稍加打磨，也可能带来大幅的提升。Anthropic 精细调整了工具描述之后，Claude Sonnet 3.5 在 [SWE-bench Verified](https://www.anthropic.com/research/swe-bench-sonnet) 评测中取得了当时最先进的成绩，错误率大幅下降，任务完成率也显著提升。
 
-关于工具定义的其他最佳实践，可以参阅 Anthropic 的[开发者指南](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#best-practices-for-tool-definitions)。如果你是在为 Claude 构建工具，还建议你了解一下工具是如何动态加载进 Claude 的[系统提示词](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#tool-use-system-prompt)里的。最后，如果你是在为 MCP 服务器编写工具，[工具注解](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)可以标明哪些工具需要访问开放世界，或者会做出破坏性的修改。
+关于工具定义的其他最佳实践，可以参阅 Anthropic 的[开发者指南](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions)。如果你是在为 Claude 构建工具，还建议你了解一下工具是如何动态加载进 Claude 的[系统提示词](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#tool-use-system-prompt)里的。最后，如果你是在为 MCP 服务器编写工具，[工具注解](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)可以标明哪些工具需要访问开放世界，或者会做出破坏性的修改。
 
 ## 展望
 
@@ -227,4 +227,4 @@ Slack 的话题（thread）和话题回复都由唯一的 `thread_ts` 标识，�
 
 ---
 
-*参考文章：[Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)*
+*参考文章：[Writing effective tools for agents — with agents](https://www.anthropic.com/research/writing-tools-for-agents)*

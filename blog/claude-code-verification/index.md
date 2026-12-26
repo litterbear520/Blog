@@ -11,7 +11,7 @@ description: 端到端测试、基于属性的测试和差分测试怎样让编�
 
 {/* truncate */}
 
-这是因为给 Agent 一套[验证产出的方法](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills)，本身就是提升质量的有效途径。在我们内部针对结构化文件生成的测试中，与普通的提示词循环相比，另设一个独立的评分器、照着评分标准检查 Claude 的工作，让[任务成功率最高提升了 10 个百分点](https://claude.com/blog/claude-managed-agents)，而且任务越难，提升越大。
+这是因为给 Agent 一套[验证产出的方法](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills)，本身就是提升质量的有效途径。在我们内部针对结构化文件生成的测试中，与普通的提示词循环相比，另设一个独立的评分器、照着评分标准检查 Claude 的工作，让[任务成功率最高提升了 10 个百分点](https://claude.com/resources/articles/claude-managed-agents)，而且任务越难，提升越大。
 
 过去做验证成本很高——写测试、建基准测试、写规格说明、跑真实的端到端流程都很费劲——现在让 Agent 来做却很便宜。就像写代码一样，Agent 可以很快生成测试、基准测试和规格说明。而且这些测试和基准测试一旦生成，就能作为程序直接运行，可以频繁执行，几乎不额外消耗 token。
 

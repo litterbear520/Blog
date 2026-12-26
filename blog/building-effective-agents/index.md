@@ -7,7 +7,7 @@ description: Anthropic 关于构建 LLM 智能体的实践总结：什么是智�
 ---
 
 :::note
-自 2024 年 12 月以来，本文介绍的工具生态已有很大变化。想了解 Anthropic 现在的做法，请参阅 [Claude Managed Agents 是怎样构建的](https://www.anthropic.com/engineering/managed-agents)和 [Managed Agents 文档](https://platform.claude.com/docs/en/managed-agents/overview)。
+自 2024 年 12 月以来，本文介绍的工具生态已有很大变化。想了解 Anthropic 现在的做法，请参阅 [Claude Managed Agents 是怎样构建的](https://www.anthropic.com/research/managed-agents)和 [Managed Agents 文档](https://platform.claude.com/docs/en/managed-agents/overview)。
 :::
 
 过去一年，Anthropic 与各行各业的数十个团队合作构建大语言模型（LLM）智能体。一个反复出现的规律是：最成功的实现并没有依赖复杂的框架或专门的库，而是用简单、可组合的模式搭建起来的。
@@ -35,7 +35,7 @@ description: Anthropic 关于构建 LLM 智能体的实践总结：什么是智�
 
 有很多框架能让智能体系统实现起来更容易，包括：
 
-- [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)；
+- [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview)；
 - AWS 的 [Strands Agents SDK](https://strandsagents.com/latest/)；
 - [Rivet](https://rivet.ironcladapp.com/)，一个拖拽式的图形化 LLM 工作流构建器；
 - [Vellum](https://www.vellum.ai/)，另一个用于构建和测试复杂工作流的图形化工具。
@@ -213,7 +213,7 @@ Anthropic 建议在实现时重点关注两点：一是针对你的具体用例�
 
 ## 附录 2：为你的工具做提示词工程
 
-无论你构建的是哪种智能体系统，工具都很可能是智能体的重要组成部分。借助[工具](https://www.anthropic.com/news/tool-use-ga)，Claude 能与外部服务和 API 交互：只要在 Anthropic 的 API 中写明工具的确切结构和定义即可。Claude 回复时，如果打算调用某个工具，API 响应里就会包含一个 [tool_use 块](https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block)。在工具定义和规范上投入的提示词工程精力，应当和整体提示词一样多。这篇简短的附录就来介绍如何为你的工具做提示词工程。
+无论你构建的是哪种智能体系统，工具都很可能是智能体的重要组成部分。借助[工具](https://claude.com/resources/articles/tool-use-ga)，Claude 能与外部服务和 API 交互：只要在 Anthropic 的 API 中写明工具的确切结构和定义即可。Claude 回复时，如果打算调用某个工具，API 响应里就会包含一个 [tool_use 块](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)。在工具定义和规范上投入的提示词工程精力，应当和整体提示词一样多。这篇简短的附录就来介绍如何为你的工具做提示词工程。
 
 同一个操作往往可以用好几种方式来表达。比如，修改文件既可以写一个 diff，也可以重写整个文件；返回结构化输出时，代码既可以放在 Markdown 里，也可以放在 JSON 里。在软件工程里，这类差异只是形式上的，可以无损地互相转换。但对 LLM 来说，有些格式要比另一些难写得多：写 diff 时，得在写出新代码之前，就知道块头（chunk header）里有多少行会变化；把代码写在 JSON 里（相比 Markdown），还得额外转义换行符和引号。
 
@@ -234,4 +234,4 @@ Anthropic 建议在实现时重点关注两点：一是针对你的具体用例�
 
 ---
 
-*参考文章：[Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)*
+*参考文章：[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)*

@@ -33,7 +33,7 @@ toc_max_heading_level: 2
 - **运行记录**（transcript，也叫 trace 或 trajectory）：一次试验的完整记录，包括输出、工具调用、推理、中间结果和其他所有交互。对 Anthropic API 来说，运行记录就是评测结束时的完整 messages 数组，其中包含评测期间所有对 API 的调用和所有返回的响应。
 - **最终结果**（outcome）：试验结束时环境的状态。订机票的 Agent 可能在运行记录的最后说“您的机票已订好”，但最终结果要看环境的 SQL 数据库里是否真有这条预订。
 - **评测 harness**（evaluation harness）：端到端运行评测的基础设施。它提供指令和工具、并发运行任务、记录所有步骤、给输出打分，并汇总结果。
-- **Agent harness**（也叫 scaffold，脚手架）：让模型能够作为 Agent 行动的系统，它处理输入、编排工具调用并返回结果。我们评估“一个 Agent”时，评估的其实是 harness 和模型两者的配合。例如，[Claude Code](https://claude.com/product/claude-code) 是一个灵活的 Agent harness，我们通过 [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) 使用它的核心基础能力，构建了我们的[长时间运行 Agent harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)。
+- **Agent harness**（也叫 scaffold，脚手架）：让模型能够作为 Agent 行动的系统，它处理输入、编排工具调用并返回结果。我们评估“一个 Agent”时，评估的其实是 harness 和模型两者的配合。例如，[Claude Code](https://claude.com/product/claude-code) 是一个灵活的 Agent harness，我们通过 [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) 使用它的核心基础能力，构建了我们的[长时间运行 Agent harness](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)。
 - **评测集**（evaluation suite）：为衡量特定能力或行为而设计的一组任务。同一评测集里的任务通常有一个共同的大目标。例如，客服评测集可能会测试退款、取消和转人工处理。
 
 ![Agent 评测的组成：评测 harness 包着评测集，评测集包含多个任务；每个任务有评分器、跟踪指标和多次试验，每次试验留下一份运行记录；试验结束后得到最终结果（环境的状态），评分器根据运行记录和最终结果打分。评测 harness 与 Agent harness 相互交互。](./components.png)

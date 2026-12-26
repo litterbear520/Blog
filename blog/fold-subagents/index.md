@@ -18,7 +18,7 @@ import foldingInSubagentsPoster from './folding-in-subagents-poster.jpg';
 
 {/* truncate */}
 
-子代理是拥有独立上下文窗口、工具和指令，[由协调者统一编排](https://claude.com/resources/articles/multi-agent-coordination-patterns)的 Agent，是 Agent 设计的核心组件。它们擅长做验证、并行处理和模块化的权限管理。我们自己用 Claude Platform 构建的很多 Agent 都用到了子代理，比如我们的[多 Agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)。
+子代理是拥有独立上下文窗口、工具和指令，[由协调者统一编排](https://claude.com/resources/articles/multi-agent-coordination-patterns)的 Agent，是 Agent 设计的核心组件。它们擅长做验证、并行处理和模块化的权限管理。我们自己用 Claude Platform 构建的很多 Agent 都用到了子代理，比如我们的[多 Agent 研究系统](https://www.anthropic.com/research/multi-agent-research-system)。
 
 不过，Applied AI 团队最近发现了一个规律：不少企业的 Agent 部署，在把路由器、规划器和领域子代理并入主 Agent 循环之后，效果都变好了。[在我们对多个企业部署的比较中](/blog/commerce-agents-anatomy)，[带技能的单 Agent](https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work) 在质量上经常胜过“一个提示词包揽一切”的设计和子代理设计，而且每个任务的成本和延迟往往还更低。
 
@@ -155,7 +155,7 @@ import foldingInSubagentsPoster from './folding-in-subagents-poster.jpg';
 
 ### 知识库
 
-知识库适合存放 Agent 只是偶尔才用得上的参考资料。事实和参考资料（政策、指标定义、产品规格）可以放在一个供模型调用的搜索或查询工具后面，也可以作为参考文件随技能一起交付。避免[用代码检索这些上下文，再贴进提示词](https://claude.com/resources/articles/seeing-like-an-agent)。
+知识库适合存放 Agent 只是偶尔才用得上的参考资料。事实和参考资料（政策、指标定义、产品规格）可以放在一个供模型调用的搜索或查询工具后面，也可以作为参考文件随技能一起交付。避免[用代码检索这些上下文，再贴进提示词](https://claude.dev/blog/seeing-like-an-agent/)。
 
 ## 加速这项工作的工具
 

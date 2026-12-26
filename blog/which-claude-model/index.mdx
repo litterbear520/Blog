@@ -123,7 +123,7 @@ effort 等级和延迟大体上同增同减。您要判断的是，多出来的�
 
 ### 上下文与成本
 
-这一代的每个模型都有 100 万 token 的上下文窗口。上下文大，有助于模型完成任务，但每一轮都要为它付钱，因为每一轮都会把它重新发送一遍。话虽如此，[长时间运行时，大部分输入是按缓存读取计费的](https://claude.com/blog/claude-opus-5-5-built-for-coding-sessions-that-use-more-context)。
+这一代的每个模型都有 100 万 token 的上下文窗口。上下文大，有助于模型完成任务，但每一轮都要为它付钱，因为每一轮都会把它重新发送一遍。话虽如此，[长时间运行时，大部分输入是按缓存读取计费的](https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context)。
 
 Opus 5.5 的缓存读取价格是每百万 token $0.20，Sonnet 5.5 是 $0.10。Fable 5.2 同样是 $0.20，所以在缓存命中率很高的长时间运行里，Fable 和 Opus 的价差只剩两项：没有命中缓存的输入，以及输出。这两项上，Fable 每个 token 都贵一倍。
 
@@ -243,7 +243,7 @@ Claude Code 还有一个 `opusplan` 别名：在计划模式下用 Opus 做规�
 - [Building with Claude Sonnet 5.5](https://claude.dev/blog/building-with-claude-sonnet-5-5/) 讲什么时候该选 Sonnet 而不是 Opus，以及定价、迁移和调优。
 - [在 Claude 和 Claude Code 中用好 Opus 5.5](/blog/opus-5-5-guide) 讲怎样给 Opus 5.5 写提示词、怎样在长时间运行中把握方向。
 - [What a task costs on Opus 5.5](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/) 给 effort、模型选择和子代理都算了一笔账。
-- Claude 博客上的[为您的场景选择最合适的 Claude 模型](https://claude.com/blog/claude-models-explained-choosing-the-best-model-for-your-use-case)和[在 Claude Code 里选模型和 effort 等级](https://claude.com/blog/claude-model-and-effort-level-in-claude-code)讲得更深入。
+- Claude 博客上的[为您的场景选择最合适的 Claude 模型](https://claude.com/resources/articles/claude-models-explained-choosing-the-best-model-for-your-use-case)和[在 Claude Code 里选模型和 effort 等级](https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code)讲得更深入。
 - 文档方面，可以看 [Choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)、[Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)、[Effort](https://platform.claude.com/docs/en/build-with-claude/effort)，以及 Claude Code 的[模型配置](https://code.claude.com/docs/en/model-config)和[子代理](https://code.claude.com/docs/en/sub-agents)。
 
 ---

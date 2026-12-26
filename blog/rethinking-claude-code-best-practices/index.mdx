@@ -137,7 +137,7 @@ auto mode 是一种权限模式，只要 Claude 要做的事超出了读写项�
 可这样一来又绕回了原点：人重新被拉回流程里，自己逐条批命令。所以，如果你发现它老是拦住你明明信任的操作，可以在 `autoMode` 设置里[告诉它你信任哪些东西](https://code.claude.com/docs/en/auto-mode-config)。
 
 :::info[延伸阅读]
-运行 `claude auto-mode defaults` 可以查看内置规则，也可以查阅[分类器默认拦截和放行的清单](https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default)。我们还写过一篇[深度解析](https://www.anthropic.com/engineering/claude-code-auto-mode)，详细拆解了分类器的工作原理。
+运行 `claude auto-mode defaults` 可以查看内置规则，也可以查阅[分类器默认拦截和放行的清单](https://code.claude.com/docs/en/permission-modes#what-the-classifier-blocks-by-default)。我们还写过一篇[深度解析](https://www.anthropic.com/research/claude-code-auto-mode)，详细拆解了分类器的工作原理。
 :::
 
 光靠今天的默认配置，模型就接手了大部分引导工作，auto mode 也接手了大部分审批工作。退出流程本身不难，难的是确保我们没盯着的时候，一条误操作命令或一处糟糕的改动不会酿成真正的损失。
