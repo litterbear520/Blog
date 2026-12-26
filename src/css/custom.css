@@ -626,6 +626,7 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
 
 /* 博文页三列：正文 768px 在页面正中，目录固定在右侧留白里，离正文 clamp(32px, 4vw, 80px)，至少 272px 宽。
    右栏放不下时左栏先让，正文整体左移，各篇的正文位置一致；目录每条只占一行，放不下时末尾显示省略号。
+   目录不画左侧竖线，字号 14px，当前小节仍是亮色加粗。
    Docusaurus 给博文主栏的 col--offset-1 是为左侧栏留的，博客没有左侧栏，这里归零 */
 @media (min-width: 997px) {
   .blog-post-page {
@@ -660,6 +661,14 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
     width: auto;
     max-width: none;
     padding-left: var(--toc-gap);
+  }
+
+  .blog-post-page .table-of-contents {
+    font-size: 0.875rem;
+  }
+
+  .blog-post-page .table-of-contents__left-border {
+    border-left: 0;
   }
 
   .blog-post-page .table-of-contents__link {
