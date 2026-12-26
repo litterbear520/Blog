@@ -624,18 +624,42 @@ html[data-theme='dark'] .theme-admonition [class*='admonitionHeading'] {
   font-weight: 500;
 }
 
-/* 博文右侧目录每条只占一行：目录栏按最长的标题定宽，正文栏让出这点宽度；窄屏放不下时末尾显示省略号 */
+/* 博文页三列：正文 768px 在页面正中，目录固定在右侧留白里，离正文 clamp(32px, 4vw, 80px)，至少 272px 宽。
+   右栏放不下时左栏先让，正文整体左移，各篇的正文位置一致；目录每条只占一行，放不下时末尾显示省略号。
+   Docusaurus 给博文主栏的 col--offset-1 是为左侧栏留的，博客没有左侧栏，这里归零 */
 @media (min-width: 997px) {
-  .blog-post-page main.col {
-    flex: 1 1 0;
-    min-width: 0;
+  .blog-post-page {
+    --toc-gap: clamp(32px, 4vw, 80px);
+    --toc-min-width: 272px;
+  }
+
+  .blog-post-page .container.margin-vert--lg {
     max-width: none;
   }
 
-  .blog-post-page main.col + .col {
-    flex: 0 0 auto;
+  .blog-post-page .container.margin-vert--lg > .row {
+    display: grid;
+    grid-template-columns:
+      minmax(64px, 1fr)
+      minmax(0, calc(768px + 2 * var(--ifm-spacing-horizontal)))
+      minmax(calc(var(--toc-gap) + var(--toc-min-width) + 2 * var(--ifm-spacing-horizontal)), 1fr);
+  }
+
+  .blog-post-page main.col {
+    grid-column: 2;
+    flex: none;
     width: auto;
-    max-width: 30%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .blog-post-page main.col + .col {
+    grid-column: 3;
+    flex: none;
+    width: auto;
+    max-width: none;
+    padding-left: var(--toc-gap);
   }
 
   .blog-post-page .table-of-contents__link {
