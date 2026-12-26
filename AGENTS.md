@@ -94,7 +94,7 @@ sidebar_position: 1
 
 **文章头图**（正文开头的大图）可以用编辑排版风或用户提供的图，放在 `static/img/blog/`，正文首行用 `![alt](/img/blog/xxx)` 引入。
 
-**转载外文文章**：配图下载到文章文件夹（原站多半禁止跨站引用，直接引用会裂图）；图里的英文用 `tools/figure-l10n/` 换成中文，用法见其 README。文章点名的核心概念和开发者平时直接说英文的术语（memory、permissions、session、run、inbox、Worker 这类）在正文和图里都保留原词，第一次出现时用 `Term` 写中文名和一句解释，例子是 `blog/building-always-on-agents`。图下一行写 `<FigCaption>图注</FigCaption>`，原文按编号引用图时写成 `<FigCaption>图 N：……</FigCaption>`；视频的图注写进 `VideoFigure`。图里的术语和正文、图注、alt 叫法一致。原文链接下带网页封面卡片（如 X 帖子里的链接预览）的，照原位置写 `<LinkCard href="原文网址" />`，写法见 `src/components/README.md`。原文的作者与致谢不搬。文末 `---` 后写 `*参考文章：[原标题](原文链接)*`。
+**转载外文文章**：配图下载到文章文件夹（原站多半禁止跨站引用，直接引用会裂图）；图里的英文用 `tools/figure-l10n/` 换成中文，用法见其 README。文章点名的核心概念和开发者平时直接说英文的术语（memory、permissions、session、run、inbox、Worker 这类）在正文和图里都保留原词，第一次出现时用 `Term` 写中文名和一句解释，例子是 `blog/building-always-on-agents`。图下一行写 `<FigCaption>图注</FigCaption>`，原文按编号引用图时写成 `<FigCaption>图 N：……</FigCaption>`；视频的图注写进 `VideoFigure`。图里的术语和正文、图注、alt 叫法一致。原文链接下带网页封面卡片（如 X 帖子里的链接预览）的，照原位置写 `<LinkCard href="原文网址" />`，写法见 `src/components/README.md`。原文的作者与致谢不搬，和正文无关的营销与祝福（节日问候、限时活动、促销这类）也不搬。文末 `---` 后写 `*参考文章：[原标题](原文链接)*`。
 
 ### 课程
 
