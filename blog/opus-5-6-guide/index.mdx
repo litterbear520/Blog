@@ -64,13 +64,13 @@ import tweetHolidayPoster from './tweet-holiday-poster.jpg';
 
 单看 Opus 5.5 的视频其实挺不错——直到你把目光落到恐龙身上。Opus 5.6 做出的恐龙眼皮带着褶皱，犄角上有伤痕，鳞片很有立体感；上方枝叶漏下的斑驳阳光落在它背上，和落在小路上的效果一致。我最喜欢的几个 3D 例子里，有一个是让 agent [用代码还原出一座细节丰富的曼哈顿](https://x.com/anmoltukrel/status/2135147978532737435)：
 
-<VideoFigure src={tweetManhattan} poster={tweetManhattanPoster} width={1280} height={720} label="画面先航拍曼哈顿全景、世界贸易中心一号大楼和帝国大厦，再切到街边的共享单车停靠点，一名骑手取车后翘起前轮。接着是带车把和速度读数的第一人称骑行视角，穿过华盛顿广场公园、跨过布鲁克林大桥、经过满是黄色出租车的时代广场，中间还有一座跨河大桥的近景。结尾回到黄昏时亮起灯火的曼哈顿航拍。">
+<VideoFigure src={tweetManhattan} poster={tweetManhattanPoster} width={1920} height={1080} label="画面先航拍曼哈顿全景、世界贸易中心一号大楼和帝国大厦，再切到街边的共享单车停靠点，一名骑手取车后翘起前轮。接着是带车把和速度读数的第一人称骑行视角，穿过华盛顿广场公园、跨过布鲁克林大桥、经过满是黄色出租车的时代广场，中间还有一座跨河大桥的近景。结尾回到黄昏时亮起灯火的曼哈顿航拍。">
 Anmol Tukrel 在测试期间让 100 多个 Opus 5.6 agent 一起用代码还原了曼哈顿，做成了可以骑车四处逛的网页（用电脑打开效果最好）。演示：Anmol Tukrel。
 </VideoFigure>
 
 还有一款挺好玩的[滑板游戏](https://x.com/brandongalang/status/2135105706399613052)，光影和纹理都很出色：
 
-<VideoFigure loop src={tweetSkate} poster={tweetSkatePoster} width={1280} height={702} label="烈日下，一名戴头盔的滑手踩着长板沿蜿蜒的海岸山路俯冲，画面左下角以 mph 显示速度，右上角是路线小地图。途中先后出现“Sharp bend”和“+300”字样；结尾滑手过弯太快，冲出路面摔进干草丛，画面显示“Crashed”。">
+<VideoFigure loop src={tweetSkate} poster={tweetSkatePoster} width={1972} height={1080} label="烈日下，一名戴头盔的滑手踩着长板沿蜿蜒的海岸山路俯冲，画面左下角以 mph 显示速度，右上角是路线小地图。途中先后出现“Sharp bend”和“+300”字样；结尾滑手过弯太快，冲出路面摔进干草丛，画面显示“Crashed”。">
 这款滑板游戏完全用代码写成，可以直接上手玩。brandon galang 在帖子里说，Sonnet 5.6 和 Opus 5.6 都让 Claude 的视觉和 3D 理解明显进了一步。演示：brandon galang。
 </VideoFigure>
 
@@ -101,7 +101,7 @@ Max Leiter 和 Opus 5.6 一起做的单板滑雪游戏，用身体动作就能�
 
 说到把更完整的任务交给它，另一个我很喜欢的例子是 [Edwin 做的 500 座城市微缩雪景球](https://x.com/edwinarbus/status/2135116148907888835)：
 
-<VideoFigure src={tweetEdwin} poster={tweetEdwinPoster} width={960} height={768} label="镜头沿着旧金山的街道前行，经过挂满圣诞装饰的维多利亚式住宅和商铺，来到海滨一处名为“The Snow Globe Shop”的市集摊位。随后镜头钻进一只装着微缩旧金山和金门大桥的雪景球，再进入一座由彩色玻璃高楼组成的城市。">
+<VideoFigure src={tweetEdwin} poster={tweetEdwinPoster} width={1350} height={1080} label="镜头沿着旧金山的街道前行，经过挂满圣诞装饰的维多利亚式住宅和商铺，来到海滨一处名为“The Snow Globe Shop”的市集摊位。随后镜头钻进一只装着微缩旧金山和金门大桥的雪景球，再进入一座由彩色玻璃高楼组成的城市。">
 Opus 5.6 用代码搭出 500 座城市的微缩雪景球，一个套一个，每座都能自由探索，风格和材质也各不相同：东京是玻璃，布达佩斯是姜饼，雷克雅未克是毛线织的。里面一共有 460 万片雪花、100 万个灯泡和 12 万个小人偶。这里只放了 73 分钟漫游录屏的前 1 分钟，完整版见原帖。演示：edwin。
 </VideoFigure>
 
@@ -648,11 +648,11 @@ Keep each tool output small. Use narrow search terms and print only the few line
 
 从 Opus 4.5 到现在，我们已经走了很远，就像 Alex 在[他对比 4.5 和 5.6 的帖子](https://x.com/alexalbert__/status/2135100921264971953)里演示的那样。我很难想象到 2027 年底我们会走到哪一步，不过在那之前，希望你无论是用 Opus 5.6 写代码还是做别的事，都能用得开心。
 
-<VideoFigure loop src={tweetAlex45} poster={tweetAlex45Poster} width={1280} height={720} label="一段扁平卡通动画：一只白色鹈鹕骑着红色自行车沿灰色马路前行，背景是蓝天、太阳、白云和绿草地。">
+<VideoFigure loop src={tweetAlex45} poster={tweetAlex45Poster} label="一段扁平卡通动画：一只白色鹈鹕骑着红色自行车沿灰色马路前行，背景是蓝天、太阳、白云和绿草地。">
 Opus 4.5（2026 年初最好的模型）做的版本，和下面的 Opus 5.6 用的是同一段提示词。
 </VideoFigure>
 
-<VideoFigure preload="none" src={tweetAlex56} poster={tweetAlex56Poster} width={1280} height={720} label="一段电影感的写实动画：一只鹈鹕在木栈桥上骑上一辆带车筐的淡绿色自行车，先后穿过夜雨和飘雪，又在日落时沿栈桥骑行，中间穿插眼睛和鸟喙的特写。结尾它展翅起飞，和鸟群一起飞过夕阳下的海面。">
+<VideoFigure preload="none" src={tweetAlex56} poster={tweetAlex56Poster} label="一段电影感的写实动画：一只鹈鹕在木栈桥上骑上一辆带车筐的淡绿色自行车，先后穿过夜雨和飘雪，又在日落时沿栈桥骑行，中间穿插眼睛和鸟喙的特写。结尾它展翅起飞，和鸟群一起飞过夕阳下的海面。">
 Opus 5.6（2026 年底最好的模型）用同一段提示词做的版本。演示：Alex Albert。
 </VideoFigure>
 
@@ -660,7 +660,7 @@ Opus 5.6（2026 年底最好的模型）用同一段提示词做的版本。演�
 
 节日快乐！别忘了，1 月 3 日之前你还能享受[最高 2 倍的用量](https://x.com/ClaudeDevs/status/2135099285721289000)。祝你用 Opus 5.6 玩得开心！🙏
 
-<VideoFigure loop src={tweetHoliday} poster={tweetHolidayPoster} width={1280} height={720} label="深色背景上是像素风的山脉，左上角写着“2x usage”，戴灰色针织帽和护目镜的像素版 Clawd 踩着单板滑过画面，还翻了个跟头。">
+<VideoFigure loop src={tweetHoliday} poster={tweetHolidayPoster} label="深色背景上是像素风的山脉，左上角写着“2x usage”，戴灰色针织帽和护目镜的像素版 Clawd 踩着单板滑过画面，还翻了个跟头。">
 最高 2 倍用量持续到太平洋时间 1 月 3 日下午 4 点。用的是符合条件的 Pro、Max、Ultra 或 Team 套餐、且账号在太平洋时间 12 月 21 日上午 10 点前创建的，会自动获得，另有条款限制。来源：ClaudeDevs。
 </VideoFigure>
 
