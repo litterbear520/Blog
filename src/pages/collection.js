@@ -9,6 +9,7 @@ import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
 import SHORT_POSTS from '../data/shortPosts';
 import { avatarOf, cardLabel, groupAuthors, lineParts, paragraphs, rowText } from './_collection/model.mjs';
+import { createSpotlight } from './_collection/spotlight.mjs';
 
 const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS });
 
@@ -168,20 +169,10 @@ export default function CollectionPage() {
   const pinned = useRef(false);
   // 跳去的作者。滚到底时最后几节的标题到不了顶上，靠它记住跳去的是哪一位；用户一用滚轮、触摸或按键滚动就清掉
   const chosen = useRef(null);
-  // 跳到一位作者以后，滚动停下时把这一节的名字和文章行闪一下，看得出跳到的是哪一位。
-  // 每跳一次加一，还没停下又跳了别处，前一次就不闪
-  const jumps = useRef(0);
-
-  function flash(el) {
-    const n = ++jumps.current;
-    afterScroll(() => {
-      if (n !== jumps.current) return;
-      el.removeAttribute('data-flash');
-      void el.offsetWidth; // 同一位作者连点两次时让动画从头再放
-      el.setAttribute('data-flash', '');
-      el.addEventListener('animationend', () => el.removeAttribute('data-flash'), { once: true });
-    });
-  }
+  // 跳到一位作者以后，滚动停下时别的作者暗下去一会儿，只留这一位，看得出跳到的是哪一位
+  const spotlight = useRef(null);
+  spotlight.current ??= createSpotlight(afterScroll);
+  const flash = (el) => spotlight.current.jump(el);
 
   useEffect(() => {
     const start = hashId();
@@ -202,7 +193,8 @@ export default function CollectionPage() {
     let frame = 0;
     let settle = 0;
     const unpin = () => { pinned.current = false; };
-    const release = () => { pinned.current = false; chosen.current = null; };
+    // 读者自己滚动：聚光灯也熄掉，还没放的不再放
+    const release = () => { pinned.current = false; chosen.current = null; spotlight.current.stop(); };
     // 不支持 scrollend 的浏览器，滚动停 150 毫秒算停下
     const hasScrollEnd = 'onscrollend' in window;
     const onScroll = () => {
@@ -248,7 +240,7 @@ export default function CollectionPage() {
       window.removeEventListener('keydown', onKey);
       cancelAnimationFrame(frame);
       clearTimeout(settle);
-      jumps.current += 1;
+      spotlight.current.stop();
     };
   }, []);
 

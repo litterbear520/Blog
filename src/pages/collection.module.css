@@ -394,31 +394,42 @@
   outline-offset: 2px;
 }
 
-/* 跳到一位作者后闪一下，照代码块锚点的 code-target-flash（custom.css）：名字和文章行变成强调色，停一会儿再淡回原样 */
-.section[data-flash] .author {
-  animation: flash-text 2s ease-out;
+/* 跳到一位作者后打聚光灯：别的作者暗下去，停一会儿再一起亮回来。
+   跳到的这一节放一段同样长、看不出变化的动画，它放完时脚本收起 data-flash */
+.list:has(.section[data-flash]) .section:not([data-flash]) {
+  animation: spot-dim 2.4s ease-in-out;
 }
 
-.section[data-flash] .rowTitle,
-.section[data-flash] .snippet,
-.section[data-flash] .lead {
-  animation: flash-text 2s ease-out;
+.section[data-flash] {
+  animation: spot-hold 2.4s;
 }
 
-/* 减少动态效果时不淡出，亮够时间直接熄灭 */
+/* 减少动态效果时不渐变，直接暗下、到时直接亮回 */
 @media (prefers-reduced-motion: reduce) {
-  .section[data-flash] .author,
-  .section[data-flash] .rowTitle,
-  .section[data-flash] .snippet,
-  .section[data-flash] .lead {
+  .list:has(.section[data-flash]) .section:not([data-flash]) {
     animation-timing-function: steps(1, end);
   }
 }
 
-@keyframes flash-text {
-  0%,
-  25% {
-    color: var(--th-accent);
+@keyframes spot-dim {
+  0% {
+    opacity: 1;
+  }
+
+  12%,
+  65% {
+    opacity: 0.15;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spot-hold {
+  from,
+  to {
+    opacity: 1;
   }
 }
 

@@ -22,7 +22,7 @@
     "test:plugins": "node --test tools/plugins.test.mjs tools/copy-markdown.test.mjs",
     "test:data-module": "node --test tools/data-module.test.mjs",
     "test:video": "node --test src/components/VideoFigure/lazy.test.mjs",
-    "test:collection": "node --test src/pages/_collection/model.test.mjs",
+    "test:collection": "node --test src/pages/_collection/model.test.mjs src/pages/_collection/spotlight.test.mjs",
     "test:link-card": "node --test src/components/LinkCard/model.test.mjs",
     "test:snow": "node --test src/components/Snow/model.test.mjs",
     "swizzle": "docusaurus swizzle",
