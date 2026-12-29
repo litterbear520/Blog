@@ -4,6 +4,18 @@
 // 段落之间空一行；images 是下载到 static/img/collection/ 的配图。
 export default [
   {
+    id: '2136923689232855137',
+    author: 'Thariq',
+    date: '2026-12-27',
+    url: 'https://x.com/trq212/status/2136923689232855137',
+    zh: `我最近很喜欢用这条提示词来避免 AI 味：
+
+实现过程中，遇到我提示词里没写、涉及品味和设计的决定，随时记进一份清单。最后把这份清单输出给我，每项都写上你当时还考虑过哪些其他方案。`,
+    en: `a prompt I've been liking to avoid slop:
+
+while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.`,
+  },
+  {
     id: '2135528443358097745',
     author: 'Jinjing Liang',
     date: '2026-12-23',
