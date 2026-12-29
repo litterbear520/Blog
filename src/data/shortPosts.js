@@ -4,6 +4,20 @@
 // 段落之间空一行；images 是下载到 static/img/collection/ 的配图。
 export default [
   {
+    id: '2137790667363618980',
+    author: 'Jinjing Liang',
+    date: '2026-12-29',
+    url: 'https://x.com/JinjingLiang/status/2137790667363618980',
+    zh: `我只在 persistent mode 下用 Astra。
+
+做 UI/UX 很强，明显更好。
+趁 token 还“免费”，赶紧试试 🫡`,
+    en: `I only use Astra in persistent mode.
+
+Very good at UI/UX. Noticeably better
+Try it while tokens are 'free' 🫡`,
+  },
+  {
     id: '2136923689232855137',
     author: 'Thariq',
     date: '2026-12-27',
