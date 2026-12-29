@@ -95,13 +95,41 @@
   outline: none;
 }
 
+/* 作者名和头像：每位作者只在名字旁边放一次头像，下面的行里不再重复 */
+.authorHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+}
+
 .author {
   font-family: var(--ifm-heading-font-family);
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.3;
   color: var(--th-text);
-  margin: 0 0 10px;
+  margin: 0;
+}
+
+.authorAvatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 没有头像的作者：名字的第一个字放在圆里 */
+.authorMark {
+  display: grid;
+  place-items: center;
+  background: var(--card-bg);
+  color: var(--th-text-2);
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .rows {
@@ -161,20 +189,9 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* 短帖的封面位置放作者的 X 头像：圆形，居中，不要方块底和边框 */
-.avatarThumb {
-  display: grid;
-  place-items: center;
-  background: none;
-}
-
-.avatarThumb .avatar {
-  position: static;
-  width: 76px;
-  height: 76px;
-  padding: 0;
-  border-radius: 50%;
-  object-fit: cover;
+/* 短帖没有封面：原文从封面那一列开始排，日期照旧在右边 */
+.shortRow {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .rowTitle,
@@ -483,9 +500,22 @@
 
 /* 手机：封面变小，日期挪到标题下面，字号照放大前 */
 @media (max-width: 600px) {
+  .authorHead {
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
   .author {
     font-size: 1.375rem;
-    margin-bottom: 6px;
+  }
+
+  .authorAvatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .authorMark {
+    font-size: 1rem;
   }
 
   .row {
@@ -508,9 +538,11 @@
     padding: 5px 0;
   }
 
-  .avatarThumb .avatar {
-    width: 48px;
-    height: 48px;
+  .shortRow {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'date';
   }
 
   .snippetPair {

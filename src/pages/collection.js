@@ -8,10 +8,11 @@ import SWATCHES from '../data/swatches.json';
 import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
 import SHORT_POSTS from '../data/shortPosts';
-import { avatarOf, cardLabel, groupAuthors, lineParts, paragraphs, rowText } from './_collection/model.mjs';
+import AVATARS from '../data/authorAvatars';
+import { cardLabel, groupAuthors, lineParts, paragraphs, rowText } from './_collection/model.mjs';
 import { createSpotlight } from './_collection/spotlight.mjs';
 
-const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS });
+const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS, avatars: AVATARS });
 
 const FIRST = AUTHORS[0]?.id;
 // 首屏最多 7 行（手机上），这几行的封面立即加载，其余滚到附近再加载
@@ -296,21 +297,23 @@ export default function CollectionPage() {
         <div className={styles.list}>
           {AUTHORS.map((a) => (
             <section key={a.id} id={a.id} tabIndex={-1} className={styles.section} aria-labelledby={`${a.id}-h`}>
-              <h2 id={`${a.id}-h`} className={styles.author}>{a.name}</h2>
+              <div className={styles.authorHead}>
+                {a.avatar
+                  ? <img className={styles.authorAvatar} src={withBaseUrl(a.avatar)} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                  : <span className={clsx(styles.authorAvatar, styles.authorMark)} aria-hidden="true">{a.mark}</span>}
+                <h2 id={`${a.id}-h`} className={styles.author}>{a.name}</h2>
+              </div>
               <ul className={styles.rows}>
                 {a.posts.map((p) => (
                   <li key={p.short ? p.id : p.slug} className={styles.item}>
                     {p.short ? (
                       <button
                         type="button"
-                        className={styles.row}
+                        className={clsx(styles.row, styles.shortRow)}
                         aria-haspopup="dialog"
                         aria-label={cardLabel(p)}
                         onClick={() => setOpenPost(p)}
                       >
-                        <span className={clsx(styles.thumb, styles.avatarThumb)}>
-                          <img className={styles.avatar} src={withBaseUrl(avatarOf(p))} alt="" width="76" height="76" loading="lazy" decoding="async" />
-                        </span>
                         <ShortRowText text={p.zh} />
                         <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
                       </button>

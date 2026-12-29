@@ -19,8 +19,10 @@ export function initialOf(name) {
 }
 
 // 每位作者的文章和短帖排在同一节，新的在前。
-// 作者按首字母排（中文名按拼音首字母，大小写不分），同一个字母里再按全名排
-export function groupAuthors({ posts, collection, shortPosts }) {
+// 作者按首字母排（中文名按拼音首字母，大小写不分），同一个字母里再按全名排。
+// avatar 是名字旁边的头像：avatars 里登记的优先，没登记的用这位作者短帖的 X 头像，都没有时为 null；
+// mark 是没有头像时代替头像的字：名字的第一个字，英文大写
+export function groupAuthors({ posts, collection, shortPosts, avatars = {} }) {
   const bySlug = new Map(posts.map((p) => [p.slug, p]));
   const names = [...new Set([...Object.keys(collection), ...shortPosts.map((s) => s.author)])];
   return names
@@ -28,7 +30,8 @@ export function groupAuthors({ posts, collection, shortPosts }) {
       const articles = (collection[name] ?? []).map((s) => bySlug.get(s)).filter(Boolean);
       const shorts = shortPosts.filter((s) => s.author === name).map((s) => ({ ...s, short: true }));
       const items = [...articles, ...shorts].sort((a, b) => b.date.localeCompare(a.date));
-      return { name, id: authorId(name), initial: initialOf(name), posts: items };
+      const avatar = avatars[name] ?? (shorts[0] ? avatarOf(shorts[0]) : null);
+      return { name, id: authorId(name), initial: initialOf(name), avatar, mark: [...name.trim()][0]?.toUpperCase() ?? '', posts: items };
     })
     .filter((a) => a.posts.length > 0)
     .sort((a, b) => a.initial.localeCompare(b.initial)

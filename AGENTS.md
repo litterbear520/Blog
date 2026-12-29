@@ -34,7 +34,7 @@ npm run cover -- <slug> --preview  # 渲染博客封面，用法见 tools/covers
 | `blog/<slug>/index.md(x)` | 一篇文章一个文件夹，正文图片放同目录 |
 | `docs/<分类>/` | 笔记；MCP 课程在 `docs/MCP/<课程名>/` |
 | `src/components/` | 组件，清单见其中的 `README.md` |
-| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页的分组：个人按作者，官方文章按原文所在的网站）、`shortPosts.js`（收藏页的短帖）、`linkCards.js`（正文 `LinkCard` 的网页封面卡片）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
+| `src/data/` | 组件数据：一个 variant 一个文件，在同目录 `index.js` 登记；另有 `posts.js`（全部博文的标题、日期、分类、封面，博客列表和收藏页共用）、`collection.js`（收藏页的分组：个人按作者，官方文章按原文所在的网站）、`shortPosts.js`（收藏页的短帖）、`authorAvatars.js`（收藏页作者名旁边的头像，只登记没有短帖的作者）、`linkCards.js`（正文 `LinkCard` 的网页封面卡片）、`skills.js`（SkillHub）、`reposts.js`（译文和转载名单）、`swatches.json`（封面底色）、`mcp*Quiz.js`（题库） |
 | `src/theme/` | swizzle 覆盖，见下文“主题覆盖” |
 | `src/css/custom.css` | 全局样式和主题令牌 |
 | `src/pages/` | `index.js` 首页、`bloglist.js` 博客列表（`/bloglist`）、`collection.js` 收藏（`/collection`）、`skills.js` SkillHub（`/skills`） |
@@ -88,7 +88,9 @@ sidebar_position: 1
 
 `swatch` 是卡片纯色底（名称见 `src/data/swatches.json`），`cover` 是透明 SVG 封面。译文和转载的文章另在 `src/data/reposts.js` 登记 slug 和标签（外文翻成中文写 `'译文'`，搬运中文文章或把视频整理成文写 `'转载'`，自己写的不登记）。别人写的文章（译文和转载）还要在 `src/data/collection.js` 登记到作者名下。作者名照原文链接里作者自己显示的名字写：X 上的用显示名（例如“夙愿学长”，账号 suyuan1711 只出现在链接里），公众号、抖音用账号名，个人网站用文章的署名。Anthropic 和 Claude 官方网站上的文章不论署名是谁，都登记到原文所在网站的组（现有 claude.dev、Claude Articles、Anthropic Research），让人一眼看出来源；组名照原文链接点开后的最终地址定，不看官网把文章列在哪个栏目页。官方文章常换位置：claude.com/blog 已并进 Claude Articles，anthropic.com/engineering 的文章已改到 anthropic.com/research 下（官网的 Engineering 页仍列着它们，组名照地址写 Anthropic Research）。登记了的文章只列在收藏页（`/collection`），博客列表只留自己写的。标签显示在文章页标题下“日期 · 阅读时长”的末尾。正文里不加转载说明，原文链接只写在文末。
 
-**收藏短帖**：用户发来推文这类一段话的内容时，不建文章文件夹，登记进 `src/data/shortPosts.js`（字段见文件开头），收藏页把它画成作者那一节里的一行：左边是作者的 X 头像，右边是原文（开场白加粗一行、后面的正文一行，规则在 `src/pages/_collection/model.mjs` 的 `rowText`），点开在弹窗里读全文。正文和配图从 `https://api.fxtwitter.com/2/status/<id>` 取，不用登录：`raw_text.facets` 里 X 误认成网址的文字（如“2.中国护照”被拆成 `http://2.xn--fiqs8s`）照 `display` 还原；英文帖译成中文写进 `zh`，原文写进 `en`；配图下载到 `static/img/collection/<id>-<序号>.jpg`；新作者的头像从同一个接口的 `author.avatar_url` 取，把网址里的 `_normal` 换成 `_200x200`，存成 `static/img/collection/avatars/<帖子网址里的账号>.jpg`（`test:collection` 检查每条短帖都有头像）；作者名照上面的规则写。
+**收藏短帖**：用户发来推文这类一段话的内容时，不建文章文件夹，登记进 `src/data/shortPosts.js`（字段见文件开头），收藏页把它画成作者那一节里的一行原文，不放图片（开场白加粗一行、后面的正文一行，规则在 `src/pages/_collection/model.mjs` 的 `rowText`），点开在弹窗里读全文。正文和配图从 `https://api.fxtwitter.com/2/status/<id>` 取，不用登录：`raw_text.facets` 里 X 误认成网址的文字（如“2.中国护照”被拆成 `http://2.xn--fiqs8s`）照 `display` 还原；英文帖译成中文写进 `zh`，原文写进 `en`；配图下载到 `static/img/collection/<id>-<序号>.jpg`；新作者的头像从同一个接口的 `author.avatar_url` 取，把网址里的 `_normal` 换成 `_200x200`，存成 `static/img/collection/avatars/<帖子网址里的账号>.jpg`（`test:collection` 检查每条短帖都有头像）；作者名照上面的规则写。
+
+**收藏页作者头像**：每位作者的头像只放一次，在作者名旁边。有短帖的作者用短帖的 X 头像，不用登记；只有文章的新作者，头像存成 `static/img/collection/avatars/` 下 200×200 的 JPG，在 `src/data/authorAvatars.js` 登记：X 上的作者照上面短帖头像的取法（fxtwitter 查不到的账号，如 ErwinWu000，改用 `https://unavatar.io/x/<账号>`），个人网站的作者用 GitHub 头像，官方网站的组用网站图标，放在 `#f0eee6` 底的方图中间。都找不到时不登记，页面在圆里显示名字的第一个字。
 
 **列表封面**全部由 `tools/covers/` 流水线生成（剪纸 + 毛笔线的透明 SVG），全站风格才统一。新文章用 `/blog-cover <slug>`，手动流程见 `tools/covers/README.md`。
 

@@ -65,10 +65,37 @@ test('短帖行：只去掉后面跟空格的 - 和 •，负号留着', () => {
   assert.deepEqual(rowText('温度：\n\n-5°C\n• 晴'), { lead: '温度：', body: '-5°C 晴' });
 });
 
-test('每条短帖的作者都有头像文件', async () => {
-  const { default: shortPosts } = await importDataModule(fileURLToPath(new URL('../../data/shortPosts.js', import.meta.url)));
-  const missing = shortPosts.map(avatarOf).filter((src) => !existsSync(fileURLToPath(new URL(`../../../static${src}`, import.meta.url))));
+test('作者头像：登记的优先，没登记的用短帖的 X 头像，都没有时为空，用名字的第一个字代替', () => {
+  const authors = groupAuthors({
+    posts,
+    collection: { 甲: ['old'], 乙: ['new'], 'boris cherny': ['solo'] },
+    shortPosts: [short('1', '甲', '2026-12-14'), short('2', '丙', '2026-12-15')],
+    avatars: { 甲: '/img/a.jpg' },
+  });
+  assert.deepEqual(authors.map((a) => [a.name, a.avatar, a.mark]), [
+    ['丙', '/img/collection/avatars/u.jpg', '丙'],
+    ['boris cherny', null, 'B'],
+    ['甲', '/img/a.jpg', '甲'],
+    ['乙', null, '乙'],
+  ]);
+});
+
+test('每条短帖的作者和登记的作者头像都有文件', async () => {
+  const data = (name) => importDataModule(fileURLToPath(new URL(`../../data/${name}`, import.meta.url))).then((m) => m.default);
+  const [shortPosts, avatars] = await Promise.all([data('shortPosts.js'), data('authorAvatars.js')]);
+  const missing = [...shortPosts.map(avatarOf), ...Object.values(avatars)]
+    .filter((src) => !existsSync(fileURLToPath(new URL(`../../../static${src}`, import.meta.url))));
   assert.deepEqual(missing, []);
+});
+
+test('登记头像的作者都在收藏页上，而且没有短帖', async () => {
+  const data = (name) => importDataModule(fileURLToPath(new URL(`../../data/${name}`, import.meta.url))).then((m) => m.default);
+  const [collection, shortPosts, avatars] = await Promise.all([data('collection.js'), data('shortPosts.js'), data('authorAvatars.js')]);
+  const names = new Set([...Object.keys(collection), ...shortPosts.map((s) => s.author)]);
+  assert.deepEqual(Object.keys(avatars).filter((n) => !names.has(n)), []);
+  // 有短帖的作者用短帖的 X 头像：只有文章的作者后来发了短帖，就把他从 authorAvatars.js 删掉
+  const withShorts = new Set(shortPosts.map((s) => s.author));
+  assert.deepEqual(Object.keys(avatars).filter((n) => withShorts.has(n)), []);
 });
 
 test('空一行分段，段内换行照留', () => {
