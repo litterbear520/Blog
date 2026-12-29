@@ -1,4 +1,6 @@
 export default {
+  'how-i-prompt-claude': '译文',
+  'how-fable-changed-my-work': '译文',
   'how-i-use-claude-code': '译文',
   'opus-5-6-guide': '译文',
   'rethinking-claude-code-best-practices': '译文',

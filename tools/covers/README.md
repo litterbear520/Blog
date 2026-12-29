@@ -108,6 +108,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 | tame-claude | olive | cover-tame-claude.svg | recipes/tame-claude.js |
 | ambitious-with-ai | coral | cover-ambitious-with-ai.svg，头图 hero-ambitious-with-ai.jpg（戈雅《飞行之法》，公有领域） | recipes/ambitious-with-ai.js |
 | claude-code-mods-guide | clay | cover-claude-code-mods-guide.svg | recipes/claude-code-mods-guide.js |
+| how-i-prompt-claude | fig | cover-how-i-prompt-claude.svg | recipes/how-i-prompt-claude.js |
 | opus-5-5-guide | heather | cover-opus-5-5-guide.svg | recipes/opus-5-5-guide.js |
 | building-effective-agents | olive | cover-building-effective-agents.svg | recipes/building-effective-agents.js |
 | writing-tools-for-agents | cactus | cover-writing-tools-for-agents.svg | recipes/writing-tools-for-agents.js |
@@ -115,6 +116,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 | voice-agent-memory | plum | cover-voice-agent-memory.svg | recipes/voice-agent-memory.js |
 | html-effectiveness | oat | cover-html-effectiveness.svg，头图 hero-html-effectiveness.jpg | recipes/html-effectiveness.js |
 | fable-guide | mineral | cover-fable-guide.svg，头图 hero-field-guide-fable.jpg | recipes/fable-guide.js |
+| how-fable-changed-my-work | plum | cover-how-fable-changed-my-work.svg | recipes/how-fable-changed-my-work.js |
 | subscribe-claude | peach | cover-subscribe-claude.svg，头图 hero-subscribe-claude.png（legacy/hero-subscribe-ticket.html） | recipes/subscribe-claude.js |
 | ai-and-depth | sky | cover-ai-and-depth.svg | recipes/ai-and-depth.js |
 | tianchi-top2 | cactus | cover-tianchi-top2.svg | recipes/tianchi-top2.js |

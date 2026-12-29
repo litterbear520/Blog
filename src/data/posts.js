@@ -234,6 +234,14 @@ export default [
     cover: '/img/blog/cover-claude-code-mods-guide.svg',
   },
   {
+    title: '我是怎么给 Claude 写提示词的',
+    date: '2026-10-07',
+    slug: 'how-i-prompt-claude',
+    category: 'AI',
+    swatch: 'fig',
+    cover: '/img/blog/cover-how-i-prompt-claude.svg',
+  },
+  {
     title: '在 Claude 和 Claude Code 中用好 Opus 5.5',
     date: '2026-09-24',
     slug: 'opus-5-5-guide',
@@ -288,6 +296,14 @@ export default [
     category: 'AI',
     swatch: 'mineral',
     cover: '/img/blog/cover-fable-guide.svg',
+  },
+  {
+    title: 'Fable 5 之后，我的工作方式变了',
+    date: '2026-06-10',
+    slug: 'how-fable-changed-my-work',
+    category: 'AI',
+    swatch: 'plum',
+    cover: '/img/blog/cover-how-fable-changed-my-work.svg',
   },
   {
     title: '如何自己订阅Claude',

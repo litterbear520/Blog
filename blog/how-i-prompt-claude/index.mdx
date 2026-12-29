@@ -1,0 +1,233 @@
+---
+slug: how-i-prompt-claude
+title: 我是怎么给 Claude 写提示词的
+date: 2026-10-07
+description: Claude Code 的作者 Boris Cherny 分享他给 Claude 写提示词的方法：讲清做什么、花多大力气、怎么验证，并附上他做交互式网站和用 Lean 形式化验证 SDK 时发给 Claude 的原话。
+toc_max_heading_level: 2
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+有人惊讶我居然是这样给 Claude 写提示词的，这倒让我挺惊讶。
+
+{/* truncate */}
+
+跟 Claude 说话，就像跟同事说话一样。写提示词没什么秘诀。大多数任务都不需要搭一堆框架，也不用把每一步都规定死——给 Claude 一个目标，它自己会想办法。
+
+在 Sonnet 3.5 那会儿，提示词怎么写影响很大。现在更重要的是跟模型讲清楚三件事：
+
+1. 你想让它做什么。
+2. 你希望它花多大力气。
+3. 它该怎么确认自己做对了。
+
+## 制作 Home Depot 交互式网站
+
+我让 Opus 5.5 给播客 Acquired 最新一期关于 Home Depot 的节目做了一个交互式配套网站，做出来的效果挺不错！
+
+里面的水彩插画也全都是 Claude 画的：
+
+<LinkCard href="https://claude.ai/artifact/RdE6uE7WozcP2MLfx3BDky" />
+
+播客原节目：[Acquired 的 Home Depot 这一期](https://www.acquired.fm/episodes/home-depot)。
+
+提示词：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+The latest acquired Home Depot episode is really amazing. I want you to make an artifact that narrates the entire episode. Make it beautiful and interactive and focus on communicating the nugggets of business wisdom throughout the episode. Make it really good, use lots of tokens and iterate till you’re proud of it. Maybe add watercolor illustrations and historical photos throughout, aim for New Yorker or nytimes data viz vibes but better. I think you can use OpenCV for water color images
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+最新一期 Acquired 的 Home Depot 节目非常精彩。我想让你做一个把整期节目讲下来的 artifact，要好看、可交互，重点把节目里那些商业智慧的干货讲出来。一定要做好，token 尽管多用，反复迭代，直到你自己觉得拿得出手为止。可以在各处配上水彩插画和历史照片。目标是《纽约客》或《纽约时报》数据可视化那种感觉，但要更好。水彩图我觉得可以用 OpenCV 来做。
+```
+
+</TabItem>
+</Tabs>
+
+## 另一个例子：Slack 里的真实提示词
+
+我用 Opus 5.5 搭配 <Term tip="定理证明语言：一种用来编写和检查数学证明的编程语言，可以用来严格验证代码逻辑">Lean</Term>，对 Claude Agent SDK 做了<Term tip="formal verification：用数学方法严格证明代码满足某些性质，而不是只靠写测试抽查">形式化验证</Term>。只用了几条简短的提示词，就产出了 16 个 PR，修掉了各种 bug 和竞态条件。
+
+<Term tip="形式化规约语言：用来给并发系统和状态机建模的工具，擅长提前发现时序和状态方面的漏洞">TLA+</Term> 也很管用。我有时会把 Lean 和 TLA+ 结合起来用，排查数据流、并发和状态管理方面的问题。
+
+这两种语言我都不算熟，但 Claude 两样都很拿手。这种方法特别适合用来给代码做形式化建模，能找出人多半发现不了的 bug。
+
+形式化验证会是编程（或者至少是找 bug）的未来吗？
+
+下面这些提示词摘自原帖附带的录屏，是我在 Slack 里发给 Claude 的原话。
+
+### 1. 改进 CLI 消息与命令队列的交互
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Make it so when you send a message in CLI the message stays gray until the model receives it and then it turns black and update the behavior for queued commands so that when a command is queued, it shows up in gray, but render as normal text and then once it's processed, it becomes black and the idea is to make it feel a little bit more real time. and also add a little grey text that you can press command Enter to send immediately. look at what we do for chatwork on desktop and mimic that although you might have to pick a different key combination since I don't know if command enter works in a terminal pick something obvious and natural for this.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+改一下 CLI：发出去的消息先显示成灰色，等模型收到后再变成黑色。
+
+排队的命令也照这个改：排队中的命令用灰色显示，但按普通文本渲染，处理完再变黑。目的是让它感觉更实时一点。
+
+再加一行灰色小字，提示可以按 Command + Enter 立即发送。看看我们桌面端 chatwork 是怎么做的，照着做；不过终端里 Command + Enter 不一定能用，你可能得换个组合键，挑一个直观、顺手的。
+```
+
+</TabItem>
+</Tabs>
+
+### 2. 复现并修复异常退出登录问题
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+we have been getting lots of reports like this across cli and desktop https://anthropic.slack.com/archives/C07VBSHV7EV/p1789759211709039
+
+can you fuzz the cli + desktop apps to trigger de-auths? i think there's a bunch of bugs that can cause this even when the user should still be authenticated. fix any cases you can reliably repro
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+CLI 和桌面端最近收到了很多这样的反馈：https://anthropic.slack.com/archives/C07VBSHV7EV/p1789759211709039
+
+你能不能对 CLI 和桌面端做模糊测试，想办法触发登录失效？我觉得有不少 bug 会在用户本该保持登录的时候把人踢下线。能稳定复现的都修掉。
+```
+
+</TabItem>
+</Tabs>
+
+### 3. 使用 Lean 验证状态机
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Use lean to verify the sdk and Claude.ts state machine
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+用 Lean 验证 SDK 和 Claude.ts 的状态机。
+```
+
+</TabItem>
+</Tabs>
+
+### 4. 发布所有 PR
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+publush all prs
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+把所有 PR 都发出去。
+```
+
+</TabItem>
+</Tabs>
+
+### 5. 沿用同一份证明简化代码并开启自动合并
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+take that same proof and simplify the code
+and mark all prs merge when ready
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+用同一份证明，把代码简化一下
+并把所有 PR 都设置成条件满足后自动合并。
+```
+
+</TabItem>
+</Tabs>
+
+### 6. 发布 PR 并开启自动合并
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+publish and mark merge when ready
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+发出去，并设置成条件满足后自动合并。
+```
+
+</TabItem>
+</Tabs>
+
+### 7. 汇总工作成果
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+how many prs was that total? how many bugs caught, lines added/removed (excluding tests), and tests added/removed?
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+总共多少个 PR？发现了多少个 bug？新增、删除了多少行代码（不算测试）？新增、删除了多少个测试？
+```
+
+</TabItem>
+</Tabs>
+
+### 8. 将结果制作成信息图
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+render it as a small infographic
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+把它做成一张小信息图。
+```
+
+</TabItem>
+</Tabs>
+
+![Opus 做的信息图：用 Lean 4 验证 SDK 和 claude.ts 状态机，共 16 个 PR、修复 24 个 bug，非测试代码净增 218 行，新增 94 个测试用例、删除 9 个，6 个 Lean 模型、1,529 条定理](./infographic.jpg)
+
+<FigCaption>Opus 做了一张信息图。</FigCaption>
+
+---
+
+*参考文章：[Boris Cherny 关于写提示词的 X 帖子](https://x.com/bcherny/status/2107565388250874193)、[Home Depot 交互式网站帖子](https://x.com/bcherny/status/2107516876876362200)、[Lean 形式化验证帖子](https://x.com/bcherny/status/2102543349102338309)*

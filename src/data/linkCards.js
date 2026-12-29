@@ -16,6 +16,13 @@ export default {
     width: 616,
     height: 323,
   },
+  'https://claude.ai/artifact/RdE6uE7WozcP2MLfx3BDky': {
+    title: 'Home Depot, Illustrated',
+    site: 'claude.ai',
+    image: '/img/link-cards/home-depot-illustrated.jpg',
+    width: 800,
+    height: 419,
+  },
   'https://claude.dev/blog/solving-code-review-at-anthropic/': {
     title: 'How the Claude Code team does code review',
     site: 'claude.dev',

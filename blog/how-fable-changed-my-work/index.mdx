@@ -1,0 +1,155 @@
+---
+slug: how-fable-changed-my-work
+title: Fable 5 之后，我的工作方式变了
+date: 2026-06-10
+description: Anthropic Claude Code 团队的 Thariq 分享 Claude Fable 5 带来的工作变化：从确认 Claude 有没有把事做对，转向确认它有没有在做对的事，包括把 Claude 当作思考伙伴、用 /goal 和 workflows 给出目标与验证方法，以及更有雄心地尝试新任务。
+toc_max_heading_level: 2
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+我是 Anthropic Claude Code 团队的 Thariq。Claude Fable 5 是我们在 Claude Code 里推出的最新模型，能力非常出色，促使我们重新思考该怎样和 Claude 协作、怎样给它写提示词。
+
+{/* truncate */}
+
+以前，我们要确认 Claude 有没有把事做对：比如把任务拆成小块交给它、复查它的输出、留意它有没有提前停下来。用了 Claude Fable 5 之后，我越来越多地在确认另一件事：Claude 有没有在做正确的事。
+
+| | 以前 | 有了 Fable 5 |
+| ---- | ---- | ---- |
+| 要问的问题 | “Claude 有没有把事做对？” | “Claude 有没有在做正确的事？” |
+| 做法 | 把任务拆成小块、人工验证 | <Term tip="规格说明：写明要做什么、怎么实现的文档">spec</Term>、目标、验证工具 |
+
+Fable 一次可以连续运行好几个小时，还能自己测试产出。说实话，我常常觉得它写出的代码比我还好。我的工作因此越来越偏向定方向和做好前期准备，而不是在旁边监督。
+
+用上 Fable 之后，我的工作方式主要有三个变化：
+
+1. 把 Claude 当作思考伙伴，给它所需的上下文。
+2. 给 Claude 目标和验证方法。
+3. 更有雄心，让 Claude 去尝试我以前没试过的事。
+
+## 1. 把 Claude 当作思考伙伴
+
+用 Fable 工作时，一个容易出问题的地方在于：我可能并不清楚自己到底想要什么，或者不知道能做到什么程度。如果在理清思路的早期就让 Claude 参与进来一起思考，就能在动手实现之前发现这些问题。
+
+比如，我会先写一份简短的 spec，让 Claude 在写最终 spec 文件之前，先就实现细节采访我：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Interview me about the implementation before writing the final spec file.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+在写最终的 spec 文件之前，先就实现细节采访我。
+```
+
+</TabItem>
+</Tabs>
+
+这样做能让我更笃定，自己确实清楚想要什么。
+
+或者，我会把一个想法交给 Claude，让它构思几个可以推进的方向，并用 HTML 做出几个原型给我看：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Think of a few directions you could take this, and make some mockups in HTML for me to review.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+构思几个可以推进的方向，并用 HTML 做出几个原型给我看。
+```
+
+</TabItem>
+</Tabs>
+
+准备动手实现时，我会尽量给 Claude 上下文，而不只是提限制条件，这样它才能真正帮我达成目标。
+
+不要说：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Keep it simple, don't over-engineer this.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+保持简单，别过度设计。
+```
+
+</TabItem>
+</Tabs>
+
+而是说：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+This feature is an experiment. There's a real chance we delete it in a month. Don't build anything that would be painful to throw away.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+这个功能是一次实验。一个月后很有可能会删掉。不要做出以后扔掉会很费劲的东西。
+```
+
+</TabItem>
+</Tabs>
+
+把这些上下文告诉 Claude，它就能帮你发现一些你自己都没想到的地方。
+
+## 2. 给 Claude 目标和验证方法
+
+想清楚自己要什么之后，尤其是面对有挑战性的大问题时，可以试试 Claude Code 里的两个新功能，用来给 Claude 设定目标和验证工作：
+
+- `/goal`：帮助 Claude 持续工作，直到任务完成。
+- workflows：帮助 Claude 并行执行并验证自己的工作。
+
+有了 spec 之后，我可能会这样告诉 Claude：
+
+<Tabs groupId="prompt-lang">
+<TabItem value="en" label="English">
+
+```text
+Set a goal to implement the spec fully, then use a workflow to verify each part of the plan, and prepare a report on what was implemented and if anything differed.
+```
+
+</TabItem>
+<TabItem value="zh" label="中文">
+
+```text
+设定一个目标，把这份 spec 完整实现，再用 workflow 验证计划里的每一个部分，最后准备一份报告，说明实现了哪些内容，以及有没有和计划不一致的地方。
+```
+
+</TabItem>
+</Tabs>
+
+这样既能让 Claude 充分发挥能力，做到富有创造力又考虑周全，又能确保它做出来的正是你想要的。
+
+## 3. 更有雄心
+
+Fable 确实非常出色，它促使我在工作中跳出固有思路。比如，这次分享的原视频就是我用 Fable 剪辑的。
+
+如果有什么事你以前觉得 LLM 做不到，不妨给 Fable 一次机会。我们真的认为，Fable 把“能做到什么”的上限又拉高了一截。
+
+欢迎在 Claude Code 里亲自试试 Claude Fable 5，也欢迎告诉我们你的使用感受。
+
+---
+
+*参考视频：[Claude Fable 5 changed how we work on the Claude Code team day to day](https://x.com/ClaudeDevs/status/2064399512664526853)（X · ClaudeDevs）*

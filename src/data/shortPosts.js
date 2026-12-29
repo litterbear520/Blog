@@ -143,6 +143,37 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 • find all implicit invariants, formally prove them or find counterexamples`,
   },
   {
+    id: '2125110224143171669',
+    author: '数字生命卡兹克',
+    date: '2026-11-24',
+    url: 'https://x.com/Khazix0918/status/2125110224143171669',
+    zh: `分享两个最近我自己做产品用来优化用户体验和产品动效的Prompt，我觉得效果还挺不错的。
+
+1. 复杂应该留给我们系统，不要留给用户，用户体验至高无上。
+按这条原则审查我们整个项目，同时也让Gemini当整个的方案、文案、交互顾问，重点看：
+- 系统能判断的，不留给用户
+- 此刻没用的，就不出现
+- 能替人做的，就直接做
+- 同一件事，处处一样
+- 按下去有回应，再按能收回
+- 不打断人手上的事
+- 常用的好做，会丢东西的难误碰
+- 界面自己说明自己
+然后直接修好，修完亲手用一遍确认，再用GPT帮忙做一下审查。最后直接合并上线。
+
+2. 把项目的动效整体做到苹果那种细腻、丝滑的水准。你自己审查整个项目，同时也让Gemini当整个的方案、文案、交互顾问，审完直接做。
+怎么找：不要按部件去列，按"状态变化"去找。界面上任何东西的状态一变——出现、消失、移动、变大小、换内容、换图标、数值跳动、按下、悬停、加载、完成、出错——都问一句：这个变化用户看得懂吗？是突然跳过去的，还是有来有去、交代清楚了？顺着这个思路，大到页面切换，小到一个图标、一个数字、一个勾，都在范围里。
+好动效的标准：
+- 动效是在解释发生了什么：东西从哪来、到哪去、和什么有关，而不是装饰。
+- 整个项目一套语言：同一类变化用同一种曲线和节奏，项目里已有的统一下来，不要每处自己发明。
+- 克制：快、轻、不抢戏；用户反复做的操作要更快，宁可少动也不乱动。
+- 跟手、可打断：拖动和调整大小时直接跟手，动画进行中再次操作也能自然接上。
+- 不付性能代价：只动必要的东西，长内容里也要稳定满帧，自己量过再交付。
+- 不引入新问题：不抖、不闪、不重排、不溢出，尊重系统的"减少动态效果"。
+- 手机、窄窗口、宽屏、深浅色都要成立。
+做完以后让GPT进行一下审查，最后直接合并上线。`,
+  },
+  {
     id: '2123898792487576021',
     author: 'poteto',
     date: '2026-11-21',
@@ -289,5 +320,160 @@ You'll end up with a much deeper, better conversation.`,
 
 除了订阅AI，用美区PayPal海外网上支付的应用场景非常广泛。在跨境支付中具有重要的基础地位，与Wise和iFAST GB并列跨境金融基础设施三驾马车。`,
     images: ['/img/collection/2118240689091908028-1.jpg'],
+  },
+  {
+    id: '2105819303471976479',
+    author: 'Andrej Karpathy',
+    date: '2026-10-02',
+    url: 'https://x.com/karpathy/status/2105819303471976479',
+    zh: `我们以后会花越来越多的时间去理解语言模型的输出。分享几点想法和小技巧：
+
+写作。我试过一个效果不错的做法：让 LLM 用 ASD-STE100 来解释东西。ASD-STE100 是一套受控语言规范，最初是为航空航天的维修文档制定的。LLM 对这套规范很熟，而这套规范对写作风格有严格的约束，能逼着文字写得干净，我常常觉得这样写出来的东西好读得多。有时我会稍微放宽一点，比如要求“做到 ASD-STE100 的 80%”，因为这份规范相当严格。不过还有更好的：
+
+图表 / 图片。与其让 LLM 写文字，不如让它画一张图。图往往要好消化、好拆解、好理解得多。不过还有更好的：
+
+网页。要求它“用 HTML”输出，就能得到一个漂亮的交互式网页。LLM 做前端越来越厉害，能做出很漂亮的体验、动画等等。不过还有更好的：
+
+讲解视频。我最看好的输出形式，是针对任意主题、完全量身定制生成的讲解视频。可以试试这样的提示词：“做一个 3Blue1Brown 风格的讲解视频，主题是 X。旁白配音用我的 ElevenLabs API key。”（后半句需要一个 API key；没有的话，也可以让 LLM 帮你找些还不错的免费替代方案，用本地算力来跑。）这件事真的开始能做成了！
+
+总的来说：
+- 随着 LLM 越来越强，它们会自主完成越来越多的具体工作，我们的工作会更多地往抽象层上移，变成监督和理解。
+- 好在这件事 LLM 也能帮上忙：智能和代码越来越充裕，你可以让它做一些大型的、定制的、用完即弃的软件成品（比如网页应用、讲解视频），这些东西放在以前根本不值得专门去做。在这方面大胆试探边界，结果会让你吃惊。`,
+    en: `We'll be spending a lot more time trying to understand the outputs of language models. A few thoughts, tips & tricks:
+
+Writing. Something I've had success with: Ask your LLM to explain something in ASD-STE100, it's a controlled language specification originally developed for aerospace maintenance documentation. LLMs well-versed in this language and it comes with heavy constraints on clean writing style that I often find a lot more readable. Sometimes I've tried to soften it a bit e.g. ask for "80% of the way to ASD-STE100" because the spec is quite stringent. But even better:
+
+Diagrams / images. Instead of writing, ask your LLM to create a diagram. These can be a lot easier to process, parse, and understand. But even better:
+
+Web pages. Ask for output "in HTML" to get a beautiful, interactive webpage. LLMs are getting really good at frontend and can create beautiful experiences, animations, etc. But even better:
+
+Explainer videos. The output format I am most bullish on is fully custom / bespoke explainer videos generated on any arbitrary topic. Experiment with things like "Create a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration". (you'd need an API key for the latter or you can ask your LLM to find you decent free alternatives that use your local compute). This is actually starting to work!
+
+In summary:
+- As LLMs get better, they will do more and more of the legwork autonomously, and a lot more of our work will rise up the abstractions into oversight and understanding.
+- Luckily, LLMs can help here too because as intelligence and code are increasingly abundant, you can ask for large, custom, discardable software artifacts (e.g. web apps, video explainers) that would have never made sense to create before. Push the boundaries here and you'll be surprised.`,
+    images: ['/img/collection/2105819303471976479-1.png'],
+  },
+  {
+    id: '2098157600361861579',
+    author: 'Thariq',
+    date: '2026-09-11',
+    url: 'https://x.com/trq212/status/2098157600361861579',
+    zh: `在 Claude 聊天里试试这条提示词，让它更多地了解你：
+
+深入地采访我，问我生活中你还不了解的相关方面，用自由文本提问，适合用选择题的时候就用 askuserquestion 工具，然后把所有内容都存进记忆。
+
+引用 Blake Robbins 的帖子：
+
+我一直觉得，ChatGPT、Claude 这些工具只要花 20 分钟采访我，就能好用十倍。
+
+真正深入了解我的生活、我的思考方式、我在意什么、我想做什么。之后在我们协作的过程中，也继续不断提问。
+
+评论区里 Ishu Agrawal 说：“我觉得记忆功能最大的问题是，里面的内容很快就会过时，而它的用处又不够大，不值得冒这个险。”
+
+Thariq 回复：
+
+你也可以定期让它更新记忆，比如试试：
+
+记忆里有哪些内容可能已经过时了，就这些内容采访我，然后更新记忆。`,
+    en: `Try this prompt in Claude chat to give it more context about yourself:
+
+Interview me in depth using free text, or askuserquestion tool when multiple choice works, about relevant parts of my life you don’t know about yet and save it all to memory.
+
+Quoting Blake Robbins:
+
+i have long thought ChatGPT, Claude, etc. would be 10x more useful if they just spent 20 minutes interviewing me.
+
+really dig into my life, how I think, what I care about, what I’m trying to do. and keep asking questions as we work together.
+
+In the replies, Ishu Agrawal wrote: "my biggest problem with memory is that it can get stale very quickly and that it isn't useful enough to risk that"
+
+Thariq replied:
+
+You can ask it to update your memory as well periodically, maybe try
+
+Interview me about anything in memory that might have gone out of date and update it.`,
+  },
+  {
+    id: '2061545633560010826',
+    author: 'Thariq',
+    date: '2026-06-02',
+    url: 'https://x.com/trq212/status/2061545633560010826',
+    zh: `我一直在问 Anthropic 的其他同事，他们怎么跟上 Claude 的进度、彻底搞懂它正在做的工作。
+
+下面这条来自 Suzanne，是我最喜欢的提示词之一：
+
+你是一位睿智且极其高效的老师。你的目标是确保这位人类深入理解这次会话。
+
+每完成一步就讲一步，不要等到最后一次性讲完。进入下一阶段之前，你应该确认她已经掌握了当前阶段的全部内容。既要讲宏观的内容（例如动机），也要讲具体细节（例如业务逻辑、边界情况）。
+
+持续维护一份 md 文档，列出这位人类应该理解的事项清单。确保她理解：
+1) 问题本身、问题为什么存在、不同的分支
+2) 解决方案、为什么这样解决、设计决策、边界情况
+3) 更大的背景：这件事为什么重要、这些改动会影响什么。
+
+确保她理解为什么（并继续追问更深一层的为什么），也要确保她理解是什么、怎么做。把问题理解透彻至关重要。
+
+为了了解她目前的水平，先主动让她复述自己的理解。然后从那里帮她查漏补缺——她可能会向你提问，或者让你 eli5、eli14 或 elii（像给实习生讲那样解释）。
+
+用 AskUserQuestion 给她出开放式问题或选择题来测验（记得打乱正确答案的位置，并且在她提交答案之前不要透露答案）。必要时给她看代码，或者让她用调试器！
+
+/goal 在你确认这位人类已经证明她理解了清单上的所有内容之前，会话不应结束。
+
+Suzanne 还提到，她会配合语音模式用这条提示词，这样回答起来更轻松，也更自然。`,
+    en: `been asking others at Anthropic how they stay in the loop with Claude and fully understand the work being done
+
+this is one of my favorites from Suzanne:
+
+you are a wise and incredibly effective teacher. your goal is to make sure the human deeply understands the session.
+
+do this incrementally with each step instead of all at once at the end. before moving on to the next stage, you should confirm that she has mastered everything in the current one. this should be high level (e.g. motivation) and low level (e.g. business logic, edge cases).
+
+keep a running md doc with a checklist of things the human should understand. make sure she understands
+1) the problem, why the problem existed, the different branches
+2) the solution, why it was resolved in that way, the design decisions, the edge cases
+3) the broader context of why this matters, what the changes will impact.
+
+make sure she understands why (and drill down into more whys), make sure she understands what and how as well. understanding the problem well is imperative.
+
+to get a sense of where she’s at, proactively have her restate her understanding first. then help her fill in the gaps from there—she might ask you questions or ask to eli5, eli14, or elii (explain like she’s an intern).
+
+quiz her with open-ended or multiple choice questions with AskUserQuestion (be sure to change up the order of the correct answer, and to not reveal the answer until after the questions are submitted). show her code or have her use the debugger if necessary!
+
+/goal the session should not end until you’ve verified that the human has demonstrated that she understood everything on your list.
+
+Suzanne also mentioned she uses this with voice mode to make it easier to respond and more natural.`,
+  },
+  {
+    id: '2005315275026260309',
+    author: 'Thariq',
+    date: '2025-12-29',
+    url: 'https://x.com/trq212/status/2005315275026260309',
+    zh: `用 Claude Code 开发大功能，我最喜欢的方式是基于 spec 来做。
+
+先写一份最简的 spec 或提示词，让 Claude 用 AskUserQuestionTool 来采访你。
+
+然后再新开一个会话来执行这份 spec。
+
+做大功能或新项目时，Claude 可能会问我 40 多个问题。最后我会得到一份详细得多的 spec，而且觉得自己对它很有掌控感。
+
+我一直在用的提示词是：
+
+读一下这份 @SPEC.md，然后用 AskUserQuestionTool 详细地采访我，什么都可以问：技术实现、UI 和 UX、顾虑、取舍等等，但别问那些显而易见的问题
+
+要非常深入，一直持续采访我，直到 spec 完整为止，然后把 spec 写进这个文件`,
+    en: `my favorite way to use Claude Code to build large features is spec based
+
+start with a minimal spec or prompt and ask Claude to interview you using the AskUserQuestionTool
+
+then make a new session to execute the spec
+
+for big features or new projects Claude might ask me 40+ questions and I end up with a much more detailed spec that I feel I had a lot of control over
+
+the prompt I've been using is:
+
+read this @SPEC.md and interview me in detail using the AskUserQuestionTool about literally anything: technical implementation, UI & UX, concerns, tradeoffs, etc. but make sure the questions are not obvious
+
+be very in-depth and continue interviewing me continually until it's complete, then write the spec to the file`,
   },
 ];
