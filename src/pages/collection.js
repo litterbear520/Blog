@@ -9,7 +9,7 @@ import POSTS from '../data/posts';
 import COLLECTION from '../data/collection';
 import SHORT_POSTS from '../data/shortPosts';
 import AVATARS from '../data/authorAvatars';
-import { cardLabel, groupAuthors, lineParts, paragraphs, rowText } from './_collection/model.mjs';
+import { avatarOf, cardLabel, groupAuthors, lineParts, paragraphs, replyAvatar, rowText } from './_collection/model.mjs';
 import { createSpotlight } from './_collection/spotlight.mjs';
 
 const AUTHORS = groupAuthors({ posts: POSTS, collection: COLLECTION, shortPosts: SHORT_POSTS, avatars: AVATARS });
@@ -86,6 +86,77 @@ function Paragraphs({ text }) {
   ));
 }
 
+// 帖子下面作者回复别人的对话：一段一张卡片，提问在上、作者的回答在下。
+// 先叠着放，第一张整张露出来，后面几张压在下面只露出边；点一下摊开，摊开后可以收起
+function Replies({ post, orig }) {
+  const { withBaseUrl } = useBaseUrlUtils();
+  const [spread, setSpread] = useState(false);
+  const toggled = useRef(false);
+  const peekRef = useRef(null);
+  const foldRef = useRef(null);
+  const replies = post.replies;
+  const stacked = !spread && replies.length > 1;
+  const text = (o) => (orig && o.en ? o.en : o.zh);
+  const lang = orig && post.en ? 'en' : undefined;
+  const cardsId = `replies-${post.id}`;
+
+  // 摊开或收起以后，焦点落到换上来的那个按钮上，用键盘的读者不丢位置
+  useEffect(() => {
+    if (!toggled.current) return;
+    (spread ? foldRef : peekRef).current?.focus();
+  }, [spread]);
+  const toggle = (next) => { toggled.current = true; setSpread(next); };
+  // 叠着时点卡片任何地方都摊开；点的是卡片里的链接，或是在卡片里选字，不算
+  const onCards = (e) => {
+    if (!stacked || e.target.closest('a, button') || String(window.getSelection())) return;
+    toggle(true);
+  };
+
+  return (
+    <div className={styles.replies}>
+      <div id={cardsId} className={clsx(styles.cards, stacked ? styles.stacked : spread && styles.spread)} onClick={onCards}>
+        {replies.map((r, i) => (
+          <article key={i} className={styles.card} aria-hidden={stacked && i > 0 ? 'true' : undefined}>
+            <div className={styles.cardQ}>
+              <img className={styles.cardAvatar} src={withBaseUrl(replyAvatar(r))} alt="" width="28" height="28" loading="lazy" decoding="async" />
+              <div>
+                <b>{r.name}</b>
+                <div lang={lang}><Paragraphs text={text(r)} /></div>
+              </div>
+            </div>
+            <div className={styles.cardA}>
+              <img className={styles.cardAvatar} src={withBaseUrl(avatarOf(post))} alt="" width="28" height="28" loading="lazy" decoding="async" />
+              <div lang={lang}>
+                <span className={styles.srOnly}>{post.author}：</span>
+                <Paragraphs text={text(r.answer)} />
+              </div>
+            </div>
+          </article>
+        ))}
+        {stacked && (
+          <button
+            type="button"
+            ref={peekRef}
+            className={styles.peek}
+            aria-expanded="false"
+            aria-controls={cardsId}
+            aria-label={`展开其余 ${replies.length - 1} 条回复`}
+            onClick={() => toggle(true)}
+          >
+            {replies.slice(1).map((r, i) => <img key={i} src={withBaseUrl(replyAvatar(r))} alt="" width="18" height="18" />)}
+            +{replies.length - 1}
+          </button>
+        )}
+      </div>
+      {spread && (
+        <button type="button" ref={foldRef} className={styles.fold} aria-expanded="true" aria-controls={cardsId} onClick={() => toggle(false)}>
+          收起
+        </button>
+      )}
+    </div>
+  );
+}
+
 // 点在弹窗外面（背景上）才算点背景：弹窗的内边距也是 dialog 自己，只比 target 会把它当成背景。
 // 按下和松开都在背景上才关，在正文里拖选文字、松手落到外面时不关
 function outside(e) {
@@ -140,6 +211,7 @@ function ShortPostDialog({ post, onClose }) {
       {post.images?.map((src) => (
         <img key={src} className={styles.dialogImage} src={withBaseUrl(src)} alt="" loading="lazy" decoding="async" />
       ))}
+      {post.replies?.length > 0 && <Replies post={post} orig={orig} />}
       <a className={styles.xLink} href={post.url} target="_blank" rel="noopener noreferrer" aria-label="在 X 上看原帖" title="在 X 上看原帖">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
@@ -315,7 +387,10 @@ export default function CollectionPage() {
                         onClick={() => setOpenPost(p)}
                       >
                         <ShortRowText text={p.zh} />
-                        <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
+                        <span className={styles.rowEnd}>
+                          {p.replies?.length > 0 && <span className={styles.pile} aria-hidden="true">{p.replies.length}</span>}
+                          <time className={styles.date} dateTime={p.date}>{p.date.replace(/-/g, '.')}</time>
+                        </span>
                       </button>
                     ) : (
                       <Link to={`/blog/${p.slug}`} className={styles.row}>

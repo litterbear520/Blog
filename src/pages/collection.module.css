@@ -250,6 +250,44 @@
   font-size: 0.875rem;
 }
 
+/* 短帖有回复时，日期左边一个叠着的小纸片，上面写条数 */
+.rowEnd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 22px;
+  height: 18px;
+  color: var(--th-text-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pile::before,
+.pile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: var(--ifm-background-color);
+}
+
+.pile::before {
+  transform: translate(3px, -3px);
+  opacity: 0.5;
+  z-index: -2;
+}
+
 @media (hover: hover) {
   .row:hover .rowTitle,
   .row:hover .snippet,
@@ -387,6 +425,235 @@
   border-radius: 12px;
 }
 
+/* 弹窗里的回复：一段对话一张卡片。叠着时第一张整张露出来，后面的压在下面只露出边，点一下摊开 */
+.replies {
+  margin: 4px 0 24px;
+}
+
+.cards {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--th-line);
+  border-radius: 14px;
+  background: var(--th-surface-2);
+}
+
+.cardQ,
+.cardA {
+  display: flex;
+  gap: 10px;
+}
+
+.cardQ {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--th-text-2);
+}
+
+.cardQ b {
+  display: block;
+  color: var(--th-text);
+  font-weight: 600;
+}
+
+.cardA {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--th-line-strong);
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--th-text);
+}
+
+.cardQ p,
+.cardA p {
+  margin: 0;
+}
+
+.cardQ p + p,
+.cardA p + p {
+  margin-top: 0.5em;
+}
+
+.cardAvatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cardA .cardAvatar {
+  margin-top: 2px;
+}
+
+.stacked {
+  padding-bottom: 22px;
+  cursor: pointer;
+  border-radius: 14px;
+}
+
+.stacked .card {
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.stacked .card:nth-child(1) {
+  z-index: 3;
+}
+
+.stacked .card:nth-child(n + 2) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  overflow: hidden;
+  background: var(--th-surface-1);
+}
+
+.stacked .card:nth-child(n + 2) > * {
+  visibility: hidden;
+}
+
+.stacked .card:nth-child(2) {
+  z-index: 2;
+  transform: scale(0.96);
+}
+
+.stacked .card:nth-child(n + 3) {
+  z-index: 1;
+  transform: translateY(11px) scale(0.92);
+  opacity: 0.7;
+}
+
+.stacked .card:nth-child(n + 4) {
+  display: none;
+}
+
+@media (hover: hover) {
+  .stacked:hover .card:nth-child(1) {
+    transform: translateY(-3px);
+  }
+
+  .stacked:hover .card:nth-child(2) {
+    transform: translateY(3px) scale(0.96);
+  }
+
+  .stacked:hover .card:nth-child(3) {
+    transform: translateY(17px) scale(0.92);
+  }
+}
+
+/* 压在下面那几张的提问人头像和条数 */
+.peek {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  bottom: -4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--th-line);
+  border-radius: 13px;
+  background: var(--th-surface-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--th-text-2);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.peek:hover {
+  color: var(--th-text);
+}
+
+.peek img {
+  width: 18px;
+  height: 18px;
+  margin-left: -6px;
+  border: 1.5px solid var(--th-surface-2);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.peek img:first-child {
+  margin-left: 0;
+}
+
+/* 读屏念出回答的人，页面上不显示 */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 摊开：后面几张从叠着的位置一张张滑下来 */
+.spread .card:nth-child(n + 2) {
+  animation: deal 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.spread .card:nth-child(2) {
+  --from: -110px;
+  animation-delay: 40ms;
+}
+
+.spread .card:nth-child(n + 3) {
+  --from: -230px;
+  animation-delay: 110ms;
+}
+
+@keyframes deal {
+  from {
+    opacity: 0.4;
+    transform: translateY(var(--from)) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stacked .card {
+    transition: none;
+  }
+
+  .spread .card:nth-child(n + 2) {
+    animation: none;
+  }
+}
+
+.fold {
+  height: 32px;
+  margin: 8px 0 0 -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--th-text-2);
+  cursor: pointer;
+}
+
+.fold:hover {
+  color: var(--th-text);
+  background: var(--th-fill);
+}
+
 /* 底部只放一个 X 图标，点了去原帖 */
 .xLink {
   display: inline-flex;
@@ -406,6 +673,8 @@
 
 .close:focus-visible,
 .lang button:focus-visible,
+.fold:focus-visible,
+.peek:focus-visible,
 .xLink:focus-visible {
   outline: 2px solid var(--th-accent);
   outline-offset: 2px;
@@ -561,6 +830,15 @@
   .row .date {
     grid-area: date;
     font-size: 0.8125rem;
+  }
+
+  .rowEnd {
+    grid-area: date;
+    gap: 10px;
+  }
+
+  .cardA {
+    font-size: 1.0625rem;
   }
 
   .dialog {

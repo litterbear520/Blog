@@ -3,7 +3,7 @@ import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { importDataModule } from '../../../tools/data-module.mjs';
-import { avatarOf, cardLabel, groupAuthors, initialOf, lineParts, paragraphs, rowText } from './model.mjs';
+import { avatarOf, cardLabel, groupAuthors, initialOf, lineParts, paragraphs, replyAvatar, rowText } from './model.mjs';
 
 const posts = [
   { slug: 'old', title: '旧文', date: '2026-07-08' },
@@ -80,10 +80,11 @@ test('作者头像：登记的优先，没登记的用短帖的 X 头像，都�
   ]);
 });
 
-test('每条短帖的作者和登记的作者头像都有文件', async () => {
+test('每条短帖的作者、回复里的提问人和登记的作者头像都有文件', async () => {
   const data = (name) => importDataModule(fileURLToPath(new URL(`../../data/${name}`, import.meta.url))).then((m) => m.default);
   const [shortPosts, avatars] = await Promise.all([data('shortPosts.js'), data('authorAvatars.js')]);
-  const missing = [...shortPosts.map(avatarOf), ...Object.values(avatars)]
+  const replies = shortPosts.flatMap((s) => s.replies ?? []);
+  const missing = [...shortPosts.map(avatarOf), ...replies.map(replyAvatar), ...Object.values(avatars)]
     .filter((src) => !existsSync(fileURLToPath(new URL(`../../../static${src}`, import.meta.url))));
   assert.deepEqual(missing, []);
 });
@@ -127,4 +128,17 @@ test('卡片的读屏名称只带作者、日期和第一行', () => {
   assert.equal(cardLabel(short('1', 'Thariq', '2026-12-14', '我觉得用 Agent 做复杂的新项目，最好的办法是：\n\n- 写 spec')),
     'Thariq 的短帖，2026.12.14：我觉得用 Agent 做复杂的新项目，最好的办法是：');
   assert.match(cardLabel(short('2', 'James', '2026-11-05', '长'.repeat(60))), /：长{40}…$/);
+});
+
+test('有回复时读屏名称带上条数', () => {
+  const post = { ...short('1', 'Jinjing Liang', '2026-12-29', '第一行'), replies: [{}, {}, {}] };
+  assert.equal(cardLabel(post), 'Jinjing Liang 的短帖，2026.12.29：第一行，3 条回复');
+});
+
+test('回复的字段齐全；英文帖的回复也有英文原文', async () => {
+  const shortPosts = await importDataModule(fileURLToPath(new URL('../../data/shortPosts.js', import.meta.url))).then((m) => m.default);
+  const bad = shortPosts.flatMap((s) => (s.replies ?? [])
+    .filter((r) => !r.name || !/^\w+$/.test(r.handle ?? '') || !r.zh || !r.answer?.zh || (s.en && (!r.en || !r.answer.en)))
+    .map((r) => `${s.id} ${r.name}`));
+  assert.deepEqual(bad, []);
 });

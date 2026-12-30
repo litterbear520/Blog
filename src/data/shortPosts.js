@@ -2,6 +2,8 @@
 // author 是页面上显示的作者名，和 collection.js 的键一致时与这位作者的文章排在一起；
 // date 是发帖的日期（台北时间）；zh 是页面上显示的中文，英文帖子另存原文 en，页面上有“原文”按钮切换；
 // 段落之间空一行；images 是下载到 static/img/collection/ 的配图。
+// replies 是帖子下面作者回复别人的对话，弹窗里叠成卡片：name 和 handle 是提问人的显示名和账号，
+// zh/en 是提问，answer.zh/answer.en 是作者的回答；提问人的头像存成 static/img/collection/avatars/<handle>.jpg。
 export default [
   {
     id: '2137790667363618980',
@@ -16,6 +18,42 @@ export default [
 
 Very good at UI/UX. Noticeably better
 Try it while tokens are 'free' 🫡`,
+    replies: [
+      {
+        name: 'Maz',
+        handle: '0xmaz_',
+        zh: '比起 Claude，你更喜欢 Astra 吗？我发现 Astra 特别会钻空子糊弄我，所以用 Claude 时需要纠偏的次数少得多。',
+        en: 'do u like astra more than claude ? i find astra is goated at reward hacking me and so when i use claude i just need to steer way less',
+        answer: {
+          zh: `设计方面是。
+
+别的方面不是。`,
+          en: `For design stuff yes
+
+Other things no`,
+        },
+      },
+      {
+        name: 'owaowo',
+        handle: 'sthnavy',
+        zh: '我现在只用 Astra 做 CI/CD 发布，别的地方还不太敢用。',
+        en: 'Right now I only use Astra for CI/CD releases. Still hesitant to use it anywhere else.',
+        answer: {
+          zh: '那是 Neon 的活。',
+          en: "That's Neon work",
+        },
+      },
+      {
+        name: 'Bryce Del Rio',
+        handle: 'BryceDelRio',
+        zh: '提示词有什么调整吗？一次给它多大的活？自从在 6.2 上吃过苦头，我一直不敢真正放手让它去闯，不过按顺序一个个做 PR 它一直很猛。',
+        en: "Any prompt adjustments? And how big a scope of work? I've been scared to send it off on a real adventure since 6.2 pain, but its been slaying sequential pr work.",
+        answer: {
+          zh: '要是真想让它放开了做，可以跟它说“You have unlimited time”（你有无限的时间）。做 UX/UI 有时候就需要这样。',
+          en: 'You can tell it "You have unlimited time" if you really want it to go overboard (sometimes for UX/UI you do).',
+        },
+      },
+    ],
   },
   {
     id: '2136923689232855137',

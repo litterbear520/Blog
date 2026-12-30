@@ -57,6 +57,9 @@ export function avatarOf(post) {
   return `/img/collection/avatars/${new URL(post.url).pathname.split('/')[1]}.jpg`;
 }
 
+// 回复里提问人的 X 头像：static/img/collection/avatars/<账号>.jpg
+export const replyAvatar = (reply) => `/img/collection/avatars/${reply.handle}.jpg`;
+
 // 网址到空白或中文标点为止；末尾的英文句读和没配对的右括号不算网址
 const URL_RE = /https?:\/\/[^\s，。；：！？、）】」”]+/g;
 
@@ -87,9 +90,10 @@ export function paragraphs(text) {
   return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => p.split('\n'));
 }
 
-// 短帖卡的读屏名称：作者、日期和第一行，全文留到弹窗里读
+// 短帖卡的读屏名称：作者、日期和第一行，有回复时加上条数，全文留到弹窗里读
 export function cardLabel(post) {
   const first = post.zh.trim().split('\n')[0];
   const head = first.length > 40 ? `${first.slice(0, 40)}…` : first;
-  return `${post.author} 的短帖，${post.date.replace(/-/g, '.')}：${head}`;
+  const replies = post.replies?.length ? `，${post.replies.length} 条回复` : '';
+  return `${post.author} 的短帖，${post.date.replace(/-/g, '.')}：${head}${replies}`;
 }
