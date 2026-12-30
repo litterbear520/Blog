@@ -1,59 +1,59 @@
-# 复制页面与 Markdown 导出
+# Copy page and Markdown export
 
-笔记、路线和博文的标题旁边有一个“复制页面”分体按钮。左半边把本页的 Markdown 原文复制到剪贴板，复制后短暂显示“已复制”。右半边“更多选项”打开一个四项菜单：复制为 Markdown、打开 Markdown、在 Claude.ai 中对话、在 ChatGPT 中对话。每一页的 Markdown 都放在“页面地址 + `.md`”，站点根目录还有一份 `/llms.txt` 列出全站页面。
+Next to the title of notes, roadmaps and blog posts there is a “复制页面” (Copy page) split button. The left half copies this page's original Markdown to the clipboard and briefly shows “已复制” (Copied) afterwards. The right half, “更多选项” (More options), opens a four-item menu: 复制为 Markdown (Copy as Markdown), 打开 Markdown (Open Markdown), 在 Claude.ai 中对话 (Chat in Claude.ai), 在 ChatGPT 中对话 (Chat in ChatGPT). Every page's Markdown is at “page address + `.md`”, and the site root also has a `/llms.txt` listing all the site's pages.
 
 ## Sub-features
 
-- `copy-button`：点“复制页面”，按钮显示“已复制”，剪贴板里的内容和本页 `.md` 文件逐字节相同。
-- `copy-menu`：点“更多选项”打开菜单，四项依次是复制为 Markdown、打开 Markdown、在 Claude.ai 中对话、在 ChatGPT 中对话；焦点在第一项；按 Esc 关闭，焦点回到“更多选项”。
-- `copy-menu-copy`：菜单里选“复制为 Markdown”，效果和 `copy-button` 一样。
-- `copy-open-md`：选“打开 Markdown”，新标签页打开本页的 `.md`，内容类型是 `text/markdown`。
-- `copy-ask`：选“在 Claude.ai 中对话”或“在 ChatGPT 中对话”，新标签页的地址带着 `q=我想讨论这个页面的内容：<本页地址>`；ChatGPT 的地址还带 `hints=search`。
-- `copy-llms`：`/llms.txt` 返回 200，内容类型 `text/plain`，开头是 `# 小熊的博客`。
+- `copy-button`: click “复制页面”; the button shows “已复制”, and the clipboard content is byte-identical to this page's `.md` file.
+- `copy-menu`: click “更多选项” to open the menu; the four items, in order, are 复制为 Markdown, 打开 Markdown, 在 Claude.ai 中对话, 在 ChatGPT 中对话; focus is on the first item; Esc closes it, and focus returns to “更多选项”.
+- `copy-menu-copy`: choosing “复制为 Markdown” in the menu works the same as `copy-button`.
+- `copy-open-md`: choosing “打开 Markdown” opens this page's `.md` in a new tab, with content type `text/markdown`.
+- `copy-ask`: choosing “在 Claude.ai 中对话” or “在 ChatGPT 中对话” opens a new tab whose address carries `q=我想讨论这个页面的内容：<本页地址>`; the ChatGPT address also carries `hints=search`.
+- `copy-llms`: `/llms.txt` returns 200, content type `text/plain`, starting with `# 小熊的博客`.
 
 ## How to get to it (user POV)
 
-- 任一篇笔记、路线或博文，标题右边（窄于 1024px 时在标题下面）。例子：`/docs/python/弱引用`。
-- 博文列表、标签页上没有这个按钮。
-- 直接在地址栏打开 `<页面地址>.md` 或 `/llms.txt`。
+- Any note, roadmap or blog post, to the right of the title (below the title when narrower than 1024px). Example: `/docs/python/弱引用`.
+- The blog post list and tag pages do not have this button.
+- Open `<page address>.md` or `/llms.txt` directly in the address bar.
 
 ## Driving it with agent-browser
 
-前提：
+Preconditions:
 
-- 照 SKILL.md 第 2、3 步建好证据目录 `E=$PWD/test-results/verify-blog/<时间>-copy-page`（里面有 `doctor.txt`），`verify-blog` 会话打开了 `https://huangsitao.fun/docs/python/弱引用/?docusaurus-theme=dark`；`V=.claude/skills/verify-blog/scripts`。
-- 本页的 `.md` 已下载作预期：`curl -fsS -o "$E/page.md" -w '%{http_code} %{content_type}\n' "https://huangsitao.fun/docs/python/弱引用.md"`，输出 `200 text/markdown; charset=utf-8`。
-- “等已复制”指 `$V/ab.sh --session verify-blog wait --fn '[...document.querySelectorAll("[data-copy-md-btn] span")].some((s) => s.textContent === "已复制" && getComputedStyle(s).opacity === "1")'`。
+- The evidence directory `E=$PWD/test-results/verify-blog/<time>-copy-page` (with `doctor.txt` in it) has been created by steps 2 and 3 of SKILL.md, and the `verify-blog` session has opened `https://huangsitao.fun/docs/python/弱引用/?docusaurus-theme=dark`; `V=.claude/skills/verify-blog/scripts`.
+- This page's `.md` has been downloaded as the expectation: `curl -fsS -o "$E/page.md" -w '%{http_code} %{content_type}\n' "https://huangsitao.fun/docs/python/弱引用.md"`, with output `200 text/markdown; charset=utf-8`.
+- “Wait for 已复制” means `$V/ab.sh --session verify-blog wait --fn '[...document.querySelectorAll("[data-copy-md-btn] span")].some((s) => s.textContent === "已复制" && getComputedStyle(s).opacity === "1")'`.
 
-步骤：
+Steps:
 
-- **按钮出现。** 按钮要等本页的 `.md` 请求回来才插进页面：`$V/show.sh '[data-copy-md-btn] [role=group] button:first-child' >/dev/null`（最多等 10 秒），截图 `before.png`。
-- **复制。** `$V/clipboard.sh seed` 先装上记录器，再 `$V/click.sh '[data-copy-md-btn] [role=group] button:first-child'`（“复制页面”那半边），等已复制，截图 `after-copied.png`。
-- **粘贴出来核对。** `$V/clipboard.sh paste "$E/pasted-button.md"`，然后 `cmp "$E/pasted-button.md" "$E/page.md" && echo "clipboard == .md"`，输出 `clipboard == .md`。
-- **菜单。** `$V/click.sh '[data-copy-md-btn] [aria-haspopup=menu]'`，读菜单：
+- **The button appears.** The button is inserted into the page only after this page's `.md` request returns: `$V/show.sh '[data-copy-md-btn] [role=group] button:first-child' >/dev/null` (waits up to 10 seconds); take screenshot `before.png`.
+- **Copy.** First install the recorder with `$V/clipboard.sh seed`, then `$V/click.sh '[data-copy-md-btn] [role=group] button:first-child'` (the “复制页面” half), wait for 已复制, and take screenshot `after-copied.png`.
+- **Paste it out and check.** `$V/clipboard.sh paste "$E/pasted-button.md"`, then `cmp "$E/pasted-button.md" "$E/page.md" && echo "clipboard == .md"`, with output `clipboard == .md`.
+- **Menu.** `$V/click.sh '[data-copy-md-btn] [aria-haspopup=menu]'`, then read the menu:
 
   ```bash
   $V/ab.sh --session verify-blog eval '({ items: [...document.querySelectorAll("[data-copy-md-btn] [role=menuitem]")].map((i) => i.textContent.trim()), focus: document.activeElement.textContent.trim() })' > "$E/state-menu.json"
   ```
 
-  `items` 是四项，顺序同上；`focus` 是“复制为 Markdown”。截图 `after-menu.png`。按 `$V/ab.sh --session verify-blog press Escape`：`[data-copy-md-btn] [role=menu]` 消失，`document.activeElement.getAttribute("aria-haspopup")` 是 `"menu"`。
-- **菜单里复制。** 先等上一次的“已复制”消失（把“等已复制”的条件前面加 `!`），再 `$V/clipboard.sh seed`，打开菜单，`$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '复制为 Markdown'`，等已复制。`$V/clipboard.sh paste "$E/pasted-menu.md"`，和 `page.md` 逐字节相同。
-- **打开 Markdown。** 打开菜单，`$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '打开 Markdown'`。`$V/ab.sh --session verify-blog tab` 列出两个标签页，当前页（带 `→`）是新的那个，地址以 `/docs/python/%E5%BC%B1%E5%BC%95%E7%94%A8.md` 结尾。`$V/ab.sh --session verify-blog tab close` 关掉它，再 `tab` 确认回到原页。
-- **带着本页去 Claude.ai。** 打开菜单，`$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '在 Claude.ai 中对话'`，读新标签页的地址：
+  `items` has four entries, in the order above; `focus` is “复制为 Markdown”. Take screenshot `after-menu.png`. Press `$V/ab.sh --session verify-blog press Escape`: `[data-copy-md-btn] [role=menu]` disappears, and `document.activeElement.getAttribute("aria-haspopup")` is `"menu"`.
+- **Copy from the menu.** First wait for the previous “已复制” to disappear (put `!` in front of the “wait for 已复制” condition), then `$V/clipboard.sh seed`, open the menu, `$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '复制为 Markdown'`, and wait for 已复制. `$V/clipboard.sh paste "$E/pasted-menu.md"` is byte-identical to `page.md`.
+- **Open Markdown.** Open the menu, `$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '打开 Markdown'`. `$V/ab.sh --session verify-blog tab` lists two tabs; the current one (marked `→`) is the new one, and its address ends with `/docs/python/%E5%BC%B1%E5%BC%95%E7%94%A8.md`. Close it with `$V/ab.sh --session verify-blog tab close`, then confirm with `tab` that you are back on the original page.
+- **Take this page to Claude.ai.** Open the menu, `$V/click.sh '[data-copy-md-btn] [role=menuitem]' --text '在 Claude.ai 中对话'`, and read the new tab's address:
 
   ```bash
   $V/ab.sh --session verify-blog get url | python3 -I -c 'import sys, urllib.parse as u; print(u.unquote(sys.stdin.read().strip()))' > "$E/ask-claude.txt"
   ```
 
-  内容是 `https://claude.ai/new?q=我想讨论这个页面的内容：https://huangsitao.fun/docs/python/弱引用`。读完立刻 `tab close`。ChatGPT 那一项同样做，存成 `ask-chatgpt.txt`，内容以 `https://chatgpt.com/?hints=search&q=我想讨论这个页面的内容：` 开头。
-- **llms.txt。** `curl -fsS -o "$E/llms.txt" -w '%{http_code} %{content_type}\n' https://huangsitao.fun/llms.txt`：`200 text/plain; charset=utf-8`，第一行是 `# 小熊的博客`。
-- **收尾。** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`，应为空。
+  The content is `https://claude.ai/new?q=我想讨论这个页面的内容：https://huangsitao.fun/docs/python/弱引用`. `tab close` right after reading. Do the same for the ChatGPT item, saved as `ask-chatgpt.txt`, whose content starts with `https://chatgpt.com/?hints=search&q=我想讨论这个页面的内容：`.
+- **llms.txt.** `curl -fsS -o "$E/llms.txt" -w '%{http_code} %{content_type}\n' https://huangsitao.fun/llms.txt`: `200 text/plain; charset=utf-8`, and the first line is `# 小熊的博客`.
+- **Wrap up.** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`, which should be empty.
 
 ## Gotchas
 
-- Mac 上的无头浏览器不给页面读写剪贴板：`clipboard read` 和 `write` 都报 `NotAllowedError`，Ctrl+V 会让页面崩成 `about:blank`，Cmd+V 粘贴出来是空的。`clipboard.sh seed` 把页面的 `navigator.clipboard.writeText` / `write` 换成记录器，按钮照常走自己的复制代码，`paste` 读出记下的文字。这样验证的是按钮写进剪贴板的内容，真实浏览器给不给剪贴板权限验证不到。Mac 的系统剪贴板不会被碰到。
-- 每次复制前都要 `seed`：记录器只在当前页面里，换页就没了；`seed` 也清掉上一次记下的内容，粘贴出来有内容才证明是这次点击写进去的。
-- “复制页面”按钮里藏着一段“已复制”文字，平时透明。按文字找这个按钮（`--text '复制页面'`）对不上，用 `button:first-child`。
-- 按钮只在有 `.md` 的页面出现，`.md` 是构建时生成的：开发服务器（`npm start`）上没有这个按钮。
-- `.md` 的地址是页面地址去掉末尾的 `/` 再加 `.md`。
-- 拦截外部请求（`network route … --abort`）对新开的标签页不起作用，Claude.ai 那页照样会加载（通常停在 Cloudflare 验证页）。只读地址，读完马上关掉，不在外部网站上操作。
+- The headless browser on the Mac does not let pages read or write the clipboard: `clipboard read` and `write` both report `NotAllowedError`, Ctrl+V crashes the page to `about:blank`, and Cmd+V pastes nothing. `clipboard.sh seed` replaces the page's `navigator.clipboard.writeText` / `write` with a recorder; the button runs its own copy code as usual, and `paste` reads out the recorded text. This verifies what the button writes to the clipboard; whether a real browser grants clipboard permission cannot be verified. The Mac's system clipboard is never touched.
+- `seed` before every copy: the recorder lives only in the current page and is gone after navigation; `seed` also clears what was recorded last time, so content in the paste proves it was written by this click.
+- The “复制页面” button hides a “已复制” text, normally transparent. Finding this button by text (`--text '复制页面'`) does not match; use `button:first-child`.
+- The button appears only on pages that have a `.md`, and the `.md` is generated at build time: the development server (`npm start`) has no such button.
+- The `.md` address is the page address with the trailing `/` removed, plus `.md`.
+- Blocking external requests (`network route … --abort`) does not work for newly opened tabs; the Claude.ai page still loads (usually stopping at a Cloudflare check page). Only read the address, close it right after reading, and do not act on the external site.

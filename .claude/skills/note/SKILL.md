@@ -1,14 +1,14 @@
 ---
 name: note
-description: 把视频讲稿（语音转文字）连同代码整理成 docs 下的笔记，并补站内外链接。用于 /note、“视频转文章”，用户贴出带“这期视频”这类口语的长讲稿并给了位置或标题，以及给已有笔记补链接、理顺链接。
+description: Turns a video transcript (speech-to-text) together with its code into a note under docs, and adds on-site and external links. Use for /note, “视频转文章”, when the user pastes a long spoken transcript with phrases like “这期视频” and gives a location or title, and for adding or tidying links in existing notes.
 argument-hint: "[位置/标题，如 python/CPython]"
 ---
 
-# 讲稿转笔记
+# Transcript to note
 
-## 输入
+## Input
 
-用户通常这样调用，各项顺序随意，缺的就按下面的默认值处理：
+The user usually calls it like this, with the items in any order; anything missing gets the defaults below:
 
 ```text
 /note python/CPython
@@ -20,101 +20,101 @@ argument-hint: "[位置/标题，如 python/CPython]"
 ……一段或多段代码，可带文件名或说明……
 ```
 
-- **位置**：`$ARGUMENTS` 里最后一个斜杠前面的部分，或“位置：”一行，不带 `docs/`，对应 `docs/<位置>/`。
-- **标题**：斜杠后面的部分，或“标题：”一行，用作 H1。文件名默认取标题：英文标题转成小写（如 `cpython.md`），中文标题去掉空格（如 `多线程.md`，“自建住宅 IP 节点”→ `自建住宅IP节点.md`）。和已有文件重名时先问用户。
-- **文稿**：最长的那段口语文本。
-- **代码**：用户贴出的代码块，或标着“代码 / 代码片段”的部分。没有代码就是纯科普，不加代码块；YouTube 讲稿里讲者让读者输入的命令另取，见 references/youtube.md。
-- 位置和标题都推断不出来时，停下来问用户。除了下文写明要先问的几处（文件重名、旧版本 Python 的行为、找不到视频 ID、配图用哪个技能），其余都不问，直接开始写。
+- **Location**: the part of `$ARGUMENTS` before the last slash, or the “位置：” (location:) line, without `docs/`; it maps to `docs/<位置>/`.
+- **Title**: the part after the slash, or the “标题：” (title:) line, used as the H1. The file name defaults to the title: an English title in lowercase (such as `cpython.md`), a Chinese title with spaces removed (such as `多线程.md`; “自建住宅 IP 节点” → `自建住宅IP节点.md`). When it clashes with an existing file, ask the user first.
+- **Transcript**: the longest piece of spoken text.
+- **Code**: the code blocks the user pasted, or the parts labeled “代码 / 代码片段” (code / code snippet). No code means pure popular science, with no code blocks; in a YouTube transcript, the commands the speaker tells viewers to type are handled separately; see references/youtube.md.
+- When neither location nor title can be inferred, stop and ask the user. Apart from the few places below that say to ask first (file name clash, behavior of old Python versions, video ID not found, which skill to use for figures), ask nothing and start writing directly.
 
-原则：**正文是用户的内容，只做最小替换**；可以加的是小标题、链接、代码块这类结构性内容，而且每一处都要在最后逐条告诉用户。
+Principle: **the body is the user's content; make only minimal replacements**; what you may add is structural content such as subheadings, links and code blocks, and every one of them must be reported to the user item by item at the end.
 
-为什么这么严：讲稿是用户本人的讲解，口语感就是用户本人的风格。之前润色成书面语、删掉“多余”的句子、加导语和提示块，都被用户要求撤回。只要拿不准一处改动算不算“最小”，就不改，并在报告里提出来。
+Why so strict: the transcript is the user's own explanation, and its spoken feel is the user's own style. Earlier, polishing it into written language, deleting “redundant” sentences, and adding intros and admonitions were all things the user asked to undo. Whenever you are unsure whether a change counts as “minimal”, do not make it, and raise it in the report.
 
-## 步骤
+## Steps
 
-1. **同步并读周边。** `git pull --ff-only`；列出目标目录，读两三篇同目录的笔记，看清写法（标题、代码块 `title=` / `showLineNumbers=`、`<Term>`、链接习惯）。
-   - 目录下没有 frontmatter 就不加，但开头放了简介块的笔记一定要写 `description`：不写的话，Docusaurus 会拿简介的第一行（“◉ RackNerd低价VPS：”）当分类页卡片和搜索结果的摘要。
-   - 要 `import` 的组件（`<CardGrid>`、`<CodeWalkthrough>`）才存成 `.mdx`；`ReadMore`、`Term` 这类全局注册的组件，`.md` 里就能用。
-   - 放进子分组时，参照已有的 `_category_.json`。同目录笔记写了 `sidebar_position` 时，新笔记要插在两篇之间就用小数（如 `2.5`），不用改别的文件。
-   - 讲稿来自 YouTube 频道视频时，先读 [references/youtube.md](references/youtube.md)：频道话术、命令、用字幕核对识别错误都只写在那里，后面每一步都和它一起用。
-   - 完成标准：列出讲稿里提到的、站内已有笔记的话题（“之前我们讲过……”“这个以后专门讲”），以及每个话题对应的文件；YouTube 讲稿还要拿到视频 ID。
+1. **Sync and read the surroundings.** `git pull --ff-only`; list the target directory, and read two or three notes in the same directory to see how they are written (headings, code block `title=` / `showLineNumbers=`, `<Term>`, link habits).
+   - If the directory's notes have no frontmatter, do not add any; but a note that starts with an intro block must have a `description`: without it, Docusaurus takes the intro's first line (“◉ RackNerd低价VPS：”) as the summary on the category page card and in search results.
+   - Save as `.mdx` only when you need to `import` components (`<CardGrid>`, `<CodeWalkthrough>`); globally registered components such as `ReadMore` and `Term` work in `.md`.
+   - When placing it in a subgroup, follow the existing `_category_.json`. When notes in the same directory have `sidebar_position`, a new note that goes between two of them uses a decimal (such as `2.5`), so no other file needs to change.
+   - When the transcript comes from a YouTube channel video, first read [references/youtube.md](references/youtube.md): channel catchphrases, commands, and checking recognition errors against subtitles are written only there, and every later step uses it alongside.
+   - Done when: you have listed the topics the transcript mentions that already have notes on the site (“之前我们讲过……” (we covered … before), “这个以后专门讲” (we'll cover this separately later)), and the file for each topic; for a YouTube transcript you also have the video ID.
 
-2. **转写正文。** 逐段照抄讲稿，只做以下改动：
-   - 涉及视频的说法改成文章：“这期视频”→“这篇文章”，“之前几期”→“之前几篇”，“视频里听到”→“文章里看到”，“技术视频”→“技术文章”。讲稿提到同频道的另一期视频时，按 references/youtube.md 的“引用其他几期”处理，不要一律改成“文章”。
-   - 按语境修语音识别错误：同音字、断句、英文术语拼写（如 “GIL 呢，或者 GIL 以后” → “GIL 呢，我们以后”）。
-     只修“听错了”的地方，不修“说得不严谨”的地方：讲者自己的用词（比如把 Implementation 说成单数、说法不够精确）算讲稿内容，不改，有疑问写进报告。
-   - 结尾如果是“点关注 / 一键三连”，整句去掉；其他结尾句保留。
-   - 命令、文件名、标识符加行内代码。
-   - 引号用 “”，不用「」。
-   - YouTube 讲稿另有几条替换（频道话术、“观众”、指着画面的句子），见 references/youtube.md。
+2. **Transcribe the body.** Copy the transcript paragraph by paragraph, making only the following changes:
+   - Turn phrases about the video into ones about an article: “这期视频” → “这篇文章”, “之前几期” → “之前几篇”, “视频里听到” → “文章里看到”, “技术视频” → “技术文章” (this video → this article, earlier episodes → earlier articles, heard in the video → seen in the article, tech video → tech article). When the transcript mentions another video of the same channel, handle it by the “Citing other episodes” section of references/youtube.md; do not turn all of them into “文章” (article).
+   - Fix speech-recognition errors by context: homophones, sentence breaks, spelling of English terms (such as “GIL 呢，或者 GIL 以后” → “GIL 呢，我们以后”).
+     Fix only what was “misheard”, not what was “said imprecisely”: the speaker's own wording (for example saying Implementation in the singular, or a statement that is not precise enough) counts as transcript content and is not changed; write doubts into the report.
+   - If the ending is “点关注 / 一键三连” (follow / like, coin and favorite), remove the whole sentence; keep other closing sentences.
+   - Put commands, file names and identifiers in inline code.
+   - Quotes use “”, not 「」.
+   - YouTube transcripts have a few more replacements (channel catchphrases, “观众” (viewers), sentences pointing at the screen); see references/youtube.md.
 
-   不润色口语，不删句，不加导语、提示块或总结。讲稿里过时的事实（版本号、star 数）也不改，因为要不要加说明、怎么加，由用户决定。
+   Do not polish the spoken style, do not delete sentences, do not add intros, admonitions or summaries. Do not change outdated facts in the transcript (version numbers, star counts) either, because whether to add a note, and how, is the user's decision.
 
-   完成标准：除上面列出的替换和修正，每一段都和讲稿逐字相同；每处改动都记下来，留给报告。
+   Done when: apart from the replacements and fixes listed above, every paragraph is word-for-word the same as the transcript; every change is written down for the report.
 
-3. **放简介。** 讲稿来自 YouTube 视频时，H1 下面先放视频简介的折叠块，读者要复制链接、跳到某个时刻时展开就行：
+3. **Add the description.** When the transcript comes from a YouTube video, first put a collapsible block with the video description under the H1, which readers expand when they want to copy a link or jump to a moment:
 
    ```bash
    python3 .claude/skills/note/scripts/video_description.py <视频 ID>
    ```
 
-   脚本用 agent-browser 打开视频页，输出 `<ReadMore id="简介" label="简介" title="视频标题">`。简介原样照搬，aff 链接、优惠码、频道推广都保留；截断的链接按页面真实地址补全，视频卡片换成完整标题，时间戳链到对应时刻。
-   - 文末照同目录的写法加一行出处：`---`，空一行，再写 `*参考视频：[视频标题](https://www.youtube.com/watch?v=<视频 ID>)*`，标题用脚本输出里的那个。
-   - 讲稿里“链接在视频简介”“留意一下简介”这类句子保留，“视频简介”只写“简介”（用户要求），第一次出现时链到简介块：链接在[简介](#简介)。点这个链接会跳到开头并自动展开。
-   - 完成标准：YouTube 讲稿的笔记有简介块和文末出处；其他讲稿跳过这一步。
+   The script opens the video page with agent-browser and outputs `<ReadMore id="简介" label="简介" title="视频标题">`. Copy the description as it is, keeping aff links, discount codes and channel promotion; complete truncated links with the page's real addresses, replace video cards with full titles, and link timestamps to their moments.
+   - At the end of the article, following the notes in the same directory, add a source line: `---`, a blank line, then `*参考视频：[视频标题](https://www.youtube.com/watch?v=<视频 ID>)*`, using the title from the script's output.
+   - Keep sentences in the transcript like “链接在视频简介” (the link is in the video description) and “留意一下简介” (check the description); write “视频简介” (video description) as just “简介” (description) (the user asked for this), and on first appearance link it to the description block: 链接在[简介](#简介). Clicking this link jumps to the top and expands the block automatically.
+   - Done when: the note of a YouTube transcript has the description block and the closing source line; skip this step for other transcripts.
 
-4. **加小标题。** 照 `docs/MCP` 课文的写法，用“主题 + 角度”的实词短语，如“CPython 的不足”“PyPy 的速度与兼容性”“CPython 难以撼动的原因”。
-   - 不用叙事型、比喻型标题，也不用“起点 / 方案”这类通用标签。
-   - 二级标题控制在十个左右：侧边目录平铺十几个二级标题太长，用户要求过分组。简介有章节时间戳时，二级标题跟着章节走，章节里再用三级标题细分。
-   - 讲者口头列举的“首先……二看……三看……”写成有序列表，每条内容照抄。
-   - H1 是笔记名，结尾不加收尾标题。
-   - 完成标准：每个二级标题都是实词短语，最后一节后面没有收尾标题。
+4. **Add subheadings.** Following the lessons in `docs/MCP`, use “topic + angle” phrases of content words, such as “CPython 的不足” (CPython's shortcomings), “PyPy 的速度与兼容性” (PyPy's speed and compatibility), “CPython 难以撼动的原因” (why CPython is hard to displace).
+   - Do not use narrative or metaphorical headings, nor generic labels such as “起点 / 方案” (starting point / approach).
+   - Keep H2s to about ten: a sidebar TOC with a dozen or more flat H2s is too long, and the user has asked for grouping. When the description has chapter timestamps, H2s follow the chapters, with H3s subdividing inside a chapter.
+   - Spoken enumerations by the speaker such as “首先……二看……三看……” (first … second … third …) become an ordered list, with each item copied as it is.
+   - The H1 is the note name; add no closing heading at the end.
+   - Done when: every H2 is a phrase of content words, and there is no closing heading after the last section.
 
-5. **加链接。** 只挂在讲稿本身提到的事物上，而且必须读起来自然。链接是给读者的路标，不是装饰：链接太多会打断阅读，挂在代码上会让行内代码和链接的样式叠在一起，读起来像按钮而不是句子。
-   - **链接落在中文短语上，行内代码留在链接外面。** 例如 `inspect` 的[官方文档]、`LOAD_FAST` 对应的 [C 代码]、`BINARY_ADD` 的[实现]、`StopIteration` 这个 [exception]。
-   - 句子里找不到合适的词可挂时就不加链接，句子保持原样。
-   - **站内链接**：
-     - “之前讲过的 X”“X 以后专门讲”链到对应笔记，用相对路径 `./xxx.md`、`../xxx.md`；
-     - 需要跳到某一节时带锚点 `#小标题`，锚点按 github-slugger 规则生成：转小写，空格换成 `-`，去掉标点。例如 “其他 Python 实现” → `#其他-python-实现`。
-   - **外部链接**：官方文档、项目主页、讲稿里“我们看这是某某官网给出的……”所指的页面。同一个目标只链一次，不给每个 API 名都配链接。
-   - **反向补链**：旧笔记里有“之前的某一篇文章提到过”“以后有机会讲”指向本篇话题的，给那句话加上指向本篇的链接。
-   - 完成标准：第 1 步列出的每个话题都链上了，链不上的写进报告。
+5. **Add links.** Attach them only to things the transcript itself mentions, and they must read naturally. Links are signposts for readers, not decoration: too many links interrupt reading, and links on code make the inline code and link styles stack, reading like a button rather than a sentence.
+   - **Links sit on Chinese phrases, with inline code outside the link.** For example `inspect` 的[官方文档], `LOAD_FAST` 对应的 [C 代码], `BINARY_ADD` 的[实现], `StopIteration` 这个 [exception].
+   - When the sentence has no suitable word to attach a link to, add no link and leave the sentence as it is.
+   - **On-site links**:
+     - “之前讲过的 X” (X, covered before) and “X 以后专门讲” (X will be covered separately later) link to the matching note, with relative paths `./xxx.md`, `../xxx.md`;
+     - When you need to jump to a section, add an anchor `#小标题`; anchors follow the github-slugger rules: lowercase, spaces become `-`, punctuation removed. For example “其他 Python 实现” → `#其他-python-实现`.
+   - **External links**: official docs, project home pages, the page meant by “我们看这是某某官网给出的……” (look, this is what so-and-so's official site gives …) in the transcript. Link each target only once; do not give every API name a link.
+   - **Backlinks**: when an old note has “之前的某一篇文章提到过” (an earlier article mentioned) or “以后有机会讲” (we'll cover it when there's a chance) pointing at this note's topic, add a link to this note on that sentence.
+   - Done when: every topic listed in step 1 is linked; those that cannot be linked go into the report.
 
-6. **放代码、配图、加术语（按需）。**
-   - 用户给的代码按讲稿的顺序，放到讲稿提到它的那一段后面，比如“我们看下面这个程序”“这里这个函数”。代码原样保留，不改写。对不上位置的代码，在报告里说明放在了哪里。
-   - 讲稿演示了完整、能独立运行的代码时，才加 `run` + `output`。输出用 `python3 xxx.py` 在本地实跑后录入，不加 `-u`：输出面板号称是真实运行结果，凭推断写一旦和读者自己跑的不一样就失去信任；加 `-u` 会让多线程的 print 交错，用户平时不这么跑。讲稿里的数字和实跑结果不一致时，正文按实跑结果改，并在报告里说明。
-   - 用户给了同一个程序一步步改动的多个版本时（常见于注释掉的一段段代码），照同目录笔记（如《类装饰器》）改用 `<CodeWalkthrough variant="..." step={n} />`（要 `import`，笔记存成 `.mdx`），最后一个实例加 `nav`：数据写在 `src/data/codeWalkthroughs/<variant>.js`，每步一个完整 `main.py` 快照 + 实跑的 `runs`；讲稿提到“第 N 行”时给该步加 `lines: [[N, N]]`。新变体要同时登记到 `src/data/codeWalkthroughs/index.js` 和 `src/components/ProjectCodeViewer/actions.test.mjs` 的 `supported` 白名单，否则 CI 的组件测试会挂。
-   - 讲稿描述的行为只在旧版本 Python 成立时（比如“这里会报错”，新版本已经不报错），先问用户；用户选择保留讲稿的说法时，用 `uv run --no-project --python 3.x` 按旧版本实跑录入，并在那一步后加 `:::info` 说明新版本的行为。
-   - 贴 CPython 源码时照已有笔记的写法：`` ```c title="Python/ceval.c" showLineNumbers=起始行 {高亮} ``。
-   - 用户要配图时，用用户点名的那个技能画（academy-diagram-design 或 diagram-design），画法、存放位置照它；没点名就先问，不要自己定。挑讲稿里用文字描述结构、流程、对比的段落，一篇两三张。图放在讲到它的那段讲稿后面，讲稿就是引出句，不另加；alt 写一句图的结论，具体数字交给图里的标注。同一件事在引出句、alt、图里说三遍，用户会指出重复。
-   - 读者可能卡住的术语可以用 `<Term tip="...">词</Term>`（已全局注册）。
-   - 用户没给代码、也没要配图时，这一步只看要不要加术语解释。
-   - 完成标准：用户给的每段代码都放好了，每个 `run` 的输出都是实跑录入的。
+6. **Add code, figures and terms (as needed).**
+   - Place the code the user gave in the transcript's order, after the paragraph where the transcript mentions it, such as “我们看下面这个程序” (let's look at the program below) or “这里这个函数” (this function here). Keep the code as it is; do not rewrite it. For code whose position cannot be matched, say in the report where you put it.
+   - Add `run` + `output` only when the transcript demonstrates complete code that runs on its own. Record the output after actually running it locally with `python3 xxx.py`, without `-u`: the output panel claims to be a real run result, and once output written by inference differs from what readers get when they run it themselves, trust is lost; `-u` makes print interleave in multithreaded code, and the user does not normally run it that way. When numbers in the transcript differ from the real run, change the body to the real run's result and say so in the report.
+   - When the user gives several versions of the same program changed step by step (often as commented-out blocks of code), follow the notes in the same directory (such as 《类装饰器》 (Class decorators)) and use `<CodeWalkthrough variant="..." step={n} />` instead (it needs `import`, so save the note as `.mdx`), with `nav` on the last instance: the data goes in `src/data/codeWalkthroughs/<variant>.js`, one complete `main.py` snapshot per step + the real-run `runs`; when the transcript mentions “第 N 行” (line N), give that step `lines: [[N, N]]`. A new variant must be registered both in `src/data/codeWalkthroughs/index.js` and in the `supported` allowlist of `src/components/ProjectCodeViewer/actions.test.mjs`, or CI's component tests fail.
+   - When the behavior the transcript describes holds only in old Python versions (for example “这里会报错” (this raises an error), which newer versions no longer do), ask the user first; when the user chooses to keep the transcript's statement, record the output from a real run on the old version with `uv run --no-project --python 3.x`, and add an `:::info` after that step explaining the newer behavior.
+   - When pasting CPython source, follow the existing notes: `` ```c title="Python/ceval.c" showLineNumbers=起始行 {高亮} ``.
+   - When the user wants figures, draw them with the skill the user names (academy-diagram-design or diagram-design), following it for how to draw and where to store them; if the user has not named one, ask first; do not decide yourself. Pick the transcript paragraphs that describe a structure, process or comparison in words, and make two or three figures per article. A figure goes after the transcript paragraph that talks about it; the transcript is the lead-in sentence, with nothing added; the alt is one sentence giving the figure's conclusion, and specific numbers are left to the labels in the figure. If the same thing is said three times in the lead-in, the alt and the figure, the user will point out the repetition.
+   - Terms where readers may get stuck can use `<Term tip="...">词</Term>` (registered globally).
+   - When the user gave no code and asked for no figures, this step only considers whether to add term explanations.
+   - Done when: every piece of code the user gave is placed, and every `run` output was recorded from a real run.
 
-7. **自检。** 对新笔记和改过的旧笔记跑：
+7. **Self-check.** Run on the new note and on every old note you changed:
 
    ```bash
    node .claude/skills/note/scripts/check_note.mjs <笔记.md>...
    ```
 
-   它按 MDX 编译（没闭合的组件、裸的 `<` 和 `{` 在这里就能报出来），并检查链接文字里有没有行内代码、相对链接和图片的文件在不在、`#锚点` 对不对得上小标题和 `id`。几秒就有结果，不用等 CI；而且 CI 对坏锚点只报 WARNING、照样部署，坏锚点只有这一步拦得住。
-   仓库没装依赖时脚本会报“缺依赖”（退出码 2，和笔记有问题的 1 区分开）。这时照它打印的命令把五个包装进 scratchpad，再加 `NOTE_CHECK_DEPS=<那个目录>` 重跑，全量依赖留给 CI。
-   完成标准：输出“没有问题”。
+   It compiles as MDX (unclosed components and bare `<` and `{` are reported right here), and checks whether link text contains inline code, whether the files of relative links and images exist, and whether `#锚点` anchors match subheadings and `id`s. Results come in a few seconds, without waiting for CI; also, CI only reports a WARNING for broken anchors and deploys anyway, so only this step stops broken anchors.
+   When the repository has no dependencies installed, the script reports “缺依赖” (missing dependencies) (exit code 2, kept apart from 1 for problems in the note). Then install the five packages into the scratchpad with the command it prints, and rerun with `NOTE_CHECK_DEPS=<那个目录>`; leave the full dependencies to CI.
+   Done when: the output is “没有问题” (no problems).
 
-8. **提交并看 CI。** 这台 KVM 不跑 `npm run build`，验证交给 CI（别的电脑照 AGENTS.md 本地构建就行）。CI 失败时不会部署，所以直接推是安全的。
-   - 只 `git add` 这次改动的文件，不用 `git add -A`：工作区里可能有别的没提交的改动。
-   - 提交信息用中文，格式如 `docs(python): 新增 CPython 笔记，GIL 笔记补上跳转`，不加任何尾注（Co-Authored-By 等）。
-   - 直接推 `main`。
-   - 用 `gh run list --commit "$(git rev-parse HEAD)" -L 1 --json databaseId -q '.[0].databaseId'` 拿这次提交的 run id；刚推完可能还没生成，隔几秒再取。别用 `gh run list -L 1`，它可能拿到上一次的 run，报出假“通过”。
-   - `gh run watch <id> --exit-status` 放后台跑，把退出码打印出来：CI 连部署和线上验证要五分钟以上，会超过前台命令的时限。失败时用 `gh run view <id> --log-failed` 查原因（多半是坏链接）。
-   - 完成标准：`gh run watch` 的退出码是 0。
+8. **Commit and watch CI.** This KVM does not run `npm run build`; verification is left to CI (other computers can build locally as AGENTS.md says). When CI fails it does not deploy, so pushing directly is safe.
+   - `git add` only the files changed this time, not `git add -A`: the working tree may have other uncommitted changes.
+   - Write the commit message in Chinese, in a format such as `docs(python): 新增 CPython 笔记，GIL 笔记补上跳转`, with no trailer of any kind (Co-Authored-By and the like).
+   - Push straight to `main`.
+   - Get this commit's run id with `gh run list --commit "$(git rev-parse HEAD)" -L 1 --json databaseId -q '.[0].databaseId'`; right after the push it may not exist yet, so wait a few seconds and try again. Do not use `gh run list -L 1`: it may get the previous run and report a false “pass”.
+   - Run `gh run watch <id> --exit-status` in the background and print its exit code: CI with deployment and live checks takes five minutes or more, longer than the time limit of a foreground command. On failure, find the cause with `gh run view <id> --log-failed` (usually a broken link).
+   - Done when: the exit code of `gh run watch` is 0.
 
-## 报告
+## Report
 
-用中文，简洁：
-- 改了哪些文件；
-- 正文里所有不是照抄的地方，逐条列出（视频→文章的替换、识别错误的修正、加字）；
-- 加了哪些小标题、哪些站内和外部链接；
-- 讲稿里可能过时、但没改的事实，请用户决定是否加说明；
-- YouTube 讲稿再加 references/youtube.md 末尾“报告里多写”那两条；
-- CI 结果。
+In Chinese, concise:
+- Which files changed;
+- Every place in the body that is not copied as it is, item by item (video → article replacements, recognition-error fixes, added characters);
+- Which subheadings, and which on-site and external links, were added;
+- Facts in the transcript that may be outdated but were not changed, asking the user to decide whether to add a note;
+- For YouTube transcripts, also the two items of the “Extra items for the report” section at the end of references/youtube.md;
+- The CI result.

@@ -1,42 +1,42 @@
-# 课程测验
+# Course quiz
 
-MCP 两门课的最后一页是单选测验。一次只显示一道题，读者选好答案点“下一题 →”，可以“← 返回”或点“跳到第 N 题”回看；最后一题点“提交”。有没答的题时，先出现确认提示。交卷后显示是否通过、答对几题和得分，可以“重新参加测验”。题库写了解析时，得分卡下面还会逐题列出对错、正确答案和解析。
+The last page of each of the two MCP courses is a single-choice quiz. Only one question shows at a time; the reader picks an answer and clicks “下一题 →” (next question →), and can look back with “← 返回” (← back) or by clicking “跳到第 N 题” (jump to question N); on the last question, click “提交” (submit). When some questions are unanswered, a confirmation prompt appears first. After submission it shows whether the reader passed, how many questions were right and the score, and the reader can click “重新参加测验” (retake the quiz). When the question bank has explanations, the list under the score card also shows each question's result, the correct answer and the explanation.
 
 ## Sub-features
 
-- `quiz-answer`：点选项选中它，可以改选。
-- `quiz-nav`：“下一题 →”、“← 返回”和“跳到第 N 题”换题；第一题时“← 返回”不可用。
-- `quiz-confirm`：有没答的题时点“提交”，出现“有 N 道题未作答，确定提交？”。点“返回”关掉提示继续答；点提示里的“提交”交卷，没答的算错。
-- `quiz-result`：交卷后显示“您已通过”或“未能通过”、“您答对了 N 题中的 M 题”和“您的得分 X%”。
-- `quiz-retake`：点“重新参加测验”回到第一题，之前的答案清空，选项重新打乱。
-- `quiz-review`：题库里有题目写了 `explain` 时，交卷后逐题列出答对、答错或未作答，正确答案和解析。目前两份题库都没写 `explain`，线上没有这一块，验证不了，见 Gotchas。
+- `quiz-answer`: clicking an option selects it; the choice can be changed.
+- `quiz-nav`: “下一题 →”, “← 返回” and “跳到第 N 题” change questions; on the first question “← 返回” is disabled.
+- `quiz-confirm`: clicking “提交” with unanswered questions shows “有 N 道题未作答，确定提交？” (N questions are unanswered; submit anyway?). Clicking “返回” (back) closes the prompt to keep answering; clicking “提交” in the prompt submits, and unanswered questions count as wrong.
+- `quiz-result`: after submission it shows “您已通过” (you passed) or “未能通过” (you did not pass), “您答对了 N 题中的 M 题” (you got M of N right) and “您的得分 X%” (your score X%).
+- `quiz-retake`: clicking “重新参加测验” goes back to the first question, clears the earlier answers and shuffles the options again.
+- `quiz-review`: when questions in the bank have `explain`, after submission each question is listed as right, wrong or unanswered, with the correct answer and the explanation. Currently neither question bank has `explain`, so this block is not on the live site and cannot be verified; see Gotchas.
 
 ## How to get to it (user POV)
 
-- 入门课：`/docs/MCP/Model Context Protocol 简介/评估与总结/final-assessment-on-mcp/`，题库 `src/data/mcpIntroQuiz.js`（6 题）。
-- 高级课：`/docs/MCP/Model Context Protocol：高级主题/评估与后续步骤/assessment-on-mcp-concepts/`，题库 `src/data/mcpAdvancedQuiz.js`（10 题）。
-- 读者在课程侧边栏最后一项点进去。
+- Introductory course: `/docs/MCP/Model Context Protocol 简介/评估与总结/final-assessment-on-mcp/`, question bank `src/data/mcpIntroQuiz.js` (6 questions).
+- Advanced course: `/docs/MCP/Model Context Protocol：高级主题/评估与后续步骤/assessment-on-mcp-concepts/`, question bank `src/data/mcpAdvancedQuiz.js` (10 questions).
+- Readers click into it from the last item in the course sidebar.
 
 ## Driving it with agent-browser
 
-前提：
+Preconditions:
 
-- 照 SKILL.md 第 2、3 步建好证据目录 `E=$PWD/test-results/verify-blog/<时间>-quiz`（里面有 `doctor.txt`），`verify-blog` 会话打开了入门课的测验页（地址后加 `?docusaurus-theme=dark`），并且 `wait --fn '!!document.querySelector("[role=radiogroup]")'` 已返回；`V=.claude/skills/verify-blog/scripts`。
-- 正确答案从题库取，一行一题。页面上的选项不显示反引号，所以去掉它们：
+- The evidence directory `E=$PWD/test-results/verify-blog/<time>-quiz` (with `doctor.txt` in it) has been created by steps 2 and 3 of SKILL.md, the `verify-blog` session has opened the introductory course's quiz page (with `?docusaurus-theme=dark` added to the address), and `wait --fn '!!document.querySelector("[role=radiogroup]")'` has returned; `V=.claude/skills/verify-blog/scripts`.
+- Take the correct answers from the question bank, one line per question. The options on the page do not show backticks, so remove them:
 
   ```bash
   node -e 'import("./tools/data-module.mjs").then(async (m) => { const d = await m.importDataModule(process.cwd() + "/src/data/mcpIntroQuiz.js"); for (const q of d.default) console.log(q.options[q.answer].replaceAll("`", "")); })' > "$E/answers.txt"
   ```
 
-- “读结果”指 `$V/ab.sh --session verify-blog eval 'document.querySelector("article [role=status]").innerText' > "$E/result-<步骤>.json"`，读之前先 `wait --fn '!!document.querySelector("article [role=status]")'`。
+- “Read the result” means `$V/ab.sh --session verify-blog eval 'document.querySelector("article [role=status]").innerText' > "$E/result-<step>.json"`; before reading, first `wait --fn '!!document.querySelector("article [role=status]")'`.
 
-步骤：
+Steps:
 
-- **起点。** 截图 `before.png`。“← 返回”不可用：`[...document.querySelectorAll("article button")].find((b) => b.textContent.includes("返回")).disabled` 是 `true`。
-- **未答完就提交，再返回。** `$V/click.sh 'button[aria-label="跳到第 6 题"]'`，`$V/click.sh 'article button' --text '提交'`。页面出现“有 6 道题未作答，确定提交？”。`$V/click.sh 'article [role=group] button' --text '返回'`：提示消失，还在答题，没有得分卡。
-- **确认交卷。** 再点 `$V/click.sh 'article button' --text '提交'`，这次点提示里的 `$V/click.sh 'article [role=group] button' --text '提交'`。读结果存成 `result-empty.json`：含“未能通过”“您答对了 6 题中的 0 题”“您的得分 0%”。截图 `after-empty.png`。
-- **重新参加。** `$V/click.sh 'article button' --text '重新参加测验'`。读一次状态：`document.querySelector("[aria-current=step]").getAttribute("aria-label")` 是“跳到第 1 题”，`[role=radiogroup] input` 没有一个选中，`article [role=status]` 不存在。
-- **全部答对。** 逐题选正确答案并前进，最后一题点“提交”：
+- **Starting point.** Take screenshot `before.png`. “← 返回” is disabled: `[...document.querySelectorAll("article button")].find((b) => b.textContent.includes("返回")).disabled` is `true`.
+- **Submit unfinished, then go back.** `$V/click.sh 'button[aria-label="跳到第 6 题"]'`, `$V/click.sh 'article button' --text '提交'`. The page shows “有 6 道题未作答，确定提交？”. `$V/click.sh 'article [role=group] button' --text '返回'`: the prompt disappears, you are still answering, and there is no score card.
+- **Confirm submission.** Click `$V/click.sh 'article button' --text '提交'` again, and this time click the one in the prompt: `$V/click.sh 'article [role=group] button' --text '提交'`. Read the result into `result-empty.json`: it contains “未能通过”, “您答对了 6 题中的 0 题” and “您的得分 0%”. Take screenshot `after-empty.png`.
+- **Retake.** `$V/click.sh 'article button' --text '重新参加测验'`. Read the state once: `document.querySelector("[aria-current=step]").getAttribute("aria-label")` is “跳到第 1 题”, no `[role=radiogroup] input` is selected, and `article [role=status]` does not exist.
+- **All correct.** Pick the correct answer for each question and move forward; on the last question click “提交”:
 
   ```bash
   n=$(wc -l < "$E/answers.txt"); i=0
@@ -47,14 +47,14 @@ MCP 两门课的最后一页是单选测验。一次只显示一道题，读者�
   done 3< "$E/answers.txt"
   ```
 
-  读结果存成 `result-pass.json`：含“您已通过”“您答对了 6 题中的 6 题”“您的得分 100%”。截图 `after-pass.png`。
-- **高级课。** 打开高级课的测验页，答案换成 `mcpAdvancedQuiz.js` 的，走一遍“全部答对”：结果是“您答对了 10 题中的 10 题”。题数以题库为准，题库改了题数，这里跟着变。
-- **收尾。** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`，应为空。
+  Read the result into `result-pass.json`: it contains “您已通过”, “您答对了 6 题中的 6 题” and “您的得分 100%”. Take screenshot `after-pass.png`.
+- **Advanced course.** Open the advanced course's quiz page, switch the answers to those of `mcpAdvancedQuiz.js`, and run “All correct” once: the result is “您答对了 10 题中的 10 题”. The question count follows the question bank; when the bank's question count changes, this changes with it.
+- **Wrap up.** `$V/ab.sh --session verify-blog errors > "$E/errors.txt"`, which should be empty.
 
 ## Gotchas
 
-- 选项顺序每次打开和每次重新参加都随机打乱，所以按选项文字点，不按位置点。
-- 单选框本身是隐藏的，整颗选项胶囊（`label`）才是点击区域。按单选框的可读名称点会报“找不到元素”。
-- 页面上有两个“提交”：答题区底部一个，确认提示里一个。确认提示里的那个在 `article [role=group]` 下面。
-- 题库的选项里有反引号，页面上渲染成行内代码，文字里没有反引号。
-- 逐题解析只在题库写了 `explain` 时出现。2026-12-01 两份题库都没写，所以 `quiz-review` 报告为“做不到：线上没有解析区”。以后哪份题库加了 `explain`，在“全部答对”之后补一步：`$V/show.sh 'article section[aria-labelledby]'`，截图，核对每题标着“答对”。
+- The option order is shuffled on every open and every retake, so click by option text, not by position.
+- The radio buttons themselves are hidden; the whole option pill (`label`) is the click area. Clicking by a radio button's readable name reports “找不到元素” (element not found).
+- The page has two “提交” buttons: one at the bottom of the answer area, one in the confirmation prompt. The one in the prompt is under `article [role=group]`.
+- Options in the question bank contain backticks, which render as inline code on the page; the text has no backticks.
+- Per-question explanations appear only when the question bank has `explain`. On 2026-12-01 neither bank had it, so `quiz-review` is reported as “做不到：线上没有解析区” (cannot be done: the live site has no explanation section). When a bank gets `explain` later, add a step after “All correct”: `$V/show.sh 'article section[aria-labelledby]'`, take a screenshot, and check that each question is marked “答对” (correct).

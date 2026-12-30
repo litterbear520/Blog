@@ -1,59 +1,59 @@
 ---
 name: blog-cover
-description: 给 blog/ 下的文章生成封面（剪纸 + 毛笔线的透明 SVG + 品牌底色）。用于文章缺封面或准备上线（用户可能只说“还差张图”），以及重做、统一已有封面。
+description: Generates a cover for an article under blog/ (a transparent SVG of paper cut-outs + brush lines + a brand background color). Use when an article has no cover or is about to go live (the user may only say “还差张图”), and to redo or unify existing covers.
 argument-hint: "[文章 slug]"
 ---
 
-# 博客封面
+# Blog covers
 
-目标文章：$ARGUMENTS（为空时取 `blog/` 里日期最新的一篇，并告诉用户你选了哪篇）。
+Target article: $ARGUMENTS (when empty, take the article with the newest date in `blog/`, and tell the user which one you picked).
 
-一张封面 = 一句视觉隐喻 + 一个底色 + 一个配方文件。渲染由 `npm run cover` 在 Node 里完成，不需要浏览器。
-原语和母题的参数以 `tools/covers/README.md` 为准，动手前先读它；母题长相跑 `npm run cover -- --motifs` 后看 `tools/covers/.preview/motifs.png`。
+One cover = one visual metaphor sentence + one background color + one recipe file. `npm run cover` renders it in Node; no browser is needed.
+The parameters of primitives and motifs follow `tools/covers/README.md`; read it before you start. To see what the motifs look like, run `npm run cover -- --motifs`, then look at `tools/covers/.preview/motifs.png`.
 
-## 这套风格长什么样
+## What this style looks like
 
-用户要的是和 claude.com/blog 封面**看不出区别**。那组封面每张只有两层：一层纸白剪纸块，一层墨黑毛笔线。下面每条都是对着参考站十几张封面数出来的，偏离任何一条都会露馅：
+The user wants covers that **cannot be told apart** from the claude.com/blog covers. Each of those covers has only two layers: one layer of paper-white cut-out shapes and one layer of ink-black brush lines. Each point below was counted from a dozen or so covers on the reference site; departing from any one of them gives the imitation away:
 
-- **纸片不描边，墨线画的是另一件东西。** 墨线画折线、连线、箭头、框架、光标，叠在纸片上面；纸片自己只是一块剪影。唯一的“轮廓”用法是两个同类物件错开叠放：一个只有墨线轮廓，另一个是纸白剪影（`m.bubble`）。
-- **纸片是剪刀剪的。** 几段直边、转角微歪，圆形是看得出棱的八到十一边形（`d.cut` / `d.disc`）。不要撕纸毛边。
-- **墨线约 20 粗，平滑、圆头。** 连线、箭头、框架、光标这些线全图一个粗细；母题里物件自身的粗笔（锁梁、放大镜手柄、终端提示符）本来就粗一档，不算不一致。线宽按画布像素给，`d.at` 的缩放不会改变它，所以不用手动补偿。
-- **动作靠物件和墨线表达，不画手**（程序拼出来的手僵硬惊悚，用户已明确不要）：“点”用墨线光标（纸片上画轮廓，免得和纸白糊在一起），“递出 / 放出”用箭头或一跳一跳的墨线，“托着 / 拿着”直接让物件占满画面，或叠一张 `d.tint` 同类物件。
-- **连接用黑点。** 折线、流程、网络的节点是实心墨点（`d.link`）或纸白剪纸圆（`m.network`），折线在节点处是硬转角；箭头是开口的 `<`（`d.arrow`）。墨线之间留空：箭头起点、虚线起点、光标尖离墨点至少一个线宽，贴在一起会糊成一团墨。
-- **没有星芒、没有文字、没有界面细节。** 窗口圆点、代码符号、文字横线、数字都不画；概念靠几何块、墨线动作表达。
-- **一个大物件顶住画面。** 参考站每张都有一个主物件（投影幕、书、台阶、网络、气泡），最长边 650 以上，几乎顶到画布边；其他东西围着它、叠在它上面，不要隔着一片空白单独站着。几个小物件隔着空白散在画面里，缩到卡片大小就只剩一堆碎片。
-- **画面撑满，但什么都不出画。** 主体组合的长边占画布 85–95%；线条、纸片都在画布内收尾，离边 10–60。参考站没有一根线被画布边切断——列表卡片里画布四周就是底色，切断的线看起来像渲染错误。
-- **纸片之间留缝。** 两块纸白贴在一起会糊成一块；相邻纸片之间至少留 30 的底色，或者其中一块改用 `d.tint`（台阶、领奖台这种本来连在一起的物件，本就该画成一整块 `d.cut` 或纸白与 tint 交替）；墨线物件压在纸片上时别再带纸白底（如 `m.magnifier(d, { lens: false })`）。
+- **Paper shapes have no outline; ink lines draw something else.** Ink lines draw polylines, connecting lines, arrows, frames and cursors, laid on top of the paper shapes; a paper shape itself is only a silhouette. The only “outline” use is two objects of the same kind stacked offset: one is only an ink outline, the other a paper-white silhouette (`m.bubble`).
+- **Paper shapes are cut with scissors.** A few straight edges, corners slightly askew; circles are eight- to eleven-sided polygons with visible facets (`d.cut` / `d.disc`). No torn paper edges.
+- **Ink lines are about 20 thick, smooth, with round caps.** Connecting lines, arrows, frames, cursors and similar lines have one thickness across the whole image; the heavy strokes that are part of an object in a motif (a lock shackle, a magnifier handle, a terminal prompt) are one step thicker by design and do not count as inconsistent. Line width is given in canvas pixels, and the scaling of `d.at` does not change it, so you do not need to compensate by hand.
+- **Actions are shown by objects and ink lines; never draw hands** (hands assembled by a program look stiff and creepy, and the user has said clearly they do not want them): “click” uses an ink-line cursor (drawn as an outline on the paper, so it does not blur into the paper white), “hand over / release” uses an arrow or a hopping ink line, and “hold / carry” lets the object fill the frame, or stacks a `d.tint` object of the same kind.
+- **Connections use black dots.** The nodes of polylines, flows and networks are solid ink dots (`d.link`) or paper-white cut circles (`m.network`), and polylines have hard corners at nodes; arrows are an open `<` (`d.arrow`). Leave space between ink lines: arrow starts, dashed-line starts and cursor tips stay at least one line width from an ink dot; touching, they blur into one blob of ink.
+- **No starbursts, no text, no interface details.** Do not draw window dots, code symbols, text lines or numbers; concepts are expressed by geometric shapes and ink-line actions.
+- **One large object holds the frame.** Every cover on the reference site has one main object (a projection screen, a book, stairs, a network, bubbles), with a longest side of 650 or more, reaching almost to the canvas edge; other things surround it or lie on it, and do not stand alone across a stretch of empty space. Several small objects scattered across the frame with space between them leave only a pile of fragments when shrunk to card size.
+- **The frame is full, but nothing leaves it.** The long side of the main group takes 85–95% of the canvas; lines and paper shapes all end inside the canvas, 10–60 from the edge. On the reference site no line is cut by the canvas edge. In a list card the canvas is surrounded by the background color, and a cut line looks like a rendering error.
+- **Leave gaps between paper shapes.** Two paper-white shapes that touch blur into one; leave at least 30 of background color between neighboring paper shapes, or switch one of them to `d.tint` (objects that are joined by nature, such as stairs or a podium, should be drawn as one whole `d.cut` or alternate paper white and tint); an ink-line object laid on a paper shape should not carry its own paper-white base (such as `m.magnifier(d, { lens: false })`).
 
-## 步骤
+## Steps
 
-1. **读文章，找隐喻。** 读 `blog/<slug>/index.md` 全文，找出文章的核心动作或矛盾，再从下面的构图里挑一种落地，写成一句话：
-   - 物件 + 墨线动作：一块大纸片（订阅卡片、一本书、一个模块）上叠墨线光标、箭头，或一张 tint 同类物件错开叠放
-   - 板面 + 墨线内容：投影幕、画架、窗口上画折线、乱线团、提示符
-   - 几何块 + 连线 / 箭头：三角、方块、剪纸圆之间用黑点连线或箭头串起来（流程、编排、迁移）
-   - 网络 / 图表：纸白连线 + 剪纸圆节点，或坐标轴 + 折线
-   - 剪影 + 动作：纸白台阶 + 墨线一跳一跳往上；两只气泡一实一虚错开
-   一张图至多两组东西（常见是“一个大物件 + 叠在上面的墨线”；板面上画的折线算进板面那一组）。先想清楚读者在列表里扫一眼能认出什么，再想它像不像文章：认不出的隐喻再贴切也没用。
-   母题库没有的物件，先在配方里用 `d.cut` / `d.brush` / `d.link` 拼；同一物件第二次用到时再提为母题加进 `lib/motifs.js`（局部坐标以 (0,0) 为中心，标称尺寸 600–750）。
-   完成标准：隐喻一句话和选定的构图都写下来了。
-2. **选底色。** 文章在 `src/data/posts.js` 里已经登记了 `swatch`（重做封面）就沿用它，除非用户要求换色——换色会连带改变列表里的深浅交替。新文章排在列表最前面：11 个底色（`src/data/swatches.json`）都已经用过，所以在和紧挨着那篇深浅相反的几个里，挑 `src/data/posts.js` 中出现次数最少、又和相邻两篇不同色的。深色是 clay / plum / mineral / olive / fig / sky，浅色是 peach / oat / heather / cactus / coral。选得不对时，第 4 步渲染会打 ⚠。
-   完成标准：选定了一个底色，说得出为什么是它。
-3. **写配方。** 复制 `tools/covers/recipes/example.js` 为 `tools/covers/recipes/<slug>.js`，填 `swatch`、`seed`、`draw(d, m)`。先画纸片、后画墨线（后画的压在上面）。用 `d.at({ x, y, s, rot, flip }, () => ...)` 摆位，母题可以旋转、放大、镜像；出画的部分靠位置和缩放收回来，贴边的长线可以给 `d.brush` 加 `trim`。
-4. **渲染并看图。** 运行 `npm run cover -- <slug> --preview`：终端会打印图形范围和越界点数，`tools/covers/.preview/<slug>.png` 是 1000² 画布，`<slug>-card.png` 是列表卡片里的样子。Read 画布图，再跑 `npm run cover -- --sheet` 看它和其他封面放在一起是否统一。逐项核对：
-   - 扫一眼能认出物件，也能和文章主题对上
-   - 主物件最长边 650 以上，画面里没有大片空着的象限
-   - 没有手
-   - 纸片没有描边、没有星芒、没有文字或界面细节
-   - 墨线都压在纸片上面，自己画的线粗细一致
-   - 终端显示“无越界”，且没有任何 ⚠。越界、贴边、长边不在 85–95%、两块纸片相隔不到 25、底色和列表里的邻居撞色或同深浅，都会打 ⚠；其余几项要靠眼睛看
-   - 纸片之间没有粘连成一块
+1. **Read the article, find the metaphor.** Read all of `blog/<slug>/index.md`, find the article's core action or tension, then pick one of the compositions below to carry it, and write it as one sentence:
+   - Object + ink-line action: a large paper shape (a subscription card, a book, a module) with an ink cursor or arrow on it, or a tint object of the same kind stacked offset
+   - Board + ink-line content: a projection screen, an easel or a window with a polyline, a tangle of lines or a prompt drawn on it
+   - Geometric shapes + connecting lines / arrows: triangles, squares and cut circles strung together with black-dot lines or arrows (flows, orchestration, migration)
+   - Network / chart: paper-white connecting lines + cut-circle nodes, or axes + a polyline
+   - Silhouette + action: paper-white stairs + an ink line hopping upward; two bubbles, one solid and one outline, offset
+   One image has at most two groups of things (usually “one large object + ink lines on top of it”; a polyline drawn on a board counts as part of the board's group). First be clear what a reader can recognize at a glance in the list, then think about whether it fits the article: a metaphor nobody can recognize is useless however apt it is.
+   For an object the motif library does not have, first assemble it in the recipe with `d.cut` / `d.brush` / `d.link`; the second time the same object is needed, promote it to a motif and add it to `lib/motifs.js` (local coordinates centered at (0,0), nominal size 600–750).
+   Done when: the one-sentence metaphor and the chosen composition are written down.
+2. **Pick the background color.** If the article already has a `swatch` registered in `src/data/posts.js` (redoing a cover), keep it, unless the user asks for a change; a color change also changes the dark/light alternation in the list. A new article goes at the top of the list: all 11 background colors (`src/data/swatches.json`) have already been used, so among the ones whose shade is opposite to the article right next to it, pick the one that appears least often in `src/data/posts.js` and differs from both neighbors. The dark ones are clay / plum / mineral / olive / fig / sky; the light ones are peach / oat / heather / cactus / coral. When the choice is wrong, the rendering in step 4 prints ⚠.
+   Done when: one background color is chosen, and you can say why.
+3. **Write the recipe.** Copy `tools/covers/recipes/example.js` to `tools/covers/recipes/<slug>.js`, and fill in `swatch`, `seed`, `draw(d, m)`. Draw paper shapes first, ink lines after (what is drawn later lies on top). Place things with `d.at({ x, y, s, rot, flip }, () => ...)`; motifs can be rotated, scaled and mirrored; bring parts that leave the frame back with position and scale, and long lines near the edge can get `trim` on `d.brush`.
+4. **Render and look at the image.** Run `npm run cover -- <slug> --preview`: the terminal prints the shape bounds and the number of out-of-bounds points; `tools/covers/.preview/<slug>.png` is the 1000² canvas, and `<slug>-card.png` is how it looks in a list card. Read the canvas image, then run `npm run cover -- --sheet` to see whether it is consistent with the other covers. Check item by item:
+   - The object is recognizable at a glance and matches the article's topic
+   - The main object's longest side is 650 or more, and no quadrant of the frame is largely empty
+   - No hands
+   - Paper shapes have no outlines, and there are no starbursts, text or interface details
+   - Ink lines all lie on top of paper shapes, and the lines you drew have one thickness
+   - The terminal shows “无越界” (no out-of-bounds), and there is no ⚠ at all. Out of bounds, touching the edge, a long side outside 85–95%, two paper shapes less than 25 apart, and a background color that is the same color as its list neighbors or on the same dark/light side as them all print ⚠; the other items need your eyes
+   - No paper shapes stick together into one
 
-   任一项不过就改坐标 / 缩放 / 换 seed，重渲再看；全部通过才进入下一步。
-5. **登记。** `src/data/posts.js` 对应条目加 `swatch: '<名>'` 和 `cover: '/img/blog/cover-<slug>.svg'`；`tools/covers/README.md` 封面清单加一行（slug、底色、文件、配方）。重做封面时这两处已有登记，底色没换就不用动。
-   完成标准：`npm run test:covers` 通过（它核对 SVG 是不是配方渲出来的那张、尺寸规则、三处登记是否一致）；新文章的 `git status` 恰好出现配方、SVG、posts.js、README 四处改动（加了母题则多一处 `lib/motifs.js`，这时要 `npm run cover -- --all` 重渲，测试会指出哪几张变了），重做封面只有配方和 SVG。
+   If any item fails, change coordinates / scale / seed, render again and look again; go to the next step only when everything passes.
+5. **Register.** In the matching entry of `src/data/posts.js`, add `swatch: '<名>'` and `cover: '/img/blog/cover-<slug>.svg'`; add a line to the cover list in `tools/covers/README.md` (slug, background color, file, recipe). When redoing a cover, both places are already registered; if the background color did not change, leave them.
+   Done when: `npm run test:covers` passes (it checks that the SVG is the one the recipe renders, the size rules, and that the three registrations agree); for a new article `git status` shows exactly four changes: recipe, SVG, posts.js, README (if you added a motif, one more: `lib/motifs.js`; then rerender with `npm run cover -- --all`, and the test points out which covers changed); for a redone cover, only the recipe and the SVG.
 
-最后向用户报告：隐喻一句话、用的构图、底色。预览图在这台机器上用户打不开：把 `<slug>-card.png` 和 `sheet.png` 用 `scp` 放到 Windows 文档里的 html 文件夹（`ssh windows`，`C:/Users/Administrator/Documents/html`），报告里写文件名。
+Finally report to the user: the one-sentence metaphor, the composition used, the background color. The user cannot open the preview images on this machine: put `<slug>-card.png` and `sheet.png` with `scp` into the html folder in Windows Documents (`ssh windows`, `C:/Users/Administrator/Documents/html`), and write the file names in the report.
 
-## 环境提示
+## Environment notes
 
-- 仓库 `node_modules` 可能是空的。缺 `@resvg/resvg-js` 时在 scratchpad 里单独 `npm i @resvg/resvg-js`（全量依赖留给 CI），再用 `NODE_PATH=<scratchpad>/node_modules node tools/covers/render.js <slug> --preview` 渲染。
+- The repository's `node_modules` may be empty. When `@resvg/resvg-js` is missing, run `npm i @resvg/resvg-js` on its own in the scratchpad (leave the full dependencies to CI), then render with `NODE_PATH=<scratchpad>/node_modules node tools/covers/render.js <slug> --preview`.

@@ -1,33 +1,33 @@
 ---
 name: verify-blog
-description: 在真实浏览器里验证小熊的博客（huangsitao.fun）：用 Mac 上的 agent-browser 像读者一样打开线上页面、点按钮，留下截图和页面状态作证据。用于改了组件、主题覆盖、插件或带交互的正文之后的验收，用户说“去页面上看看 / 点一下 / 验证一下”，以及排查某个页面功能是不是坏了。
+description: "Verifies 小熊 (Little Bear)'s blog (huangsitao.fun) in a real browser: uses agent-browser on the Mac to open live pages and click buttons like a reader, keeping screenshots and page state as evidence. Use for acceptance checks after changing components, theme overrides, plugins or interactive body content, when the user says “去页面上看看 / 点一下 / 验证一下”, and when investigating whether some page feature is broken."
 ---
 
-# 验证博客页面
+# Verifying blog pages
 
-站点是静态网页，读者能碰的只有浏览器里的页面。验证就是在线上页面上走一遍读者的操作，记下操作前后的状态。驱动工具是 agent-browser，会话名固定为 `verify-blog`。浏览器在 Mac 上开，不在 kvm 上开：每条 agent-browser 命令都经 `scripts/ab.sh` 转到 Mac 上执行，参数和 agent-browser 的一样，下文写成 `$V/ab.sh`。功能清单在 [features/README.md](features/README.md)，每个功能一个文件，写了从哪进、怎么点、看到什么算对。
+The site is static web pages; all a reader can touch is the page in the browser. Verifying means walking through a reader's actions on the live page and recording the state before and after. The driving tool is agent-browser, with the session name fixed as `verify-blog`. The browser opens on the Mac, not on kvm: every agent-browser command goes through `scripts/ab.sh` to run on the Mac, with the same arguments as agent-browser, written below as `$V/ab.sh`. The feature list is in [features/README.md](features/README.md), one file per feature, saying where to enter, what to click and what counts as correct.
 
-一次验证走五步：上线 → 检查 → 驱动 → 存证据 → 清理。每一步末尾写了完成标准。
+One verification has five steps: go live → check → drive → keep evidence → clean up. Each step ends with its done-when condition.
 
-## 1. 上线
+## 1. Go live
 
-验证的对象是部署后的 `https://huangsitao.fun`。它是只读的静态文件，几轮验证同时打开也不会互相影响。
+What you verify is the deployed `https://huangsitao.fun`. It is read-only static files, so several verification rounds open at the same time do not affect each other.
 
-1. 改动照项目的提交规则提交，推到 `main`。
-2. 等 CI 跑完。推送后要过几秒 run 才出现，`id` 为空就过一会儿再取：
+1. Commit the change by the project's commit rules and push to `main`.
+2. Wait for CI to finish. The run appears a few seconds after the push; if `id` is empty, try again a little later:
 
    ```bash
    id=$(gh run list --commit "$(git rev-parse HEAD)" -L 1 --json databaseId -q '.[0].databaseId')
    gh run watch "$id" --exit-status
    ```
 
-   CI 失败就不会部署，线上还是旧版本。失败原因用 `gh run view "$id" --log-failed` 看。
+   When CI fails, it does not deploy, and the live site is still the old version. See why it failed with `gh run view "$id" --log-failed`.
 
-完成标准：CI 通过。
+Done when: CI passes.
 
-## 2. 检查
+## 2. Check
 
-先定这一轮的证据目录，再把检查结果存进去。证据放 `test-results/verify-blog/<时间>-<功能名>/`，这个目录被 git 忽略，清理时不删。时间精确到秒，先跑一次 `date +%Y%m%d-%H%M%S` 得到它。Bash 调用之间不保留 shell 变量，之后每次调用都把下面前两行原样再写一遍：
+First set this round's evidence directory, then save the check results into it. Evidence goes in `test-results/verify-blog/<time>-<feature name>/`; git ignores this directory, and cleanup does not delete it. The time is precise to the second; run `date +%Y%m%d-%H%M%S` once first to get it. Shell variables do not persist between Bash calls, so write the first two lines below again exactly in every later call:
 
 ```bash
 E=$PWD/test-results/verify-blog/20261201-093015-run-output   # 换成你的时间和功能名
@@ -36,19 +36,19 @@ mkdir -p "$E"
 $V/doctor.sh > "$E/doctor.txt"; rc=$?; cat "$E/doctor.txt"; echo "exit=$rc"
 ```
 
-脚本只读：不开浏览器，不写文件。它经 ssh 读 Mac 上的浏览器会话。它逐行报告 `ok` / `FAIL` / `skip`，有 `FAIL` 时退出码为 1：
+The script is read-only: it opens no browser and writes no files. It reads the browser sessions on the Mac over ssh. It reports `ok` / `FAIL` / `skip` line by line, and exits with code 1 when there is a `FAIL`:
 
-- **线上版本号**：读 `/walkthrough-revision.json`（CI 构建时写入）。线上版本要“包含”期望的提交：就是它，或者是它之后的提交（别人在你之后又推送了）。不带参数时期望的是本地 HEAD，要验证别的提交就把提交号作为参数传进去。对不上时，它会说明是还没推送，还是 CI 没跑完。
-- **页面**：`/` 和 `/bloglist/` 返回 200。
-- **浏览器会话**：先确认 `ssh mac` 连得上、Mac 上的 agent-browser 能用。Mac 上 `verify-blog` 已经存在，说明另一轮验证正在用它。别驱动它，也别关它，等它结束或者问用户。
+- **Live version**: reads `/walkthrough-revision.json` (written by CI at build time). The live version must “contain” the expected commit: be that commit, or a commit after it (someone else pushed after you). Without arguments the expected commit is the local HEAD; to verify another commit, pass its hash as an argument. When they do not match, it says whether the commit is not pushed yet or CI has not finished.
+- **Pages**: `/` and `/bloglist/` return 200.
+- **Browser session**: first confirms that `ssh mac` connects and agent-browser on the Mac works. If `verify-blog` already exists on the Mac, another verification round is using it. Do not drive it, and do not close it; wait for it to finish, or ask the user.
 
-开了会话以后再检查，要带 `--own-session`：`$V/doctor.sh --own-session`。这时 `verify-blog` 存在才算正常，不存在说明浏览器挂了，要重新开。下面两种时候要再检查：页面表现出乎意料时（找不到元素、白屏、报错），以及同一轮接着验证下一个功能、给它建新证据目录时。先确认站点和浏览器本身没问题，再去怀疑功能。
+Checks after you have opened the session take `--own-session`: `$V/doctor.sh --own-session`. Then `verify-blog` existing is normal, and its absence means the browser died and must be reopened. Check again in these two cases: when the page behaves unexpectedly (element not found, white screen, errors), and when the same round goes on to verify the next feature and you create a new evidence directory for it. First confirm that the site and the browser themselves are fine, then suspect the feature.
 
-完成标准：退出码 0。
+Done when: exit code 0.
 
-## 3. 驱动
+## 3. Drive
 
-开会话，桌面宽度，深色主题：
+Open the session, desktop width, dark theme:
 
 ```bash
 $V/ab.sh --session verify-blog set viewport 1440 1000
@@ -56,11 +56,11 @@ $V/ab.sh --session verify-blog open "https://huangsitao.fun/docs/python/弱引�
 $V/ab.sh --session verify-blog wait --fn '!!document.querySelector("article h1")'
 ```
 
-最后一条成功返回，页面才算可用。命令以退出码 255 失败时是连不上 Mac：先 `ssh mac true` 查线路，别改到 kvm 上开浏览器。
+The page is usable only when the last command returns successfully. When a command fails with exit code 255, it cannot reach the Mac: first check the line with `ssh mac true`; do not switch to opening the browser on kvm.
 
-然后打开要验证的功能文件，照它的步骤做。所有功能通用的约定：
+Then open the file of the feature to verify and follow its steps. Conventions shared by all features:
 
-- **点击一律用 `click.sh`。** agent-browser 的 `click` 和 `find … click` 不会先把目标滚进视口：目标在视口外时，命令照样报 `✓ Done`，其实什么也没点到。`click.sh` 等目标出现（最多 10 秒），把它瞬间滚到视口正中，确认那里没被别的元素盖住，再用鼠标点：
+- **Always click with `click.sh`.** agent-browser's `click` and `find … click` do not scroll the target into the viewport first: when the target is outside the viewport, the command still reports `✓ Done`, but nothing was actually clicked. `click.sh` waits for the target to appear (up to 10 seconds), scrolls it instantly to the center of the viewport, confirms that no other element covers it there, then clicks with the mouse:
 
   ```bash
   $V/click.sh '<CSS 选择器>'               # 第一个匹配的元素
@@ -68,20 +68,20 @@ $V/ab.sh --session verify-blog wait --fn '!!document.querySelector("article h1")
   $V/click.sh '<CSS 选择器>' --text '跳过'  # 文字正好是“跳过”的那个
   ```
 
-  选择器优先用读者看得到的可读名称（`button[aria-label="…"]`）、`role` 和组件的 `data-*` 属性。
-- **每次点击后确认结果。** 用 `wait --fn '<JS 条件>'` 等结果出现，或者读一次状态。`✓ Done` 只说明命令发出去了。不用固定的 `wait 2000`。
-- **键盘操作**用 `$V/ab.sh --session verify-blog press <键>`，作用在当前焦点上。
-- **每条命令都带 `--session verify-blog`。** 别靠环境变量传会话名，环境变量也传不到 Mac 上。
-- **主题用地址参数。** 在地址后加 `?docusaurus-theme=dark` 或 `light`，这是 Docusaurus 自己读的参数。手机宽度用 `set viewport 390 844`。
-- **地址照原样写中文和空格**，放在双引号里，agent-browser 会自己编码。
-- **`eval` 的输出是 JSON。** 返回对象时用 `json.load` 读一次就行；返回字符串时外面带引号和转义，和文件比较前先解开。
-- **预期值从源文件取**，不凭记忆写：预录输出在正文的 `output` 围栏里，演练和测验的数据在 `src/data/`。在 Node 里导入数据文件用 `tools/data-module.mjs`，它不依赖 `node_modules`，例子见 walkthrough 和 quiz 两个功能文件。
+  For selectors, prefer the readable names readers can see (`button[aria-label="…"]`), `role`, and the components' `data-*` attributes.
+- **Confirm the result after every click.** Wait for the result with `wait --fn '<JS condition>'`, or read the state once. `✓ Done` only means the command was sent. Do not use a fixed `wait 2000`.
+- **Keyboard actions** use `$V/ab.sh --session verify-blog press <key>`, acting on the current focus.
+- **Every command carries `--session verify-blog`.** Do not pass the session name through an environment variable; environment variables do not reach the Mac either.
+- **Set the theme with a URL parameter.** Add `?docusaurus-theme=dark` or `light` to the address; Docusaurus reads this parameter itself. For phone width use `set viewport 390 844`.
+- **Write Chinese and spaces in addresses as they are**, inside double quotes; agent-browser encodes them itself.
+- **`eval` output is JSON.** When it returns an object, one `json.load` is enough; when it returns a string, it comes wrapped in quotes and escapes, so unwrap it before comparing with a file.
+- **Take expected values from the source files**, not from memory: pre-recorded output is in the body's `output` fences, and walkthrough and quiz data are in `src/data/`. To import data files in Node, use `tools/data-module.mjs`, which does not depend on `node_modules`; examples are in the walkthrough and quiz feature files.
 
-完成标准：功能文件列出的每一步都做了，每一步都看到了它写明的结果。做不到的步骤照第 4 步报告，不换一条更容易的路径顶替。
+Done when: every step the feature file lists was done, and each step showed the result it states. Report steps you could not do as step 4 says; do not substitute an easier path.
 
-## 4. 存证据
+## 4. Keep evidence
 
-证据都写进第 2 步建的 `$E`：
+All evidence goes into the `$E` created in step 2:
 
 ```bash
 $V/show.sh '<要拍的元素>' > /dev/null
@@ -93,19 +93,19 @@ $V/ab.sh --session verify-blog eval '<读状态的 JS>' > "$E/state.json"
 $V/ab.sh --session verify-blog errors > "$E/errors.txt"
 ```
 
-- **截图写 kvm 上的绝对路径。** `ab.sh` 在 Mac 上截完取回这个路径；相对路径会落进仓库根目录。
-- **截整个视口，拍之前用 `show.sh` 把要拍的东西摆到正中。** `show.sh` 的参数和 `click.sh` 一样。带选择器的元素截图（`screenshot <选择器> <路径>`）在这个站点上得到的是一整块空白。
+- **Screenshots use absolute paths on kvm.** `ab.sh` takes the screenshot on the Mac and brings it back to this path; a relative path lands in the repository root.
+- **Capture the whole viewport, and before capturing use `show.sh` to put what you want in the center.** `show.sh` takes the same arguments as `click.sh`. Element screenshots with a selector (`screenshot <selector> <path>`) come out as one blank block on this site.
 
-证据的标准：
+The standard for evidence:
 
-- **走读者的路径。** 点按钮、按键、粘贴，不调用组件内部的函数，也不直接改 DOM 制造结果。只有浏览器以外的边界可以替代：Mac 上的无头浏览器读写不了剪贴板，就在页面里截下写进剪贴板的内容（`clipboard.sh`，见 copy-page）。
-- **操作和结果都要留。** 至少有操作前、操作后两张截图，外加一份操作后的状态文件。只有最后一屏不算证据。
-- **核对副作用。** 复制的内容和 `.md` 文件逐字节比较，新标签页核对地址，演练核对高亮行号和数据文件。看起来对不算数。
-- **做不到就照实报告。** 写明哪个功能的哪一步、试过的命令、缺的前提条件。
+- **Follow the reader's path.** Click buttons, press keys, paste; do not call the components' internal functions, and do not change the DOM directly to produce a result. Only boundaries outside the browser may be substituted: the headless browser on the Mac cannot read or write the clipboard, so capture inside the page what gets written to the clipboard (`clipboard.sh`; see copy-page).
+- **Keep both the action and the result.** At least two screenshots, before and after the action, plus one state file after the action. The last screen alone does not count as evidence.
+- **Check side effects.** Compare copied content with the `.md` file byte for byte, check the address of a new tab, and check a walkthrough's highlighted line numbers against the data file. Looking right does not count.
+- **When you cannot do it, report it truthfully.** Say which step of which feature, the commands you tried, and the missing preconditions.
 
-完成标准：证据目录里有 `doctor.txt`、操作前后的截图、状态文件和 `errors.txt`；状态文件里的值和功能文件写的预期一致；`errors.txt` 是空的。
+Done when: the evidence directory has `doctor.txt`, the before and after screenshots, the state file and `errors.txt`; the values in the state file match the expectations the feature file states; `errors.txt` is empty.
 
-## 5. 清理
+## 5. Clean up
 
 ```bash
 $V/ab.sh --session verify-blog close
@@ -113,10 +113,10 @@ $V/ab.sh session list               # 不应再有 verify-blog
 ls "$E"                             # 证据还在
 ```
 
-只关本轮自己开的会话。第 2 步检查时就已经存在的 `verify-blog` 属于另一轮验证，不关它。中途失败、放弃或换方向时，也照这一步关掉自己的会话。失败那几次留下的证据目录是你自己的，可以删；别的运行留下的不动。
+Close only the session this round opened itself. A `verify-blog` that already existed during the step 2 check belongs to another verification round; do not close it. When you fail, give up or change direction midway, also close your own session by this step. Evidence directories left by your failed attempts are your own and can be deleted; leave those of other runs alone.
 
-完成标准：`session list` 里没有本轮的 `verify-blog`，证据目录还在。
+Done when: `session list` has no `verify-blog` of this round, and the evidence directory is still there.
 
-## 交付
+## Delivery
 
-报告里写：验证的提交和 CI 结果，验证过的页面的线上链接，每个功能是通过、失败还是做不到，以及证据目录的路径。用户自己打开链接看页面，所以截图只留给你和审查的人，不贴给用户当验收。
+The report says: the commit verified and the CI result, the live links of the pages verified, whether each feature passed, failed or could not be done, and the path of the evidence directory. The user opens the links and looks at the pages themself, so screenshots are only for you and the reviewers; do not paste them to the user as acceptance.

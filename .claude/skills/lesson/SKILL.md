@@ -1,17 +1,17 @@
 ---
 name: lesson
-description: 把一个主题或一段代码的设计写成博客里的一门课，读起来像 academy.claude.com 的课文。
+description: Writes one topic, or the design of a piece of code, as a course on the blog that reads like the lessons on academy.claude.com.
 argument-hint: "[位置/主题，如 docs/<分类>/<课程名>]"
 disable-model-invocation: true
 ---
 
-# 课程笔记
+# Course notes
 
-把用户的一个想法写成博客里的一门**课**，读起来要像在 academy.claude.com 上课。每一课按内容从 Academy 的整套讲法里挑一种（见 [讲法目录](references/skeletons.md)）；读感是共同的：每课只讲一个概念，几分钟读完，段落短，图和课内检查把机制摆到眼前，代码放在紧随其后的演练页里，整门课最后一篇概念评估。读者是用户自己。
+Write one of the user's ideas as a **course** on the blog; it should read like taking a course on academy.claude.com. Each lesson picks, by its content, one of the ways Academy teaches (see [Teaching patterns](references/skeletons.md)); the reading feel is shared: each lesson covers only one concept and takes a few minutes to read, paragraphs are short, figures and in-lesson checks put the mechanism in front of the reader, the code goes in the walkthrough page right after, and the whole course ends with one concept assessment. The reader is the user themself.
 
-目标位置在 AGENTS.md 里的硬约束照守。引号一律用 “”。课文里不放 `run` 输出面板（见 [组件怎么选](references/components.md)）。
+Keep to the hard constraints for the target location in AGENTS.md. Quotes are always “”. Lessons contain no `run` output panels (see [Choosing components](references/components.md)).
 
-## 输入
+## Input
 
 ```text
 /lesson docs/<分类>/<课程名>
@@ -19,39 +19,39 @@ disable-model-invocation: true
 代码：<源仓库路径>（讲代码设计时给）
 ```
 
-- **位置**：`docs/<分类>/<课程名>`；推断不出来时停下来问。
-- **规模**：三个概念及以上做成课程（索引页 + 概念课 + 演练页 + 概念评估）；一两个概念写成单篇概念课加演练页，不加测验。
+- **Location**: `docs/<category>/<course name>`; when you cannot infer it, stop and ask.
+- **Size**: three or more concepts make a course (index page + concept lessons + walkthrough pages + concept assessment); one or two concepts become a single concept lesson plus a walkthrough page, with no quiz.
 
-## 步骤
+## Steps
 
-1. **同步，校准读感。** `git pull --ff-only`。读 [读感](references/style.md) 和 [讲法目录](references/skeletons.md)。然后读范文，标杆是 Academy 原文：
-   - **按这门课的主题和要用的课型，挑两三篇最接近的 Academy 原文。** 抓取稿在 `~/workspace/academy-research/`（仓库外，只在这台机器上）：`api-*.txt` 是《使用 Claude API 构建》工具使用与智能体两章，`mcp-*.txt` 是 MCP 高级主题，`cc-*.txt` 是 Claude Code 101、子代理入门和智能体技能入门，`cap-*.txt` 是 AI 能力与局限，`use-*.txt` 是教程和用例（多数是整页文字或交互转储，`--stats` 解析不出正文会提示跳过，能并排量的只有 `use-visualize.txt` 这类正文稿）。每行开头是元素类型，`P`、`LI`、`H2` 是正文，`IMG` 是配图；配图原件在 `fig/`、`img/`，页面截图在 `shots/`，都可以直接打开看。
-   - **演练页的范文**是 `docs/MCP/Model Context Protocol：高级主题/核心 MCP 功能/02-sampling-walkthrough.mdx` 和步骤数据 `src/data/mcpWalkthroughs/sampling.js`（只看 `steps`）。
-   目标目录里已有的课文只用来对齐叫法和具名场景，写法以范文为准。
-   完成标准：对读过的每篇范文，能说出它的课型、开头怎么切入、小标题序列、每张图前后各是什么文字、怎么收尾。
-2. **读代码，拆概念。** 讲代码设计时读真实代码：入口、核心实现、测试。把要讲的东西拆成**概念**，一个概念就是一课。每个概念写下四样：读者会问的那个问题（一句），一个具体场景（顾客的一句话、一件商品，名字和数字取自代码），工作原理（4–6 步，每步主语完整，不出现代码名），实现在哪（`文件:行号`，留给核对和演练用，不进正文）。
-   完成标准：每个概念的四样都齐，而且问题和原理都能用平常话说清；说不清的概念再拆。
-3. **出大纲表，等确认。** 一行一页：课名（中文；概念课就用概念名）、课型和照的 Academy 课（见 [讲法目录](references/skeletons.md)）、开头怎么切入、读者的问题、具名场景、小标题序列、每张图画什么（各一句）、课内检查（快速检查的题干）、收尾方式、演练页的步骤标题。同一门课里，各课按内容选不同的课型和收尾，别全用同一个骨架。演练页排在它讲的概念课后面；相邻两课读的是同一组代码时，共用一页演练。发给用户，确认后再往下写。
-   完成标准：用户确认了大纲表，提出的改动都已改进表里。
-4. **做代码快照。** 演练里的代码不手抄：把要展示的文件从源仓库原样复制进 `src/data/codeWalkthroughs/<名字>.files.js`（`export default { 展示路径: 文件内容 }`，文件头注释写明来源仓库和提交），用脚本生成、别手改，一起提交，因为 CI 里没有源仓库。
-   完成标准：快照里每个文件都和源仓库逐字节相同，文件头写明了来源仓库和提交。
-5. **写概念课和配图。** 照大纲表写，读感照 [读感](references/style.md)：先合上代码，按第 2 步写下的平常话把课写完；再逐句对照代码核对事实，错了就改那句话，核对的过程不写进正文。图照 [出图规范](references/diagrams.md)，组件（快速检查、阅读更多等）照 [组件怎么选](references/components.md)，文件结构照 [课程结构](references/course.md)。
-   配图用哪个技能听用户的，没说就先问（见出图规范“画法”）。diagram-design 画的图用 `scripts/preview_diagrams.py <variant> ... --shot` 渲染出来看一眼；academy 的图用它自己的 `render.mjs` 自检。
-   标题下的课序和时长由 lint 算：写完先跑 `python3 .claude/skills/lesson/scripts/lesson_lint.py --fix <课文>`，它把 `<LessonMeta>` 写到 H1 下一行（已有就更新数字），篇幅改了再跑一次。
-   完成标准：`python3 .claude/skills/lesson/scripts/lesson_lint.py <课文>` 没有 FAIL；每个 WARN 要么改掉，要么能说出保留的理由。
-6. **写演练页。** 页面照 [讲法目录](references/skeletons.md) 的“演练页”，步骤数据照 [组件怎么选](references/components.md) 的 `McpWalkthrough` 一行：每步一两句话，只框住这一步讲的那几行。
-   完成标准：对演练页跑同一个 lint 没有 FAIL。
-7. **补测试。** 新演练的数据放 `src/data/mcpWalkthroughs/<variant>.js`（一个 variant 一个文件，在同目录 `index.js` 里 import 并加进 `WALKTHROUGHS`），再加进 `tools/walkthrough-browser.mjs` 的 `lessons`，CI 用它在真实页面上逐步点一遍。现有三项由 `.map(...)` 生成，路径固定在“核心 MCP 功能”下；别处的演练在数组里另写一项：`{ name: '<variant>', path: '/docs/<分类>/<课程名>/<slug>-walkthrough/', data: (await importDataModule(join(repo, 'src/data/mcpWalkthroughs/<variant>.js'))).default }`。`importDataModule` 只处理数据文件开头那几行 import（`focusRange`、第 4 步的快照文件，不带扩展名也行）。新 variant 加进 `src/components/ProjectCodeViewer/actions.test.mjs` 的 `supported` 白名单。这台 KVM 只跑纯 Node 的测试，构建和浏览器测试交给 CI：`npm run test:diagrams && npm run test:message-flow && npm run test:focus-range && npm run test:quick-check && node --test src/components/ProjectCodeViewer/actions.test.mjs`。
-   完成标准：这条命令全过；`WALKTHROUGHS`、`supported`、`lessons` 三处都有新 variant。
-8. **通读对照。** 先跑 `python3 .claude/skills/lesson/scripts/lesson_lint.py --stats <自己的课> <第 1 步挑的 Academy 抓取稿 .txt>`，把字数、段落、图和密度并排看；再重读那几篇原文，从头读自己的课：段落的长短、图和检查出现的频率、读到哪里需要停下来查别处，都和原文比一比。哪一段读着比原文吃力，就把那段拆短，或者把细节挪进演练、收进“阅读更多”。
-   完成标准：`--stats` 里每项偏离范文的数字，要么改掉，要么说得出保留的理由；读着吃力的段落都处理过。
-9. **提交、看 CI、截图对照。** 提交信息用中文，按 `feat:` / `docs:` 前缀写改了什么，只描述改动本身；直接推 `main`，`gh run watch <id> --exit-status` 等 CI。CI 通过后用 `python3 .claude/skills/lesson/scripts/page_shots.py <线上链接> ...` 截线上页面（浅色，再加 `--theme dark` 截一遍；脚本在 Mac 上开浏览器，图取回 kvm），和 `~/workspace/academy-research/shots/` 里同课型的 Academy 截图（同样 1280 宽；这一型没有整页截图时，版面用最接近的整页截图对照，图用 `fig/`、`img/` 里的原图对照）并排看：图有没有被裁、图里的字是不是太小、段落和图的节奏、标题下的标签、快速检查和演练能不能用。哪里不如原文，改了再推，再截。
-   完成标准：截图里每一页都说得出和对应 Academy 截图的差别，剩下的差别都是有意的（比如深色模式、可放大的图）。
-10. **给链接。** 把线上链接交给用户，并附上每课照的 Academy 原文链接（`https://academy.claude.com/zh-CN/courses/<课程>/<课>`，抓取稿第一行就是），方便用户对照着读。截图只给自己核对用，不交给用户。
+1. **Sync, calibrate the reading feel.** `git pull --ff-only`. Read [Reading feel](references/style.md) and [Teaching patterns](references/skeletons.md). Then read model texts; the benchmark is the Academy originals:
+   - **By this course's topic and the lesson types you will use, pick the two or three closest Academy originals.** The scraped texts are in `~/workspace/academy-research/` (outside the repository, only on this machine): `api-*.txt` are the tool use and agents chapters of 《使用 Claude API 构建》 (Building with the Claude API), `mcp-*.txt` are MCP advanced topics, `cc-*.txt` are Claude Code 101, 子代理入门 (Introduction to subagents) and 智能体技能入门 (Introduction to agent skills), `cap-*.txt` are AI capabilities and limitations, `use-*.txt` are tutorials and use cases (most are whole-page text or interaction dumps; when `--stats` cannot parse a body it says so and skips it; the only ones you can measure side by side are body texts such as `use-visualize.txt`). Each line starts with the element type: `P`, `LI`, `H2` are body text, `IMG` is a figure; the original figures are in `fig/` and `img/`, and page screenshots are in `shots/`; you can open all of them directly.
+   - **The model walkthrough page** is `docs/MCP/Model Context Protocol：高级主题/核心 MCP 功能/02-sampling-walkthrough.mdx` with the step data `src/data/mcpWalkthroughs/sampling.js` (look only at `steps`).
+   Lessons already in the target directory are used only to align names and named scenarios; how to write follows the model texts.
+   Done when: for each model text you read, you can say its lesson type, how it opens, its sequence of subheadings, what text comes before and after each figure, and how it ends.
+2. **Read the code, split it into concepts.** When teaching a code design, read the real code: entry point, core implementation, tests. Split what you will teach into **concepts**; one concept is one lesson. For each concept write down four things: the question the reader will ask (one sentence), one concrete scenario (a customer's sentence, a product, with names and numbers taken from the code), how it works (4–6 steps, each with a full subject, no code names), and where it is implemented (`文件:行号`, kept for checking and for the walkthrough, not in the body).
+   Done when: all four things are there for each concept, and both the question and how it works can be said in plain words; split any concept you cannot explain plainly.
+3. **Make the outline table, wait for confirmation.** One row per page: lesson name (Chinese; for a concept lesson, the concept name), lesson type and the Academy lesson it follows (see [Teaching patterns](references/skeletons.md)), how it opens, the reader's question, the named scenario, the sequence of subheadings, what each figure draws (one sentence each), the in-lesson checks (the question text of the quick checks), how it ends, and the step titles of the walkthrough page. Within one course, lessons pick different lesson types and endings by content; do not use the same skeleton for all of them. A walkthrough page comes after the concept lesson it covers; when two neighboring lessons read the same code, they share one walkthrough page. Send it to the user, and continue writing only after they confirm.
+   Done when: the user has confirmed the outline table, and every change they asked for is in the table.
+4. **Make the code snapshot.** Do not copy walkthrough code by hand: copy the files to show from the source repository as they are into `src/data/codeWalkthroughs/<name>.files.js` (`export default { 展示路径: 文件内容 }`, with a file header comment naming the source repository and commit); generate it with a script, do not edit it by hand, and commit it along with the rest, because CI does not have the source repository.
+   Done when: every file in the snapshot is byte-identical to the source repository, and the file header names the source repository and commit.
+5. **Write the concept lessons and their figures.** Write by the outline table, with the reading feel of [Reading feel](references/style.md): first close the code and write the whole lesson from the plain words you wrote down in step 2; then check facts against the code sentence by sentence, fix the sentence when it is wrong, and keep the checking out of the body. Figures follow [Figure rules](references/diagrams.md), components (quick checks, read more and so on) follow [Choosing components](references/components.md), and file structure follows [Course structure](references/course.md).
+   Which skill to use for figures follows what the user says; if they have not said, ask first (see “Drawing” in Figure rules). Render figures drawn with diagram-design with `scripts/preview_diagrams.py <variant> ... --shot` and take a look; academy figures self-check with that skill's own `render.mjs`.
+   The lesson number and duration under the title are computed by lint: when done, first run `python3 .claude/skills/lesson/scripts/lesson_lint.py --fix <课文>`, which writes `<LessonMeta>` on the line under H1 (or updates the numbers if it is already there); when the length changes, run it again.
+   Done when: `python3 .claude/skills/lesson/scripts/lesson_lint.py <课文>` has no FAIL; every WARN is either fixed or has a reason you can give for keeping it.
+6. **Write the walkthrough pages.** The page follows “Walkthrough page” in [Teaching patterns](references/skeletons.md), and the step data follows the `McpWalkthrough` row of [Choosing components](references/components.md): one or two sentences per step, framing only the lines that step talks about.
+   Done when: the same lint on the walkthrough page has no FAIL.
+7. **Add tests.** Put the new walkthrough's data in `src/data/mcpWalkthroughs/<variant>.js` (one file per variant, imported in `index.js` in the same directory and added to `WALKTHROUGHS`), then add it to `lessons` in `tools/walkthrough-browser.mjs`, which CI uses to click through it step by step on the real page. The existing three entries are generated by `.map(...)`, with paths fixed under “核心 MCP 功能” (Core MCP features); a walkthrough elsewhere gets its own entry in the array: `{ name: '<variant>', path: '/docs/<category>/<course name>/<slug>-walkthrough/', data: (await importDataModule(join(repo, 'src/data/mcpWalkthroughs/<variant>.js'))).default }`. `importDataModule` only handles the few import lines at the top of a data file (`focusRange`, the snapshot file from step 4; without an extension also works). Add the new variant to the `supported` allowlist in `src/components/ProjectCodeViewer/actions.test.mjs`. This KVM runs only pure-Node tests; leave the build and browser tests to CI: `npm run test:diagrams && npm run test:message-flow && npm run test:focus-range && npm run test:quick-check && node --test src/components/ProjectCodeViewer/actions.test.mjs`.
+   Done when: this command passes fully; the new variant is in all three places, `WALKTHROUGHS`, `supported` and `lessons`.
+8. **Read it through against the originals.** First run `python3 .claude/skills/lesson/scripts/lesson_lint.py --stats <自己的课> <第 1 步挑的 Academy 抓取稿 .txt>`, and look at character counts, paragraphs, figures and density side by side; then reread those originals, and read your own lesson from the start: compare paragraph length, how often figures and checks appear, and where the reader has to stop and look something up elsewhere. Wherever a paragraph is harder to read than the original, split it shorter, or move the details into the walkthrough or into “阅读更多” (read more).
+   Done when: every number in `--stats` that departs from the model text is either fixed or has a reason you can give for keeping it; every hard-to-read paragraph has been dealt with.
+9. **Commit, watch CI, compare screenshots.** Write the commit message in Chinese, with a `feat:` / `docs:` prefix, saying what changed and describing only the change itself; push straight to `main`, and wait for CI with `gh run watch <id> --exit-status`. After CI passes, take screenshots of the live pages with `python3 .claude/skills/lesson/scripts/page_shots.py <线上链接> ...` (light, then once more with `--theme dark`; the script opens the browser on the Mac and brings the images back to kvm), and look at them side by side with the Academy screenshots of the same lesson type in `~/workspace/academy-research/shots/` (also 1280 wide; when this type has no full-page screenshot, compare the layout with the closest full-page screenshot, and compare figures with the originals in `fig/` and `img/`): whether figures are cropped, whether text in figures is too small, the rhythm of paragraphs and figures, the labels under the title, and whether quick checks and walkthroughs work. Wherever it falls short of the original, fix it, push again, and take screenshots again.
+   Done when: for every page in the screenshots you can say how it differs from the matching Academy screenshot, and every remaining difference is intended (for example dark mode, zoomable figures).
+10. **Hand over the links.** Give the user the live links, together with the link to the Academy original each lesson follows (`https://academy.claude.com/zh-CN/courses/<课程>/<课>`, which is the first line of the scraped text), so the user can read them side by side. The screenshots are only for your own checking; do not hand them to the user.
 
-## 报告
+## Report
 
-- 改了哪些文件，新登记了哪些数据和测试；
-- 每课的课型和照的 Academy 课，每页 lint 的结果（字数和保留的 WARN）；
-- 和大纲表不一样的地方，以及原因；
-- CI 结果、线上链接和对应的 Academy 原文链接。
+- Which files changed, and which data and tests were newly registered;
+- Each lesson's lesson type and the Academy lesson it follows, and each page's lint result (character count and the WARNs kept);
+- Where it differs from the outline table, and why;
+- The CI result, the live links and the matching Academy original links.

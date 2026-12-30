@@ -1,69 +1,69 @@
-# YouTube 频道讲稿
+# YouTube channel transcripts
 
-这份说明针对第三方 YouTube 频道的讲稿（目前都是“无限芝士”的节点、VPS、域名系列）。SKILL.md 的通用规则照用，下面几条是在它们之上多做的。这类讲稿不是用户本人讲的，但用户要的同样是讲者原话：只做最小替换，每处改动写进报告。
+These instructions are for transcripts from third-party YouTube channels (currently all the node, VPS and domain series of “无限芝士” (Wuxian Zhishi, “Infinite Cheese”)). The general rules of SKILL.md still apply; the points below are done on top of them. These transcripts are not the user's own talks, but what the user wants is still the speaker's own words: make only minimal replacements, and write every change into the report.
 
-简介块和文末的参考视频（SKILL.md 第 3 步）所有 YouTube 视频都要放；频道话术、字幕核对这些只对第三方频道适用，画面没有烧录字幕就跳过核对那一节。
+Every note made from a YouTube video gets the description block and the closing reference video (step 3 of SKILL.md); channel catchphrases and subtitle checking apply only to third-party channels, and when the video has no burned-in subtitles, skip the checking section.
 
-视频 ID 从用户给的链接里拿；没给就在引用这期视频的旧笔记里找（文末的“参考视频”、简介里的“第一期”这类链接）；都找不到再问用户。
+Take the video ID from the link the user gave; if none was given, look in old notes that cite this video (the “参考视频” (reference video) at the end, links such as “第一期” (episode one) in the description); if still not found, ask the user.
 
-## 正文替换
+## Body replacements
 
-在 SKILL.md 第 2 步之外，再做这几条：
+In addition to step 2 of SKILL.md, also do these:
 
-- **频道话术整句删**：开头自报家门（“这里是无限芝士”）、中间拉群（“欢迎加入 Telegram 群”）、结尾“频道以后会更新……”“欢迎关注”。这些话是说给视频观众听的，文章读者用不上。“频道整理了……”这类指路句保留，挂上对应的链接；正文中间预告后续内容的句子（“这两种方法频道会单独出视频讲解”）是讲解的一部分，也保留，已经有对应的视频就把链接挂上。
-- **“观众”改成“读者”**，和“视频→文章”同一个道理。只对视频成立的动作（“拖动进度条”）换成文章里的等价说法（“往下翻”），报告里列出来。
-- **指着画面的句子照留**：“结果如图”“出现这个界面就说明连接成功”不删，也不配截图。截图很快会过时，讲稿本身已经把结果说出来了。
-- **段首的口播段落标记**（“购买 VPS。”“节点被墙。”）换成小标题以后删掉，免得小标题下面又重复一遍。
-- **讲者的声明照留**：“这期视频不含任何广告”改成“这篇文章不含任何广告”后保留。简介块里的 aff 返利算不上赞助，用户确认过。
-- **简介里作者的更正**（如“视频中的 Vircs 已不再运营住宅 VPS”）可以用 `:::info` 放在讲到它的那段后面，开头写“[简介](#简介)补充：”。这是“不加提示块”的两个例外之一（另一个是 SKILL.md 第 6 步旧版本 Python 的说明）：不放的话，读者照着正文会去找已经停运的厂商。
+- **Delete channel catchphrases as whole sentences**: the self-introduction at the start (“这里是无限芝士”, this is Wuxian Zhishi), group invitations in the middle (“欢迎加入 Telegram 群”, welcome to join the Telegram group), and at the end “频道以后会更新……” (the channel will update … later) and “欢迎关注” (please follow). These are said to video viewers and are no use to article readers. Keep signpost sentences such as “频道整理了……” (the channel has compiled …) and attach the matching link; sentences in the middle of the body that preview later content (“这两种方法频道会单独出视频讲解”, the channel will make separate videos explaining these two methods) are part of the explanation and are also kept; when the matching video already exists, attach its link.
+- **Change “观众” (viewers) to “读者” (readers)**, for the same reason as “video → article”. Actions that only make sense for a video (“拖动进度条”, drag the progress bar) become the equivalent for an article (“往下翻”, scroll down), and are listed in the report.
+- **Keep sentences that point at the screen**: “结果如图” (the result is as shown) and “出现这个界面就说明连接成功” (when this screen appears, the connection succeeded) are not deleted, and get no screenshots. Screenshots go out of date quickly, and the transcript itself already states the result.
+- **Spoken section markers at the start of paragraphs** (“购买 VPS。” (Buying a VPS.), “节点被墙。” (The node is blocked.)) are deleted once they have been turned into subheadings, so they are not repeated under the subheading.
+- **Keep the speaker's statements**: “这期视频不含任何广告” (this video contains no ads) becomes “这篇文章不含任何广告” (this article contains no ads) and is kept. The aff rebates in the description block do not count as sponsorship; the user confirmed this.
+- **Corrections by the author in the description** (such as “视频中的 Vircs 已不再运营住宅 VPS”, Vircs in the video no longer runs residential VPSes) can go in an `:::info` after the paragraph that talks about it, starting with “[简介](#简介)补充：” (the description adds:). This is one of the two exceptions to “no admonitions” (the other is the old-Python-version note in step 6 of SKILL.md): without it, readers following the body would go looking for a vendor that has shut down.
 
-## 引用其他几期
+## Citing other episodes
 
-讲稿说“可以看我的这期视频 / 这期教程”，指的是同频道的另一期，不是本期，不能一律换成“这篇文章”：
+When the transcript says “可以看我的这期视频 / 这期教程” (you can watch this video / tutorial of mine), it means another episode of the same channel, not this one, so it must not be turned into “这篇文章” (this article) across the board:
 
-- 站内已经有那期的笔记：“这期视频”改成“这篇文章”或“这篇教程”，链到那篇笔记的相对路径。
-- 站内还没有：保留“这期”，链到 YouTube 原视频（地址从简介里拿），报告里列出来，用户可能要接着转写。
-- 反向补链：写新笔记时（SKILL.md 第 5 步的反向补链，和新笔记一起提交），旧笔记里指向本期视频的 YouTube 链接（如“建议看[第一期视频]”）改成链到新笔记，说法跟着换成“文章”。
+- The site already has a note for that episode: change “这期视频” (this video) to “这篇文章” (this article) or “这篇教程” (this tutorial), linked to that note's relative path.
+- The site does not have it yet: keep “这期” (this episode), link to the original YouTube video (take the address from the description), and list it in the report; the user may want it transcribed next.
+- Backlinks: when writing a new note (the backlinks of step 5 of SKILL.md, committed together with the new note), change YouTube links in old notes that point at this video (such as “建议看[第一期视频]”, I suggest watching [episode one]) to link to the new note, with the wording changed to “文章” (article).
 
-## 链接和命令
+## Links and commands
 
-- 正文里的厂商、工具挂官网，比如 [RackNerd](https://www.racknerd.com/)；简介里的 aff 链接只留在简介块里。
-- 讲稿说“输入这串代码”“只需要这样一行命令”时，命令在简介里的文档上，多是 Notion 公开页。用浏览器打开会撞上人机验证，用脚本取：
+- Vendors and tools in the body link to their official sites, such as [RackNerd](https://www.racknerd.com/); the aff links in the description stay only in the description block.
+- When the transcript says “输入这串代码” (type this code) or “只需要这样一行命令” (you only need one command like this), the command is in the document linked from the description, usually a public Notion page. Opening it in a browser runs into a human verification check; fetch it with the script:
 
   ```bash
   python3 .claude/skills/note/scripts/notion_code.py <简介里的 Notion 链接>
   ```
 
-  照抄成 `bash` 代码块，放在讲到它的那一段后面。版本号照抄不改；和别的笔记版本不同时，在报告里提一句。
-- 演示用的域名、站点名识别得不对劲时（“infinchacylink.top”），用 `dig`、`whois` 查真实记录来纠正（实际是在 NameSilo 注册的 `inficheesylink.top`）。
+  Copy it as a `bash` code block, after the paragraph that talks about it. Copy version numbers as they are, without changing them; when they differ from the versions in other notes, mention it in the report.
+- When a demo domain or site name looks wrongly recognized (“infinchacylink.top”), correct it by looking up the real records with `dig` and `whois` (it was actually `inficheesylink.top`, registered at NameSilo).
 
-## 用烧录字幕核对识别错误
+## Checking recognition errors against burned-in subtitles
 
-无限芝士的视频画面底部有烧录字幕，基本就是讲者的原话。数字、IP、英文专名这类光看上下文改不出来的疑点，去字幕里核对。这样改出来的有“18.2.20.2.”→“182、202”、“Allan”→“Arelion”、“对它来说”→“对他来说”。
+Wuxian Zhishi's videos have burned-in subtitles at the bottom of the frame, which are basically the speaker's own words. Doubtful spots that context alone cannot fix, such as numbers, IPs and English proper names, are checked against the subtitles. Fixes made this way include “18.2.20.2.” → “182、202”, “Allan” → “Arelion”, “对它来说” → “对他来说” (“for it” → “for him”).
 
-这一节在正文写完、简介放好（SKILL.md 第 2–4 步）之后再做：估时刻要用写好的笔记和简介里的章节时间戳。
+Do this section after the body is written and the description is in place (steps 2–4 of SKILL.md): estimating moments uses the finished note and the chapter timestamps in the description.
 
-1. 估时刻。锚点取简介的章节时间戳，配上该章在正文里的头一句：
+1. Estimate the moment. Anchors are the description's chapter timestamps, paired with the first sentence of that chapter in the body:
 
    ```bash
    python3 .claude/skills/note/scripts/locate.py <笔记> --video <视频 ID> \
      --at "VPS 本质就是一台海外电脑=34" --at "高端 VPS 厂商不少=434" "疑点里的几个字"
    ```
 
-   最后一章之后按语速外推；知道视频总长时加 `--end <秒数>` 会更准。
+   After the last chapter it extrapolates by speaking rate; when you know the video's total length, adding `--end <秒数>` makes it more accurate.
 
-2. 截帧拼字幕条，用 Read 打开拼图读原话。截帧要开几分钟无头 Chrome，在 Mac 上跑，拼图取回到本机的 scratchpad。几个疑点一次传进去（重叠的时间段只截一次，少 seek 几次就晚一点被限流），命令放后台跑：
+2. Grab frames and stitch the subtitle strips, then open the mosaic with Read to read the exact words. Grabbing frames keeps headless Chrome open for several minutes, so run it on the Mac and bring the mosaic back to this machine's scratchpad. Pass several doubtful spots in at once (overlapping time ranges are grabbed only once, and fewer seeks mean rate limiting comes later), and run the command in the background:
 
    ```bash
    .claude/skills/note/scripts/subtitle_frames_mac.sh <scratchpad 下的目录> <视频 ID> <秒数>...
    ```
 
-   `ssh mac` 连不上时才退回本机直接跑 `uv run --no-project --with pillow python .claude/skills/note/scripts/subtitle_frames.py <视频 ID> <秒数>... --out <目录>`，并在报告里说明。
+   Only when `ssh mac` cannot connect, fall back to running `uv run --no-project --with pillow python .claude/skills/note/scripts/subtitle_frames.py <视频 ID> <秒数>... --out <directory>` directly on this machine, and say so in the report.
 
-3. 字幕和讲稿对不上时：字幕对，就按字幕改，报告里注明“对照字幕”。字幕本身也会错（字幕写“此时未弹出套餐”，上下文是“会弹出”），和上下文冲突时按上下文。字幕里就是讲者用词的（“专有名字”“会员线路”）照留，那是原话，不是识别错误。
-4. 截帧脚本（包括 Mac 上跑的）以退出码 3 结束，说明 YouTube 在限流，当天就别再试了。把剩下的疑点交给用户去听，报告里写原文、你的猜测和 `locate.py` 给的带时间链接。
+3. When the subtitles and the transcript disagree: if the subtitles are right, fix by the subtitles and note “对照字幕” (checked against subtitles) in the report. Subtitles can also be wrong (the subtitle says “此时未弹出套餐” (no plan pops up at this point), while the context is “会弹出” (it pops up)); when they conflict with the context, go by the context. Where the subtitles show the speaker's own wording (“专有名字”, “会员线路”), keep it; those are the speaker's words, not recognition errors.
+4. When the frame-grabbing script (including the one run on the Mac) ends with exit code 3, YouTube is rate limiting; do not try again that day. Hand the remaining doubtful spots to the user to listen to, and write in the report the original text, your guess and the timestamped link `locate.py` gives.
 
-## 报告里多写
+## Extra items for the report
 
-- 对照字幕改过的地方，以及核对后保留原样的地方；
-- 没能核实的疑点：列成“原文 / 猜测 / 带时间的链接”三列的表格，请用户去听。
+- Places fixed against the subtitles, and places kept as they are after checking;
+- Doubtful spots that could not be verified: a table with three columns “原文 / 猜测 / 带时间的链接” (original / guess / timestamped link), asking the user to listen.

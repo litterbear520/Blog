@@ -1,46 +1,46 @@
-# 出图规范
+# Figure rules
 
-Academy 课文里，机制主要靠图讲：Sampling 用两张同布局的时序图对照两个选项，Roots 用一张聊天界面加文件树的场景图让读者“看到”问题，API 课把同一张往返图先画抽象版、再换成天气的具体版，Claude Code 课先用编号步骤讲完智能体循环、再放一张循环图复述。一课 1–4 张图，集中在讲问题和机制的几节。
+In Academy lessons, mechanisms are taught mainly through figures: Sampling contrasts two options with two sequence diagrams of the same layout, Roots uses a scenario figure of a chat interface plus a file tree to let the reader “see” the problem, the API course draws the same round-trip figure first as an abstract version and then as the concrete weather version, and the Claude Code course first explains the agent loop in numbered steps and then restates it with a loop figure. 1–4 figures per lesson, concentrated in the few sections that explain the problem and the mechanism.
 
-## Academy 的图长什么样
+## What Academy figures look like
 
-- **画布宽 768，高 432（16:9）或 480（8:5）**（用 diagram-design 时；academy-diagram-design 的画布宽 1920，以那个技能为准）。 页面上图按正文列宽缩放：1280 宽的屏幕上左侧栏和目录都在，正文列约 702px，字会缩到约 0.91 倍，所以图里最小的字用 12px，不要更小。
-- **图版照 Academy。** `Diagram` 和 `MessageFlow` 都画在浅纸面画布（`--th-dg-canvas`）上，没有边框，占满列宽；名称（`t-name`）和参与者名用衬线字。这些由组件负责，SVG 里只管内容。
-- **元素少，留白多。** 四周至少留 40px，主要元素不超过八个，图里每个标签不超过十个字（气泡里的原话不算标签，至多两行）；要解释的话写进正文。
-- **一个焦点。** 全图只有一处强调色：选项对照图是底部那个 `n-option` 选项标签（实心陶土底、墨色衬线字，照 Academy 的“Option #1”框）；场景图是一条 `s-leader` 曲线加它两端的 `s-hl` 框；结构图是一个 `n-focal` 结论框。其余连线用普通的 `arrow`。
-- **画真实的内容。** 卡片、面板、气泡里写真实的东西：商品名和价格、文件名、代码行、顾客的原话，取自代码和数据。不画灰块、缩略图这类占位，Academy 的 Roots 图里文件树就是真实的文件名。
-- **先场景，后结构。** “问题”一节优先画场景图，让读者看到顾客说了什么、系统那边是什么样；“原理”一节再画结构图或时序图。
+- **Canvas 768 wide, 432 high (16:9) or 480 (8:5)** (when using diagram-design; academy-diagram-design's canvas is 1920 wide, and that skill's rules apply). On the page, figures scale to the body column width: on a 1280-wide screen the left sidebar and the TOC are both shown, the body column is about 702px, and text shrinks to about 0.91×, so the smallest text in a figure is 12px, never smaller.
+- **Figure frame as Academy has it.** `Diagram` and `MessageFlow` are both drawn on a light paper canvas (`--th-dg-canvas`), with no border, filling the column width; the name (`t-name`) and participant names use a serif font. The components handle this; the SVG only handles the content.
+- **Few elements, lots of whitespace.** At least 40px of margin all around, no more than eight main elements, and no label in a figure longer than ten characters (exact words in a bubble are not labels, at most two lines); explanations go in the body.
+- **One focus.** The whole figure has only one place with the accent color: in an option-contrast figure it is the `n-option` option label at the bottom (solid terracotta background, ink-colored serif text, like Academy's “Option #1” box); in a scenario figure it is one `s-leader` curve plus the `s-hl` boxes at its two ends; in a structure figure it is one `n-focal` conclusion box. Other connecting lines use the plain `arrow`.
+- **Draw real content.** Cards, panels and bubbles hold real things: product names and prices, file names, lines of code, a customer's exact words, taken from the code and the data. Do not draw placeholders such as gray blocks or thumbnails; in Academy's Roots figure the file tree has real file names.
+- **Scenario first, then structure.** The “问题” (problem) section prefers a scenario figure, letting the reader see what the customer said and what the system side looks like; the “原理” (how it works) section then draws a structure figure or a sequence diagram.
 
-## 常用的图
+## Common figures
 
-| 图 | 用在哪 | 怎么画 |
+| Figure | Where it is used | How to draw it |
 | ---- | ---- | ---- |
-| 选项对照（Sampling） | “X 解决的问题”里摆两个选项 | 两个 variant（`名字Option1`、`名字Option2`；注册表只认字母数字的驼峰名），布局和参与者位置完全相同，只改变化的那一处；底部一个 `n-option` 标签写“选项 1：……”。每张图后跟一段“**选项 N：**”说明。 |
-| 场景图（Roots） | 让读者看到问题发生在哪 | 左边是界面（`s-window` 加气泡），右边是系统那一侧（商品目录、后端、`s-panel` 终端）；一条 `s-leader` 把对话里的关键词连到右边那样东西。起点是 [`assets/scene-template.svg`](../assets/scene-template.svg)。 |
-| 递进图组（状态与 StreamableHTTP） | 一个结构逐步变复杂 | 几个 variant（`名字1`、`名字2`……），每张只比上一张多一个元素，正文里每张前一句冒号引导、后一句说明多了什么。 |
-| 时序图（深入 StreamableHTTP） | 消息在几方之间往返 | 只看往返时用 `MessageFlow`；要和结构画在一起时，用选定的配图技能画时序图（diagram-design 的 sequence 类型，或 academy 的时序图构件）。 |
-| 代码标注图（MCP 状态课、API《工具模式》） | 一段代码里只有两三行是要点 | `s-panel` 里放几行代码（`t-panel`），`s-hl` 框住要点那一行，旁边的说明用 `s-leader` 连过去。 |
-| 先抽象、后具体（API《工具使用简介》） | 一个机制先讲通用形状，再落到本课场景 | 两个 variant，版面完全相同，第二张只把标签换成具体场景；两张图后各跟同一组编号步骤。 |
-| 有 / 没有（API《智能体与工具》） | 讲一条设计原则 | 左右两栏同样的格子，一栏写“有”的几样，一栏写“没有”的几样，不需要的那栏用 `s-dim` 淡化。要看后果时画成两张同布局的场景图，底部 `n-option` 标签写条件（“只写类型”“写明用法”），不写“选项 N”。 |
-| 骨架图（Claude Code《工作原理》） | 一个系统整体怎样运转 | 主轴从左到右，人的介入从下方接进容器，回路画成主轴下方的折线（diagram-design 用流程或 loop 类型）。 |
+| Option contrast (Sampling) | Two options laid out in “X 解决的问题” (the problem X solves) | Two variants (`名字Option1`, `名字Option2`; the registry accepts only alphanumeric camelCase names), with exactly the same layout and participant positions, changing only the one place that differs; at the bottom one `n-option` label says “选项 1：……” (Option 1: …). Each figure is followed by a paragraph “**选项 N：**” (Option N:). |
+| Scenario figure (Roots) | Letting the reader see where the problem happens | On the left the interface (`s-window` plus bubbles), on the right the system side (product catalog, backend, an `s-panel` terminal); one `s-leader` connects the key word in the conversation to that thing on the right. Start from [`assets/scene-template.svg`](../assets/scene-template.svg). |
+| Progressive figure sequence (State and StreamableHTTP) | A structure growing more complex step by step | Several variants (`名字1`, `名字2` …), each adding only one element to the one before; in the body, each one is preceded by a sentence ending in a colon and followed by a sentence saying what was added. |
+| Sequence diagram (StreamableHTTP in depth) | Messages going back and forth between several parties | When only the round trips matter, use `MessageFlow`; when it must be drawn together with structure, draw the sequence diagram with the chosen figure skill (diagram-design's sequence type, or academy's sequence-diagram parts). |
+| Code annotation figure (the MCP state lesson, API《工具模式》 (Tool schemas)) | Only two or three lines in a piece of code matter | Put a few lines of code (`t-panel`) in an `s-panel`, frame the key line with `s-hl`, and connect the explanation beside it with an `s-leader`. |
+| Abstract first, then concrete (API《工具使用简介》 (Introduction to tool use)) | A mechanism shown first in its general shape, then in this lesson's scenario | Two variants with exactly the same layout; the second only swaps the labels for the concrete scenario; each figure is followed by the same set of numbered steps. |
+| With / without (API《智能体与工具》 (Agents and tools)) | Explaining a design principle | Left and right columns with the same cells, one listing the things “有” (with), the other the things “没有” (without), and the unwanted column faded with `s-dim`. When the consequences matter, draw two scenario figures with the same layout, with the condition in the `n-option` label at the bottom (“只写类型” (type only), “写明用法” (usage spelled out)), not “选项 N” (Option N). |
+| Skeleton figure (Claude Code《工作原理》 (How it works)) | How a system works as a whole | The main axis runs left to right, human intervention joins the container from below, and loops are drawn as polylines below the main axis (in diagram-design, the flow or loop type). |
 
-## 画法
+## Drawing
 
-- **用哪个技能画，听用户当次的说法。** 用户点名 academy-diagram-design（“像 Academy / MCP 课幻灯片那样”）就照那个技能画、出 WebP，跳过下面“进博客”的三步；点名 diagram-design、或说要跟着深浅主题变色，就照这里的流程。用户没说就先问，不要自己定：两种图在页面上的样子差别很大，用户每次想要的不一样。
-- **结构图、流程图、时序图**用 diagram-design 画时：选类型、布局、连线、间距、复杂度上限和自检都以那个技能为准。先生成它的独立 HTML 草稿，跑技能自带的 `scripts/self_check.py` 和插件仓库 `scripts/` 下的 `verify-geometry.py`（本机在 `~/.claude/plugins/marketplaces/diagram-design/`），两个都通过再往下。尺寸用上面的 768 宽。
-- **场景图、代码标注图**diagram-design 不画，从 `assets/scene-template.svg` 改起，手写 SVG：坐标落在 4px 网格上，气泡、卡片的内边距至少 16px，中文按每字 1em 估宽（气泡里 14px，其余 12px）。
-- **画完都看一眼。** `python3 .claude/skills/lesson/scripts/preview_diagrams.py <variant> ... --shot` 按博客令牌渲染深浅两版，内存够时截成 PNG（用 Read 看），不够时给出 HTML。lint 另外会检查每段文字有没有超出它所在的框。
-- diagram-design 的 `verify-geometry.py` 只认 `x y width height` 这个顺序写的 `<rect>`，顺序不对的会被悄悄跳过，手写时照这个顺序。
+- **Which skill draws follows what the user says each time.** When the user names academy-diagram-design (“像 Academy / MCP 课幻灯片那样”, like Academy / like the MCP course slides), draw by that skill and output WebP, skipping the three steps of “Into the blog” below; when the user names diagram-design, or says the figure should change color with the dark/light theme, follow the process here. When the user has not said, ask first; do not decide yourself: the two kinds of figure look very different on the page, and the user wants something different each time.
+- **Structure figures, flowcharts, sequence diagrams**, when drawn with diagram-design: choosing the type, layout, connections, spacing, complexity limits and self-checks all follow that skill. First generate its standalone HTML draft, run the skill's own `scripts/self_check.py` and `verify-geometry.py` under `scripts/` of the plugin repository (on this machine in `~/.claude/plugins/marketplaces/diagram-design/`), and continue only when both pass. Use the 768 width above.
+- **Scenario figures and code annotation figures** are not drawn by diagram-design; start from `assets/scene-template.svg` and write the SVG by hand: coordinates on a 4px grid, at least 16px padding inside bubbles and cards, and Chinese width estimated at 1em per character (14px in bubbles, 12px elsewhere).
+- **Look at every figure when done.** `python3 .claude/skills/lesson/scripts/preview_diagrams.py <variant> ... --shot` renders dark and light versions with the blog tokens; with enough memory it takes PNG screenshots (look at them with Read), otherwise it gives HTML. Lint also checks whether each piece of text overflows its box.
+- diagram-design's `verify-geometry.py` only recognizes a `<rect>` written in the order `x y width height`; one in a different order is silently skipped, so use this order when writing by hand.
 
-## 进博客
+## Into the blog
 
-下面是 diagram-design 画的图的接入步骤。academy 的图照它自己的第 4 步存成 WebP，课文里用 `![一句话](image/<课文名>/<图名>.webp)` 嵌入。
+Below are the steps for bringing in figures drawn with diagram-design. Academy figures are saved as WebP by that skill's own step 4, and embedded in the lesson with `![一句话](image/<课文名>/<figure name>.webp)`.
 
-1. **入库。** 把 `<svg>` 放进 `src/data/diagrams/<名字>.js`（`export default` 一个模板字符串），登记到同目录 `index.js`。SVG 里只写类名，不写颜色、字号和字体；类名清单（结构图的 `n-*`、`t-*`，场景零件 `s-*`）在 `src/components/README.md` 的“Diagram 的类名”一节，配色映射在 `src/components/Diagram/styles.module.css`，深浅色跟着博客令牌切换。
-2. **无障碍。** `<svg>` 带 `role="img"` 和 `aria-labelledby`，所有 id 用这张图的文件名作前缀；`<desc>` 写成“这张图说明……”一整句。
-3. **嵌入。** 课文里写 `<Diagram variant="名字" />`。`npm run test:diagrams` 检查第 1、2 条。
+1. **Into the repository.** Put the `<svg>` in `src/data/diagrams/<name>.js` (`export default` a template string) and register it in `index.js` in the same directory. The SVG has only class names, no colors, font sizes or fonts; the list of class names (structure figures' `n-*` and `t-*`, scenario parts `s-*`) is in the “Diagram 的类名” (Diagram class names) section of `src/components/README.md`, and the color mapping is in `src/components/Diagram/styles.module.css`; dark and light colors switch with the blog tokens.
+2. **Accessibility.** The `<svg>` carries `role="img"` and `aria-labelledby`, and every id is prefixed with this figure's file name; `<desc>` is one whole sentence “这张图说明……” (this figure shows …).
+3. **Embedding.** In the lesson, write `<Diagram variant="名字" />`. `npm run test:diagrams` checks items 1 and 2.
 
-## 图和正文
+## Figures and body text
 
-- 图前一句以冒号结尾的引导句；图里的每个元素，正文里都有对应的一句。
-- 图下不写图注，要解释的写进图后那一两句。
+- Before a figure, one lead-in sentence ending in a colon; every element in the figure has a matching sentence in the body.
+- No caption under the figure; what needs explaining goes in the one or two sentences after it.

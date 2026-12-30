@@ -1,61 +1,61 @@
-# 代码块运行按钮
+# Code block run button
 
-带预录输出的代码块右上角有一个 ▷ 运行按钮。读者点它，代码块下面展开“运行输出”面板。面板先显示“运行中…”，再一行行打出作者在本地实跑录下的输出，最后在底栏写进程怎么结束。再点同一个按钮，面板收起。
+Code blocks with pre-recorded output have a ▷ run button at the top right. When the reader clicks it, a “运行输出” (run output) panel expands below the code block. The panel first shows “运行中…” (running…), then types out line by line the output the author recorded from a real local run, and finally writes in its footer how the process ended. Clicking the same button again collapses the panel.
 
 ## Sub-features
 
-- `run-open`：点运行按钮展开面板，输出和正文里 `output` 围栏的内容逐行一致。
-- `run-status`：底栏写进程的结局，对应围栏 meta：`exit=N` 是“进程退出，退出码 N”，`empty` 是“没有任何输出，进程退出”，`hang` 是“进程未退出，需要 Ctrl + C 终止”。
-- `run-highlight`：围栏 meta 写了 `{3,7-9}` 这样的范围时，这几行输出高亮。
-- `run-wrap`：底栏的“自动换行”按钮切换长行折行，按下后名字变成“取消自动换行”。
-- `run-collapse`：展开后按钮名字变成“收起输出”，点它面板消失。
+- `run-open`: clicking the run button expands the panel, and the output matches the content of the body's `output` fence line by line.
+- `run-status`: the footer says how the process ended, matching the fence meta: `exit=N` is “进程退出，退出码 N” (process exited, exit code N), `empty` is “没有任何输出，进程退出” (no output, process exited), `hang` is “进程未退出，需要 Ctrl + C 终止” (process did not exit, needs Ctrl + C to stop).
+- `run-highlight`: when the fence meta gives a range like `{3,7-9}`, those output lines are highlighted.
+- `run-wrap`: the footer's “自动换行” (auto wrap) button toggles wrapping of long lines; after pressing, its name becomes “取消自动换行” (turn off auto wrap).
+- `run-collapse`: after expanding, the button's name becomes “收起输出” (collapse output), and clicking it makes the panel disappear.
 
 ## How to get to it (user POV)
 
-- 打开任一篇带 `run` 代码块的页面，比如 `/docs/python/弱引用`，一共 7 个运行按钮。第 2 块的输出高亮第 3 行；第 4 块以退出码 1 结束，高亮第 13 行。
-- 桌面端鼠标移到代码块上按钮才显示，触屏一直显示。
-- 键盘：Tab 到“运行（显示预录输出）”按钮，按 Enter。
-- `hang` 和 `empty` 的例子在 `/docs/python/queue`：第 4 块和第 5 块不退出，第 6 块没有输出。
+- Open any page with `run` code blocks, such as `/docs/python/弱引用`, which has 7 run buttons in total. Block 2's output highlights line 3; block 4 ends with exit code 1 and highlights line 13.
+- On desktop the button shows only when the mouse is over the code block; on touch screens it always shows.
+- Keyboard: Tab to the “运行（显示预录输出）” (run (show pre-recorded output)) button and press Enter.
+- Examples of `hang` and `empty` are in `/docs/python/queue`: blocks 4 and 5 do not exit, and block 6 has no output.
 
 ## Driving it with agent-browser
 
-前提：
+Preconditions:
 
-- 照 SKILL.md 第 2、3 步建好证据目录 `E=$PWD/test-results/verify-blog/<时间>-run-output`（里面有 `doctor.txt`），`verify-blog` 会话打开了 `https://huangsitao.fun/docs/python/弱引用/?docusaurus-theme=dark`；`V=.claude/skills/verify-blog/scripts`。
-- “读状态”指下面这条命令，每次存成一个新文件。它返回按钮数和每个已展开面板的 `lines`、`highlighted`、`foot`、`wrap`：
+- The evidence directory `E=$PWD/test-results/verify-blog/<time>-run-output` (with `doctor.txt` in it) has been created by steps 2 and 3 of SKILL.md, and the `verify-blog` session has opened `https://huangsitao.fun/docs/python/弱引用/?docusaurus-theme=dark`; `V=.claude/skills/verify-blog/scripts`.
+- “Read the state” means the command below, saved as a new file each time. It returns the number of buttons, and `lines`, `highlighted`, `foot` and `wrap` for each expanded panel:
 
   ```bash
   $V/ab.sh --session verify-blog eval --stdin < $V/run-output-state.js > "$E/state-<步骤>.json"
   ```
 
-- 预期输出从源文件取，`n` 是这一页第几个 `output` 围栏（从 1 数）：
+- Take the expected output from the source file; `n` is which `output` fence of this page it is (counting from 1):
 
   ```bash
   awk -v n=1 '/^```output/ { if (++k == n) { f = 1; next } } f && /^```/ { exit } f' docs/python/弱引用.md > "$E/expected-1.txt"
   ```
 
-步骤（`RB='button[aria-label="运行（显示预录输出）"]'`）：
+Steps (`RB='button[aria-label="运行（显示预录输出）"]'`):
 
-- **起点。** 读状态存成 `state-before.json`：`runButtons` 是 7，`panels` 是空数组。`$V/show.sh "$RB" >/dev/null`，截图 `before.png`。
-- **运行。** `$V/click.sh "$RB"`，然后等打完：`$V/ab.sh --session verify-blog wait --fn '!!document.querySelector(".run-output__foot")'`。读状态存成 `state-open.json`：只有一个面板，`foot` 是“进程退出，退出码 0”，`highlighted` 是空数组，`runButtons` 变成 6。
-- **核对输出。** 面板的 `lines` 要和 `expected-1.txt` 逐行相同：
+- **Starting point.** Read the state into `state-before.json`: `runButtons` is 7, and `panels` is an empty array. `$V/show.sh "$RB" >/dev/null`, take screenshot `before.png`.
+- **Run.** `$V/click.sh "$RB"`, then wait for the typing to finish: `$V/ab.sh --session verify-blog wait --fn '!!document.querySelector(".run-output__foot")'`. Read the state into `state-open.json`: there is only one panel, `foot` is “进程退出，退出码 0”, `highlighted` is an empty array, and `runButtons` becomes 6.
+- **Check the output.** The panel's `lines` must match `expected-1.txt` line by line:
 
   ```bash
   python3 -I -c 'import json,sys; s=json.load(open(sys.argv[1])); e=open(sys.argv[2]).read().rstrip("\n").split("\n"); print("lines match" if s["panels"][0]["lines"]==e else "MISMATCH")' "$E/state-open.json" "$E/expected-1.txt"
   ```
 
-  输出 `lines match`。`$V/show.sh '[role=region][aria-label="运行输出"]' >/dev/null`，截图 `after-open.png`。
-- **自动换行。** `$V/click.sh 'button[aria-label="自动换行"]'`。读状态存成 `state-wrap.json`：`wrap` 是 `"true"`。
-- **收起。** `$V/click.sh 'button[aria-label="收起输出"]'`。读状态存成 `state-collapse.json`：`panels` 是空数组，`runButtons` 回到 7。
-- **高亮行。** `$V/click.sh "$RB" 1`（第 2 块），等底栏出现，读状态存成 `state-highlight.json`：`highlighted` 是 `[3]`，第 3 行是 `{}`，`foot` 是“进程退出，退出码 0”。把面板摆到正中，截图 `after-highlight.png`。然后 `$V/click.sh 'button[aria-label="收起输出"]'`。
-- **非零退出码。** `$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-exit1.json`：`foot` 是“进程退出，退出码 1”，`highlighted` 是 `[13]`，第 13 行是 `TypeError: cannot create weak reference to 'int' object`。把面板摆到正中，截图 `after-exit1.png`。然后 `$V/ab.sh --session verify-blog snapshot -s '[role=region][aria-label="运行输出"]' > "$E/after.aria.txt"`，`errors > "$E/errors.txt"`，`errors.txt` 应为空。
-- **不退出。** `$V/ab.sh --session verify-blog open "https://huangsitao.fun/docs/python/queue/?docusaurus-theme=dark"`，等 `article h1`。`$V/click.sh "$RB" 3`（第 4 块），等底栏出现，读状态存成 `state-hang.json`：`foot` 是“进程未退出，需要 Ctrl + C 终止”，`lines` 和 `docs/python/queue.md` 第 4 个 `output` 围栏逐行相同（`awk -v n=4 …` 取预期）。截图 `after-hang.png`，然后收起。
-- **没有输出。** `$V/click.sh "$RB" 5`（第 6 块），等底栏出现，读状态存成 `state-empty.json`：`lines` 是空数组，`foot` 是“没有任何输出，进程退出”。截图 `after-empty.png`。
-- **收尾。** `$V/ab.sh --session verify-blog errors >> "$E/errors.txt"`，`errors.txt` 应仍为空。
+  Output: `lines match`. `$V/show.sh '[role=region][aria-label="运行输出"]' >/dev/null`, take screenshot `after-open.png`.
+- **Auto wrap.** `$V/click.sh 'button[aria-label="自动换行"]'`. Read the state into `state-wrap.json`: `wrap` is `"true"`.
+- **Collapse.** `$V/click.sh 'button[aria-label="收起输出"]'`. Read the state into `state-collapse.json`: `panels` is an empty array, and `runButtons` is back to 7.
+- **Highlighted lines.** `$V/click.sh "$RB" 1` (block 2), wait for the footer to appear, and read the state into `state-highlight.json`: `highlighted` is `[3]`, line 3 is `{}`, and `foot` is “进程退出，退出码 0”. Put the panel in the center and take screenshot `after-highlight.png`. Then `$V/click.sh 'button[aria-label="收起输出"]'`.
+- **Non-zero exit code.** `$V/click.sh "$RB" 3` (block 4), wait for the footer to appear, and read the state into `state-exit1.json`: `foot` is “进程退出，退出码 1”, `highlighted` is `[13]`, and line 13 is `TypeError: cannot create weak reference to 'int' object`. Put the panel in the center and take screenshot `after-exit1.png`. Then `$V/ab.sh --session verify-blog snapshot -s '[role=region][aria-label="运行输出"]' > "$E/after.aria.txt"` and `errors > "$E/errors.txt"`; `errors.txt` should be empty.
+- **Does not exit.** `$V/ab.sh --session verify-blog open "https://huangsitao.fun/docs/python/queue/?docusaurus-theme=dark"`, and wait for `article h1`. `$V/click.sh "$RB" 3` (block 4), wait for the footer to appear, and read the state into `state-hang.json`: `foot` is “进程未退出，需要 Ctrl + C 终止”, and `lines` matches `output` fence number 4 of `docs/python/queue.md` line by line (get the expectation with `awk -v n=4 …`). Take screenshot `after-hang.png`, then collapse.
+- **No output.** `$V/click.sh "$RB" 5` (block 6), wait for the footer to appear, and read the state into `state-empty.json`: `lines` is an empty array, and `foot` is “没有任何输出，进程退出”. Take screenshot `after-empty.png`.
+- **Wrap up.** `$V/ab.sh --session verify-blog errors >> "$E/errors.txt"`; `errors.txt` should still be empty.
 
 ## Gotchas
 
-- 面板是逐行打出来的。要等 `.run-output__foot` 出现再读状态，否则只读到前几行。
-- 展开后，按钮的可读名称从“运行（显示预录输出）”变成“收起输出”，所以 `"$RB" N` 数的是还没展开的按钮。先收起前一个，再数下一个；序号从 0 数。
-- 输出里的空行在页面上渲染成一个空格。`run-output-state.js` 已经把它换回空字符串，自己写比较时也要换。
-- 预期值以正文源文件为准。改了正文的输出又没部署时，线上和源文件对不上，这是没部署，不是功能坏了。
+- The panel is typed out line by line. Wait for `.run-output__foot` to appear before reading the state, or you read only the first few lines.
+- After expanding, the button's readable name changes from “运行（显示预录输出）” to “收起输出”, so `"$RB" N` counts only the buttons not yet expanded. Collapse the previous one first, then count to the next; the index counts from 0.
+- Blank lines in the output render as one space on the page. `run-output-state.js` already turns them back into empty strings; do the same when you write your own comparison.
+- Expected values follow the body's source file. When the body's output changed but has not been deployed, the live site and the source file disagree; that means it is not deployed, not that the feature is broken.

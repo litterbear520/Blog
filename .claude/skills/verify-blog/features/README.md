@@ -1,38 +1,38 @@
-# 博客验证功能清单
+# Blog verification feature list
 
-这个目录是验证博客读者可见行为的依据，要随站点一起维护。驱动之前先读这份索引，再照对应的功能文件做。会话、地址、等待、证据和清理的约定都在 [../SKILL.md](../SKILL.md)，这里不重复。
+This directory is the basis for verifying what blog readers can see, and it must be maintained along with the site. Before driving, read this index first, then follow the matching feature file. The conventions for sessions, addresses, waiting, evidence and cleanup are all in [../SKILL.md](../SKILL.md) and are not repeated here.
 
-## 基线前提
+## Baseline preconditions
 
-- 检查脚本退出码为 0（SKILL.md 第 2 步）。
-- `verify-blog` 会话是这一轮自己开的，开法照 SKILL.md 第 3 步：桌面 1440×1000，深色。
-- 每个功能文件从它自己“前提”里写的页面开始。上一个功能留下的状态（打开的面板、弹层、新标签页、答过的题）不带进下一个功能：重新 `open` 那一页。
+- The check script's exit code is 0 (step 2 of SKILL.md).
+- The `verify-blog` session was opened by this round itself, as step 3 of SKILL.md says: desktop 1440×1000, dark.
+- Each feature file starts from the page written under its own “Preconditions”. State left by the previous feature (open panels, popups, new tabs, answered questions) is not carried into the next feature: `open` that page again.
 
-## 功能文件的格式
+## Format of feature files
 
-每个文件开头是 H1 标题和一段话，说明读者看到的行为。后面依次是四个二级标题。这四个标题照 pstack 的约定保留英文，`/pstack:maintain-verification-skill` 按它们读：
+Each file starts with an H1 title and one paragraph describing the behavior the reader sees. Then come four H2s in order. These four headings stay English by pstack's convention, and `/pstack:maintain-verification-skill` reads them:
 
-1. `Sub-features`：每个子功能一个短 ID，一行说明。
-2. `How to get to it (user POV)`：读者从哪些入口碰到这个功能。
-3. `Driving it with agent-browser`：先写“前提：”，再一条一条写。每条把一个读者操作、一条确切的命令和看得到的结果配在一起。
-4. `Gotchas`：会让验证白跑或得出错误结论的坑。
+1. `Sub-features`: a short ID for each sub-feature, with one line of description.
+2. `How to get to it (user POV)`: the entry points from which readers reach this feature.
+3. `Driving it with agent-browser`: first “Preconditions:”, then the steps one by one. Each step pairs one reader action, one exact command and a visible result.
+4. `Gotchas`: pitfalls that would make a verification run for nothing or reach a wrong conclusion.
 
-只写读者的路径、稳定的把手（按钮的可读名称、`role`、`data-*` 属性）、需要的状态、命令和看得到的证据。实现细节留在源码里。
+Write only the reader's path, stable handles (the readable names of buttons, `role`, `data-*` attributes), the needed state, the commands and the visible evidence. Implementation details stay in the source code.
 
-## 报告
+## Report
 
-- 每份证据记下功能 ID 和用的入口。
-- 做不到的入口照实写：试过的命令、缺的前提条件。不用另一个入口顶替它算作“已验证”。
-- 前提条件在站点上不存在（比如示例页面被删了）时，这一条算失败，原因写进那个功能的 `Gotchas`，换一个现有的页面并更新文件。不为了通过而放宽预期。
+- Each piece of evidence records the feature ID and the entry point used.
+- Entry points you could not do are written down truthfully: the commands tried, the missing preconditions. Do not substitute another entry point and count it as “verified”.
+- When a precondition does not exist on the site (for example the example page was deleted), that item counts as failed; write the reason into that feature's `Gotchas`, switch to an existing page and update the file. Do not loosen expectations to make it pass.
 
-## 功能
+## Features
 
-- [代码块运行按钮](./run-output.md)：▷ 展开预录输出、退出状态、高亮行、自动换行、收起。
-- [复制页面与 Markdown 导出](./copy-page.md)：复制本页 Markdown、下拉菜单、打开 `.md`、带着本页去 Claude.ai 或 ChatGPT、`/llms.txt`。
-- [MCP 分步演练](./walkthrough.md)：引导、逐步前进和后退、点步骤标题、代码查看器跟随步骤高亮。
-- [图片放大](./image-zoom.md)：正文图片和课文配图的放大弹层，三种关闭方式。
-- [课程测验](./quiz.md)：作答、翻题、未答完提交的确认、得分、重新参加（逐题解析目前线上没有）。
+- [Code block run button](./run-output.md): ▷ expands the pre-recorded output, exit status, highlighted lines, auto wrap, collapse.
+- [Copy page and Markdown export](./copy-page.md): copy this page's Markdown, the dropdown menu, open the `.md`, take this page to Claude.ai or ChatGPT, `/llms.txt`.
+- [MCP step-by-step walkthrough](./walkthrough.md): the guide, stepping forward and back, clicking step titles, the code viewer highlighting along with the steps.
+- [Image zoom](./image-zoom.md): the zoom popup for body images and lesson figures, and three ways to close it.
+- [Course quiz](./quiz.md): answering, paging through questions, the confirmation when submitting unfinished, the score, retaking (per-question explanations are currently not on the live site).
 
-## 还没写进清单的读者功能
+## Reader features not yet in the list
 
-下面这些还没有功能文件，用到时照上面的格式补一个：术语弹层（`Term`）、深浅色切换按钮、博文列表 `/bloglist`、SkillHub `/skills`、折叠卡（`ReadMore`）、正文视频（`VideoFigure`）、一步步改代码的演练（`CodeWalkthrough`）、Agent 循环动画（`AgentLoopViz`）、消息流图（`MessageFlow`）。
+These have no feature file yet; when one is needed, add one in the format above: the term popup (`Term`), the dark/light toggle button, the blog post list `/bloglist`, SkillHub `/skills`, collapsible cards (`ReadMore`), body videos (`VideoFigure`), the step-by-step code-change walkthrough (`CodeWalkthrough`), the agent loop animation (`AgentLoopViz`), message flow figures (`MessageFlow`).
