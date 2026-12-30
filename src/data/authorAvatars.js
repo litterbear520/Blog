@@ -11,6 +11,7 @@ export default {
   Erwin: '/img/collection/avatars/ErwinWu000.jpg',
   'Felix Rieseberg': '/img/collection/avatars/felixrieseberg.jpg',
   'Manthan Gupta': '/img/collection/avatars/manthanguptaa.jpg',
+  'Theo - t3.gg': '/img/collection/avatars/theo.jpg',
   'Wulfie Bain': '/img/collection/avatars/wulfie_bain_.jpg',
   夙愿学长: '/img/collection/avatars/suyuan1711.jpg',
 };

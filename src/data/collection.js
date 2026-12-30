@@ -15,6 +15,7 @@ export default {
   Thariq: ['html-effectiveness', 'how-fable-changed-my-work'],
   'Boris Cherny': ['how-i-use-claude-code', 'how-i-prompt-claude'],
   'Wulfie Bain': ['openai-hiring-tips'],
+  'Theo - t3.gg': ['theo-codebase-prompts'],
   夙愿学长: ['claude-account-guide'],
   数字生命卡兹克: ['claude-gpt-gemini'],
   小白debug: ['super-agent'],

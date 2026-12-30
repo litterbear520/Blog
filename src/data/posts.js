@@ -2,6 +2,14 @@
 // 收藏页列哪些文章由 collection.js 决定，那些文章不再出现在博客列表。
 export default [
   {
+    title: '改进代码库的 10 条提示词',
+    date: '2026-12-25',
+    slug: 'theo-codebase-prompts',
+    category: 'AI',
+    swatch: 'heather',
+    cover: '/img/blog/cover-theo-codebase-prompts.svg',
+  },
+  {
     title: '我现在怎么用 Claude Code',
     date: '2026-12-24',
     slug: 'how-i-use-claude-code',

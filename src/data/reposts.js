@@ -1,4 +1,5 @@
 export default {
+  'theo-codebase-prompts': '译文',
   'how-i-prompt-claude': '译文',
   'how-fable-changed-my-work': '译文',
   'how-i-use-claude-code': '译文',

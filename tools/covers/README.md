@@ -79,6 +79,7 @@ clay `#d97757` · peach `#ebc9b7` · sky `#6a9bcc` · cactus `#bcd1ca` · plum `
 
 | 文章 slug | 底色 | 封面文件 | 配方 |
 | ---- | ---- | ---- | ---- |
+| theo-codebase-prompts | heather | cover-theo-codebase-prompts.svg | recipes/theo-codebase-prompts.js |
 | how-i-use-claude-code | clay | cover-how-i-use-claude-code.svg | recipes/how-i-use-claude-code.js |
 | opus-5-6-guide | oat | cover-opus-5-6-guide.svg | recipes/opus-5-6-guide.js |
 | rethinking-claude-code-best-practices | plum | cover-rethinking-claude-code-best-practices.svg | recipes/rethinking-claude-code-best-practices.js |
