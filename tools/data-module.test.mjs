@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { headerEnd, importDataModule } from './data-module.mjs';
@@ -14,8 +14,9 @@ test('现有的演练数据都能导入', async () => {
   }
 });
 
-test('相对引用不写扩展名也能逐层导入，正文里的 import 字符串原样保留', async () => {
+test('相对引用不写扩展名也能逐层导入，正文里的 import 字符串原样保留', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'data-module-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'lib'));
   writeFileSync(join(dir, 'lib', 'index.js'), "export const step = (n) => n * 2;\n");
   writeFileSync(join(dir, 'files.js'), "import { step } from './lib';\nexport default { 'a.ts': `import x from './y';\\n${step(1)}` };\n");
@@ -49,8 +50,9 @@ test('不带 from 的本地导出不会把正文吞进导入区', () => {
   }
 });
 
-test('引用的文件不存在时说清是哪个', async () => {
+test('引用的文件不存在时说清是哪个', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'data-module-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, 'lesson.js'), "import x from './missing';\nexport default x;\n");
   await assert.rejects(importDataModule(join(dir, 'lesson.js')), /引用的 \.\/missing 找不到/);
 });

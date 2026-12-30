@@ -305,8 +305,9 @@ test('docs、博客、路线的每一页都能转换干净', async () => {
   assert.deepEqual(problems, []);
 });
 
-test('postBuild：写出 .md、在页面头部声明、生成 llms.txt', async () => {
+test('postBuild：写出 .md、在页面头部声明、生成 llms.txt', async (t) => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'copy-md-'));
+  t.after(() => fs.rmSync(out, { recursive: true, force: true }));
   const blogFile = 'blog/which-claude-model/index.mdx';
   const docFile = 'docs/python/描述器.mdx';
   const page = (dir, assets = '') => {
@@ -350,5 +351,4 @@ test('postBuild：写出 .md、在页面头部声明、生成 llms.txt', async (
   assert.match(llms, /^# 小熊的博客\n/);
   assert.match(llms, /## 博客\n\n- \[该用哪个 Claude 模型\]\(https:\/\/huangsitao\.fun\/blog\/which-claude-model\.md\): 模型选择/);
   assert.match(llms, /## 笔记\n\n- \[描述器\]\(https:\/\/huangsitao\.fun\/docs\/python\/描述器\.md\)/);
-  fs.rmSync(out, { recursive: true, force: true });
 });
